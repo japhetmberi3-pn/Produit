@@ -9,6 +9,7 @@ import AnimatedContainer from "@/app/components/AnimatedContainer";
 import { useAuth } from "@/app/context/AuthContext";
 
 
+import Navbar from "@/app/components/Navbar";
 export default function ComptePage() {
   const router = useRouter();
 
@@ -23,10 +24,9 @@ export default function ComptePage() {
   |
   */
 
-  const { user, setUser, logout } = useAuth();
+  const { user, setUser } = useAuth();
 
   const [loading, setLoading] = useState(true);
-  const [loggingOut, setLoggingOut] = useState(false);
 
   const [uploadingPhoto, setUploadingPhoto] =
     useState(false);
@@ -722,51 +722,6 @@ export default function ComptePage() {
     }
   };
 
-  /*
-  |--------------------------------------------------------------------------
-  | DÉCONNEXION
-  |--------------------------------------------------------------------------
-  */
-
-  const handleLogout = async () => {
-    const token =
-      localStorage.getItem("token");
-
-    setLoggingOut(true);
-
-    try {
-      if (token) {
-        await fetch(
-          `${API_URL}/logout`,
-          {
-            method: "POST",
-
-            headers: {
-              Accept:
-                "application/json",
-
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-      }
-    } catch (error) {
-      console.error(
-        "Erreur déconnexion :",
-        error
-      );
-    } finally {
-      /*
-      |--------------------------------------------------------------------------
-      | DÉCONNEXION GLOBALE
-      |--------------------------------------------------------------------------
-      */
-
-      logout();
-
-      router.push("/");
-    }
-  };
 
   /*
   |--------------------------------------------------------------------------
@@ -776,12 +731,12 @@ export default function ComptePage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#05070d] text-white">
+      <main className="flex min-h-screen items-center justify-center bg-page text-ink">
         <AnimatedContainer>
           <div className="text-center">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-blue-500" />
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
 
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Chargement de votre compte...
             </p>
           </div>
@@ -801,121 +756,35 @@ export default function ComptePage() {
   */
 
   return (
-    <main className="min-h-screen bg-[#05070d] text-white">
+    <main className="min-h-screen bg-page text-ink">
 
       {/* =================================================
           NAVIGATION
       ================================================= */}
 
-      <nav className="fixed left-3 right-3 top-3 z-50 mx-auto max-w-7xl rounded-2xl border border-white/10 bg-[#090c13]/90 px-5 py-3 shadow-2xl backdrop-blur-xl">
-
-        <div className="flex items-center justify-between gap-5">
-
-          <AnimatedContainer delay={0}>
-            <Link
-              href="/"
-              className="flex items-center gap-3"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 font-black shadow-lg shadow-blue-600/20 transition duration-300 hover:scale-110">
-                X
-              </div>
-
-              <span className="text-xl font-black">
-                Shop
-                <span className="text-blue-500">
-                  X
-                </span>
-              </span>
-            </Link>
-          </AnimatedContainer>
-
-          <div className="hidden items-center gap-7 md:flex">
-
-            <AnimatedContainer delay={0.1}>
-              <Link
-                href="/"
-                className="text-sm text-gray-400 transition hover:text-white"
-              >
-                Accueil
-              </Link>
-            </AnimatedContainer>
-
-            <AnimatedContainer delay={0.15}>
-              <Link
-                href="/Produits"
-                className="text-sm text-gray-400 transition hover:text-white"
-              >
-                Catalogue
-              </Link>
-            </AnimatedContainer>
-
-            <AnimatedContainer delay={0.2}>
-              <Link
-                href="/Panier"
-                className="text-sm text-gray-400 transition hover:text-white"
-              >
-                Panier
-              </Link>
-            </AnimatedContainer>
-
-            <AnimatedContainer delay={0.25}>
-              <Link
-                href="/Favoris"
-                className="text-sm text-gray-400 transition hover:text-white"
-              >
-                Favoris
-              </Link>
-            </AnimatedContainer>
-
-            <AnimatedContainer delay={0.3}>
-              <Link
-                href="/Compte"
-                className="text-sm font-semibold text-blue-400"
-              >
-                Mon compte
-              </Link>
-            </AnimatedContainer>
-
-          </div>
-
-          <AnimatedContainer delay={0.35}>
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 hover:bg-red-500 disabled:opacity-50"
-            >
-              {loggingOut
-                ? "Déconnexion..."
-                : "Déconnexion"}
-            </button>
-          </AnimatedContainer>
-
-        </div>
-      </nav>
+      <Navbar />
 
       {/* =================================================
           CONTENU
       ================================================= */}
 
-      <section className="relative px-5 pb-20 pt-36">
+      <section className="relative px-5 pb-20 pt-10">
 
-        <div className="pointer-events-none absolute left-1/2 top-32 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/10 blur-[130px]" />
 
         <div className="relative mx-auto max-w-5xl">
 
           <AnimatedContainer delay={0.15}>
             <div className="mb-10">
 
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-blue-400">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
                 Espace personnel
               </p>
 
-              <h1 className="text-4xl font-black sm:text-5xl">
+              <h1 className="text-4xl font-display font-semibold sm:text-5xl">
                 Mon compte
               </h1>
 
-              <p className="mt-3 text-gray-500">
+              <p className="mt-3 text-muted">
                 Gérez vos informations et
                 retrouvez votre espace ShopX.
               </p>
@@ -930,7 +799,7 @@ export default function ComptePage() {
           <div className="grid gap-6 lg:grid-cols-3">
 
             <AnimatedContainer delay={0.25}>
-              <div className="rounded-3xl border border-white/10 bg-[#0b0f18] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/30">
+              <div className="rounded-xl border border-line bg-surface p-7 transition duration-300 hover:border-brand/30">
 
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
 
@@ -948,7 +817,7 @@ export default function ComptePage() {
                         deletingPhoto ||
                         processingCrop
                       }
-                      className="group relative flex h-24 w-24 overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 text-3xl font-black shadow-xl shadow-blue-600/20 transition duration-500 hover:scale-105 hover:rotate-3 disabled:cursor-wait disabled:opacity-70"
+                      className="group relative flex h-24 w-24 overflow-hidden rounded-xl bg-brand text-3xl font-display font-semibold transition duration-500 disabled:cursor-wait disabled:opacity-70 text-on-brand"
                       aria-label={
                         hasPhoto
                           ? "Voir la photo de profil"
@@ -978,8 +847,8 @@ export default function ComptePage() {
                           : deletingPhoto
                           ? "..."
                           : hasPhoto
-                          ? "🔍 Voir"
-                          : "📷 Ajouter"}
+                          ? "Voir"
+                          : "Ajouter"}
                       </span>
 
                     </button>
@@ -997,9 +866,9 @@ export default function ComptePage() {
                         processingCrop
                       }
                       aria-label="Changer la photo de profil"
-                      className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full border-4 border-[#0b0f18] bg-blue-600 text-sm shadow-lg transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="absolute -bottom-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full border-4 border-line bg-brand text-sm transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 text-on-brand"
                     >
-                      📷
+                      
                     </button>
 
                     {/* INPUT */}
@@ -1022,21 +891,21 @@ export default function ComptePage() {
 
                     <div className="flex flex-wrap items-center gap-3">
 
-                      <h2 className="text-2xl font-black">
+                      <h2 className="text-2xl font-display font-semibold">
                         {user.name}
                       </h2>
 
-                      <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+                      <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
                         En ligne
                       </span>
 
                     </div>
 
-                    <p className="mt-2 break-all text-gray-500">
+                    <p className="mt-2 break-all text-muted">
                       {user.email}
                     </p>
 
-                    <span className="mt-4 inline-flex rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold capitalize text-blue-400">
+                    <span className="mt-4 inline-flex rounded-lg border border-brand/20 bg-brand/10 px-3 py-1.5 text-xs font-semibold capitalize text-brand">
                       {user.role ||
                         "Client"}
                     </span>
@@ -1048,11 +917,11 @@ export default function ComptePage() {
                 {/* IMPORT */}
 
                 {uploadingPhoto && (
-                  <div className="mt-6 flex items-center gap-3 rounded-xl border border-blue-500/20 bg-blue-500/5 px-4 py-3">
+                  <div className="mt-6 flex items-center gap-3 rounded-md border border-brand/20 bg-brand/5 px-4 py-3">
 
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500/20 border-t-blue-500" />
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-brand/20 border-t-brand" />
 
-                    <p className="text-sm text-blue-400">
+                    <p className="text-sm text-brand">
                       {processingCrop
                         ? "Préparation de votre photo..."
                         : "Import de votre photo..."}
@@ -1062,11 +931,11 @@ export default function ComptePage() {
                 )}
 
                 {deletingPhoto && (
-                  <div className="mt-6 flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3">
+                  <div className="mt-6 flex items-center gap-3 rounded-md border border-line bg-surface px-4 py-3">
 
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-500/20 border-t-red-500" />
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-line border-t-ink" />
 
-                    <p className="text-sm text-red-400">
+                    <p className="text-sm text-muted">
                       Suppression de votre photo...
                     </p>
 
@@ -1076,26 +945,13 @@ export default function ComptePage() {
                 {photoMessage &&
                   !uploadingPhoto &&
                   !deletingPhoto && (
-                    <div className="mt-6 rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-3">
-
-                      <p className="text-sm text-emerald-400">
-                        ✓{" "}
-                        {photoMessage}
-                      </p>
-
-                    </div>
+                    <p className="notice notice-success mt-6">{photoMessage}</p>
                   )}
 
                 {photoError &&
                   !uploadingPhoto &&
                   !deletingPhoto && (
-                    <div className="mt-6 rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3">
-
-                      <p className="text-sm text-red-400">
-                        {photoError}
-                      </p>
-
-                    </div>
+                    <p role="alert" className="notice mt-6">{photoError}</p>
                   )}
 
                 {/* BOUTONS PHOTO */}
@@ -1113,11 +969,11 @@ export default function ComptePage() {
                         deletingPhoto ||
                         processingCrop
                       }
-                      className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-gray-300 transition hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-md border border-line bg-surface-2 px-4 py-3 text-sm font-semibold text-ink-soft transition hover:border-brand/30 hover:bg-brand/10 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {uploadingPhoto
                         ? "Import..."
-                        : "📷 Changer"}
+                        : "Changer"}
                     </button>
 
                     <button
@@ -1130,11 +986,11 @@ export default function ComptePage() {
                         deletingPhoto ||
                         processingCrop
                       }
-                      className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm font-semibold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-md border border-danger/20 bg-danger/5 px-4 py-3 text-sm font-semibold text-danger transition hover:border-danger/40 hover:bg-danger/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {deletingPhoto
                         ? "Suppression..."
-                        : "🗑️ Supprimer"}
+                        : "Supprimer"}
                     </button>
 
                   </div>
@@ -1149,15 +1005,15 @@ export default function ComptePage() {
                       deletingPhoto ||
                       processingCrop
                     }
-                    className="mt-5 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-gray-300 transition hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-5 w-full rounded-md border border-line bg-surface-2 px-4 py-3 text-sm font-semibold text-ink-soft transition hover:border-brand/30 hover:bg-brand/10 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {uploadingPhoto
                       ? "Import en cours..."
-                      : "📷 Ajouter une photo"}
+                      : "Ajouter une photo"}
                   </button>
                 )}
 
-                <p className="mt-3 text-center text-xs text-gray-600">
+                <p className="mt-3 text-center text-xs text-muted">
                   JPG, PNG ou WEBP •
                   10 Mo maximum avant
                   recadrage
@@ -1169,17 +1025,17 @@ export default function ComptePage() {
             {/* ID */}
 
             <AnimatedContainer delay={0.35}>
-              <div className="rounded-3xl border border-white/10 bg-[#0b0f18] p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-500/30">
+              <div className="rounded-xl border border-line bg-surface p-7 transition duration-300 hover:border-brand/30">
 
-                <p className="text-xs font-semibold uppercase tracking-widest text-gray-600">
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted">
                   Identifiant
                 </p>
 
-                <p className="mt-4 text-3xl font-black">
+                <p className="mt-4 text-3xl font-display font-semibold">
                   #{user.id}
                 </p>
 
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-muted">
                   Identifiant de votre
                   compte ShopX.
                 </p>
@@ -1194,7 +1050,7 @@ export default function ComptePage() {
           ================================================= */}
 
           <AnimatedContainer delay={0.45}>
-            <div className="mt-6 rounded-3xl border border-white/10 bg-[#0b0f18] p-7">
+            <div className="mt-6 rounded-xl border border-line bg-surface p-7">
 
               <div className="mb-7">
 
@@ -1202,7 +1058,7 @@ export default function ComptePage() {
                   Informations personnelles
                 </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-muted">
                   Informations associées à
                   votre compte.
                 </p>
@@ -1211,9 +1067,9 @@ export default function ComptePage() {
 
               <div className="grid gap-5 sm:grid-cols-2">
 
-                <div className="rounded-2xl border border-white/5 bg-black/20 p-5 transition duration-300 hover:border-blue-500/20 hover:bg-blue-500/[0.03]">
+                <div className="rounded-lg border border-line bg-surface-2 p-5 transition duration-300 hover:border-brand/20 hover:bg-brand/[0.03]">
 
-                  <p className="text-xs uppercase tracking-wider text-gray-600">
+                  <p className="text-xs uppercase tracking-wider text-muted">
                     Nom
                   </p>
 
@@ -1223,9 +1079,9 @@ export default function ComptePage() {
 
                 </div>
 
-                <div className="rounded-2xl border border-white/5 bg-black/20 p-5 transition duration-300 hover:border-blue-500/20 hover:bg-blue-500/[0.03]">
+                <div className="rounded-lg border border-line bg-surface-2 p-5 transition duration-300 hover:border-brand/20 hover:bg-brand/[0.03]">
 
-                  <p className="text-xs uppercase tracking-wider text-gray-600">
+                  <p className="text-xs uppercase tracking-wider text-muted">
                     Adresse email
                   </p>
 
@@ -1235,9 +1091,9 @@ export default function ComptePage() {
 
                 </div>
 
-                <div className="rounded-2xl border border-white/5 bg-black/20 p-5 transition duration-300 hover:border-blue-500/20 hover:bg-blue-500/[0.03]">
+                <div className="rounded-lg border border-line bg-surface-2 p-5 transition duration-300 hover:border-brand/20 hover:bg-brand/[0.03]">
 
-                  <p className="text-xs uppercase tracking-wider text-gray-600">
+                  <p className="text-xs uppercase tracking-wider text-muted">
                     Type de compte
                   </p>
 
@@ -1248,17 +1104,17 @@ export default function ComptePage() {
 
                 </div>
 
-                <div className="rounded-2xl border border-white/5 bg-black/20 p-5 transition duration-300 hover:border-blue-500/20 hover:bg-blue-500/[0.03]">
+                <div className="rounded-lg border border-line bg-surface-2 p-5 transition duration-300 hover:border-brand/20 hover:bg-brand/[0.03]">
 
-                  <p className="text-xs uppercase tracking-wider text-gray-600">
+                  <p className="text-xs uppercase tracking-wider text-muted">
                     Statut
                   </p>
 
                   <div className="mt-2 flex items-center gap-2">
 
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <span className="h-2 w-2 rounded-full bg-success text-on-brand" />
 
-                    <span className="font-semibold text-emerald-400">
+                    <span className="font-semibold text-success">
                       Connecté
                     </span>
 
@@ -1280,17 +1136,17 @@ export default function ComptePage() {
             <AnimatedContainer delay={0.55}>
               <Link
                 href="/Produits"
-                className="group block rounded-2xl border border-white/10 bg-[#0b0f18] p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-500/30"
+                className="group block rounded-lg border border-line bg-surface p-6 transition duration-300 hover:border-brand/30"
               >
                 <p className="text-sm font-semibold">
                   Catalogue
                 </p>
 
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted">
                   Découvrir les produits
                 </p>
 
-                <span className="mt-5 block text-blue-400 transition group-hover:translate-x-2">
+                <span className="mt-5 block text-brand transition">
                   →
                 </span>
               </Link>
@@ -1299,17 +1155,17 @@ export default function ComptePage() {
             <AnimatedContainer delay={0.65}>
               <Link
                 href="/Panier"
-                className="group block rounded-2xl border border-white/10 bg-[#0b0f18] p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-500/30"
+                className="group block rounded-lg border border-line bg-surface p-6 transition duration-300 hover:border-brand/30"
               >
                 <p className="text-sm font-semibold">
                   Mon panier
                 </p>
 
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted">
                   Voir mes articles
                 </p>
 
-                <span className="mt-5 block text-blue-400 transition group-hover:translate-x-2">
+                <span className="mt-5 block text-brand transition">
                   →
                 </span>
               </Link>
@@ -1318,17 +1174,17 @@ export default function ComptePage() {
             <AnimatedContainer delay={0.75}>
               <Link
                 href="/Commandes"
-                className="group block rounded-2xl border border-white/10 bg-[#0b0f18] p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-500/30"
+                className="group block rounded-lg border border-line bg-surface p-6 transition duration-300 hover:border-brand/30"
               >
                 <p className="text-sm font-semibold">
                   Mes commandes
                 </p>
 
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-muted">
                   Consulter mes achats
                 </p>
 
-                <span className="mt-5 block text-blue-400 transition group-hover:translate-x-2">
+                <span className="mt-5 block text-brand transition">
                   →
                 </span>
               </Link>
@@ -1344,13 +1200,13 @@ export default function ComptePage() {
       ================================================= */}
 
       <AnimatedContainer delay={0.85}>
-        <footer className="border-t border-white/5 bg-[#03050a] px-5 py-10">
+        <footer className="border-t border-line bg-surface px-5 py-10">
 
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-gray-600 sm:flex-row">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm text-muted sm:flex-row">
 
-            <div className="font-black text-white">
+            <div className="font-bold text-ink">
               Shop
-              <span className="text-blue-500">
+              <span className="text-brand">
                 X
               </span>
             </div>
@@ -1371,14 +1227,14 @@ export default function ComptePage() {
       {showPhotoModal &&
         user.profile_photo_url && (
           <div
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-5 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-5"
             onClick={() =>
               setShowPhotoModal(false)
             }
           >
 
             <div
-              className="relative flex max-h-[85vh] w-full max-w-md flex-col overflow-y-auto rounded-3xl border border-white/10 bg-[#0b0f18] p-6"
+              className="relative flex max-h-[85vh] w-full max-w-md flex-col overflow-y-auto rounded-xl border border-line bg-surface p-6"
               onClick={(event) =>
                 event.stopPropagation()
               }
@@ -1390,7 +1246,7 @@ export default function ComptePage() {
                   setShowPhotoModal(false)
                 }
                 aria-label="Fermer l'aperçu"
-                className="absolute right-4 top-4 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 transition hover:bg-white/10 hover:text-white"
+                className="absolute right-4 top-4 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-ink-soft transition hover:bg-surface-2 hover:text-ink"
               >
                 ✕
               </button>
@@ -1399,7 +1255,7 @@ export default function ComptePage() {
                 Photo de profil
               </h3>
 
-              <div className="mx-auto aspect-square w-full max-w-[260px] shrink-0 overflow-hidden rounded-2xl border border-white/10 shadow-xl">
+              <div className="mx-auto aspect-square w-full max-w-[260px] shrink-0 overflow-hidden rounded-lg border border-line">
 
                 <img
                   src={
@@ -1425,9 +1281,9 @@ export default function ComptePage() {
                     deletingPhoto ||
                     processingCrop
                   }
-                  className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-gray-300 transition hover:border-blue-500/30 hover:bg-blue-500/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-md border border-line bg-surface-2 px-4 py-3 text-sm font-semibold text-ink-soft transition hover:border-brand/30 hover:bg-brand/10 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  📷 Changer
+                  Changer
                 </button>
 
                 <button
@@ -1440,9 +1296,9 @@ export default function ComptePage() {
                     deletingPhoto ||
                     processingCrop
                   }
-                  className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm font-semibold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-md border border-danger/20 bg-danger/5 px-4 py-3 text-sm font-semibold text-danger transition hover:border-danger/40 hover:bg-danger/10 hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  🗑️ Supprimer
+                  Supprimer
                 </button>
 
               </div>
@@ -1458,13 +1314,13 @@ export default function ComptePage() {
 
       {showCropModal &&
         selectedImage && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4">
 
-            <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0f18] shadow-2xl">
+            <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-line bg-surface">
 
               {/* HEADER */}
 
-              <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-4">
+              <div className="flex shrink-0 items-center justify-between border-b border-line px-6 py-4">
 
                 <div className="min-w-0">
 
@@ -1472,7 +1328,7 @@ export default function ComptePage() {
                     Recadrer votre photo
                   </h3>
 
-                  <p className="mt-1 max-w-md truncate text-xs text-gray-500">
+                  <p className="mt-1 max-w-md truncate text-xs text-muted">
                     {selectedFileName}
                   </p>
 
@@ -1486,7 +1342,7 @@ export default function ComptePage() {
                   disabled={
                     processingCrop
                   }
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-muted transition hover:bg-surface-2 hover:text-ink disabled:opacity-50"
                 >
                   ✕
                 </button>
@@ -1499,7 +1355,7 @@ export default function ComptePage() {
 
                 {/* ZONE DE RECADRAGE */}
 
-                <div className="relative h-[38vh] min-h-[220px] max-h-[420px] w-full bg-black">
+                <div className="relative h-[38vh] min-h-[220px] max-h-[420px] w-full bg-page">
 
                   <Cropper
                     image={
@@ -1537,12 +1393,12 @@ export default function ComptePage() {
 
                       <label
                         htmlFor="zoom-photo"
-                        className="text-sm font-semibold text-gray-300"
+                        className="text-sm font-semibold text-ink-soft"
                       >
-                        🔍 Zoom
+                        Zoom
                       </label>
 
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted">
                         {zoom.toFixed(
                           1
                         )}
@@ -1567,14 +1423,14 @@ export default function ComptePage() {
                           )
                         )
                       }
-                      className="w-full accent-blue-500"
+                      className="w-full accent-brand"
                     />
 
                   </div>
 
-                  <div className="mb-5 rounded-xl border border-blue-500/10 bg-blue-500/5 px-4 py-3">
+                  <div className="mb-5 rounded-md border border-brand/10 bg-brand/5 px-4 py-3">
 
-                    <p className="text-center text-xs text-gray-400">
+                    <p className="text-center text-xs text-muted">
                       Faites glisser l'image
                       pour choisir la partie
                       qui apparaîtra sur votre
@@ -1595,7 +1451,7 @@ export default function ComptePage() {
                       disabled={
                         processingCrop
                       }
-                      className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-gray-300 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                      className="rounded-md border border-line bg-surface-2 px-4 py-3 text-sm font-semibold text-ink-soft transition hover:bg-surface-2 hover:text-ink disabled:opacity-50"
                     >
                       Annuler
                     </button>
@@ -1609,11 +1465,11 @@ export default function ComptePage() {
                         processingCrop ||
                         !croppedAreaPixels
                       }
-                      className="rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-md bg-brand px-4 py-3 text-sm font-semibold text-on-brand transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {processingCrop
                         ? "Préparation..."
-                        : "✓ Utiliser cette photo"}
+                        : "Utiliser cette photo"}
                     </button>
 
                   </div>

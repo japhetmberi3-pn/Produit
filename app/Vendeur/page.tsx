@@ -17,9 +17,9 @@ import {
 import { ParallaxProvider } from "react-scroll-parallax";
 
 import AnimatedContainer from "@/app/components/AnimatedContainer";
-import ParallaxBackground from "@/app/components/ParallaxBackground";
 
 
+import Navbar from "@/app/components/Navbar";
 interface DashboardData {
   vendeur: {
     id: number;
@@ -106,25 +106,14 @@ export default function VendeurDashboard() {
   if (loading) {
     return (
       <ParallaxProvider>
-        <main className="relative min-h-screen overflow-hidden bg-black text-white">
-          <ParallaxBackground />
+        <main className="relative min-h-screen overflow-hidden bg-page text-ink">
 
-          {/* Lumière bleu électrique */}
-          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <div className="absolute left-1/2 top-[-180px] h-[700px] w-[1100px] -translate-x-1/2 rounded-full bg-[#00A8FF]/20 blur-[150px]" />
-
-            <div className="absolute -left-48 top-[20%] h-[600px] w-[600px] rounded-full bg-[#00B7FF]/15 blur-[140px]" />
-
-            <div className="absolute -right-48 top-[35%] h-[600px] w-[600px] rounded-full bg-[#0066FF]/20 blur-[150px]" />
-
-            <div className="absolute bottom-[-300px] left-1/2 h-[700px] w-[1000px] -translate-x-1/2 rounded-full bg-[#00A8FF]/15 blur-[170px]" />
-          </div>
 
           <div className="relative z-10 flex min-h-screen items-center justify-center">
             <div className="text-center">
-              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-[#00A8FF]" />
+              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
 
-              <p className="mt-4 text-sm text-gray-400">
+              <p className="mt-4 text-sm text-muted">
                 Chargement du dashboard vendeur...
               </p>
             </div>
@@ -141,29 +130,13 @@ export default function VendeurDashboard() {
   if (error) {
     return (
       <ParallaxProvider>
-        <main className="relative min-h-screen overflow-hidden bg-black text-white">
-          <ParallaxBackground />
+        <main className="relative min-h-screen overflow-hidden bg-page text-ink">
 
-          {/* Lumière bleu électrique */}
-          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <div className="absolute left-1/2 top-[-180px] h-[700px] w-[1100px] -translate-x-1/2 rounded-full bg-[#00A8FF]/20 blur-[150px]" />
-
-            <div className="absolute -left-48 top-[20%] h-[600px] w-[600px] rounded-full bg-[#00B7FF]/15 blur-[140px]" />
-
-            <div className="absolute -right-48 top-[35%] h-[600px] w-[600px] rounded-full bg-[#0066FF]/20 blur-[150px]" />
-          </div>
 
           <div className="relative z-10 flex min-h-screen items-center justify-center px-4">
-            <div className="w-full max-w-md rounded-2xl border border-red-500/20 bg-zinc-950/65 p-8 text-center backdrop-blur-md">
-              <div className="text-4xl">⚠️</div>
-
-              <h1 className="mt-4 text-xl font-bold">
-                Impossible de charger le dashboard
-              </h1>
-
-              <p className="mt-3 text-sm text-gray-500">
-                {error}
-              </p>
+            <div className="w-full max-w-md">
+              <h1 className="font-display text-2xl font-semibold">Tableau de bord indisponible</h1>
+              <p className="mt-2 text-sm text-muted">{error}</p>
             </div>
           </div>
         </main>
@@ -181,76 +154,8 @@ export default function VendeurDashboard() {
 
   return (
     <ParallaxProvider>
-      <main className="relative min-h-screen overflow-hidden bg-black text-white">
-        {/* =====================================================
-            FOND PARALLAX DE L'ACCUEIL
-        ===================================================== */}
-        <ParallaxBackground />
-
-        {/* =====================================================
-            LUMIÈRE BLEU ÉLECTRIQUE SHOPX
-        ===================================================== */}
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-          {/* Halo principal */}
-          <div
-            className="
-              absolute left-1/2 top-[-180px]
-              h-[700px] w-[1100px]
-              -translate-x-1/2
-              rounded-full
-              bg-[#00A8FF]/20
-              blur-[150px]
-            "
-          />
-
-          {/* Halo gauche */}
-          <div
-            className="
-              absolute -left-48 top-[20%]
-              h-[600px] w-[600px]
-              rounded-full
-              bg-[#00B7FF]/15
-              blur-[140px]
-            "
-          />
-
-          {/* Halo droit */}
-          <div
-            className="
-              absolute -right-48 top-[35%]
-              h-[600px] w-[600px]
-              rounded-full
-              bg-[#0066FF]/20
-              blur-[150px]
-            "
-          />
-
-          {/* Halo inférieur */}
-          <div
-            className="
-              absolute bottom-[-300px] left-1/2
-              h-[700px] w-[1000px]
-              -translate-x-1/2
-              rounded-full
-              bg-[#00A8FF]/15
-              blur-[170px]
-            "
-          />
-
-          {/* Lumière centrale */}
-          <div
-            className="
-              absolute left-1/2 top-1/2
-              h-[500px] w-[800px]
-              -translate-x-1/2
-              -translate-y-1/2
-              rounded-full
-              bg-[#00A8FF]/5
-              blur-[120px]
-            "
-          />
-        </div>
-
+      <main className="relative min-h-screen overflow-hidden bg-page text-ink">
+        <Navbar />
         {/* =====================================================
             CONTENU
         ===================================================== */}
@@ -262,38 +167,37 @@ export default function VendeurDashboard() {
             ================================================= */}
             <AnimatedContainer>
               <div className="mb-10">
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-[#00A8FF]">
+                <p className="text-sm font-semibold uppercase tracking-wider text-muted">
                   ShopX • Espace vendeur
                 </p>
 
                 <div className="mt-3 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                   <div>
-                    <h1 className="text-3xl font-black sm:text-4xl lg:text-5xl">
+                    <h1 className="text-3xl font-display font-semibold sm:text-4xl lg:text-5xl">
                       Dashboard Vendeur
                     </h1>
 
-                    <p className="mt-3 text-gray-400">
+                    <p className="mt-3 text-muted">
                       Bienvenue,{" "}
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-ink">
                         {dashboard.vendeur.name}
                       </span>
                       .
                     </p>
 
-                    <p className="mt-1 text-sm text-gray-600">
+                    <p className="mt-1 text-sm text-muted">
                       {dashboard.vendeur.email}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#00A8FF]/25 bg-[#00A8FF]/10 px-5 py-3 shadow-[0_0_30px_rgba(0,168,255,0.08)] backdrop-blur-md">
-                    <span className="text-xs uppercase tracking-wider text-gray-500">
+                  <div className="rounded-md border border-brand/25 bg-brand/10 px-5 py-3">
+                    <span className="text-xs uppercase tracking-wider text-muted">
                       Statut
                     </span>
 
                     <div className="mt-1 flex items-center gap-2">
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-[#00A8FF] shadow-[0_0_10px_#00A8FF]" />
 
-                      <span className="text-sm font-semibold text-[#00A8FF]">
+                      <span className="text-sm font-semibold text-brand">
                         Vendeur actif
                       </span>
                     </div>
@@ -311,35 +215,32 @@ export default function VendeurDashboard() {
               <AnimatedContainer delay={0.05}>
                 <div
                   className="
-                    group rounded-2xl
-                    border border-white/10
-                    bg-zinc-950/55
+                    group rounded-lg
+                    border border-line
+                    bg-surface
                     p-6
-                    backdrop-blur-md
+                    
                     transition-all duration-300
-                    hover:-translate-y-1
-                    hover:border-[#00A8FF]/40
-                    hover:bg-zinc-950/65
-                    hover:shadow-[0_0_35px_rgba(0,168,255,0.08)]
+                    
+                    hover:border-brand/40
+                    hover:bg-surface
+                    
                   "
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted">
                         Mes produits
                       </p>
 
-                      <p className="mt-3 text-4xl font-black text-white">
+                      <p className="mt-3 text-4xl font-display font-semibold text-ink">
                         {dashboard.produits}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#00A8FF]/20 bg-[#00A8FF]/10 p-3 text-2xl">
-                      📦
-                    </div>
                   </div>
 
-                  <p className="mt-5 text-xs text-gray-600">
+                  <p className="mt-5 text-xs text-muted">
                     Produits actuellement enregistrés
                   </p>
                 </div>
@@ -349,35 +250,32 @@ export default function VendeurDashboard() {
               <AnimatedContainer delay={0.1}>
                 <div
                   className="
-                    group rounded-2xl
-                    border border-white/10
-                    bg-zinc-950/55
+                    group rounded-lg
+                    border border-line
+                    bg-surface
                     p-6
-                    backdrop-blur-md
+                    
                     transition-all duration-300
-                    hover:-translate-y-1
-                    hover:border-[#00A8FF]/40
-                    hover:bg-zinc-950/65
-                    hover:shadow-[0_0_35px_rgba(0,168,255,0.08)]
+                    
+                    hover:border-brand/40
+                    hover:bg-surface
+                    
                   "
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted">
                         Commandes
                       </p>
 
-                      <p className="mt-3 text-4xl font-black text-white">
+                      <p className="mt-3 text-4xl font-display font-semibold text-ink">
                         {dashboard.commandes}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#00A8FF]/20 bg-[#00A8FF]/10 p-3 text-2xl">
-                      🛒
-                    </div>
                   </div>
 
-                  <p className="mt-5 text-xs text-gray-600">
+                  <p className="mt-5 text-xs text-muted">
                     Commandes contenant vos produits
                   </p>
                 </div>
@@ -387,25 +285,25 @@ export default function VendeurDashboard() {
               <AnimatedContainer delay={0.15}>
                 <div
                   className="
-                    group rounded-2xl
-                    border border-[#00A8FF]/25
-                    bg-zinc-950/55
+                    group rounded-lg
+                    border border-brand/25
+                    bg-surface
                     p-6
-                    backdrop-blur-md
+                    
                     transition-all duration-300
-                    hover:-translate-y-1
-                    hover:border-[#00A8FF]/50
-                    hover:bg-zinc-950/65
-                    hover:shadow-[0_0_40px_rgba(0,168,255,0.12)]
+                    
+                    hover:border-brand/50
+                    hover:bg-surface
+                    
                   "
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted">
                         Chiffre d'affaires
                       </p>
 
-                      <p className="mt-3 text-3xl font-black text-[#00A8FF]">
+                      <p className="mt-3 text-3xl font-display font-semibold text-brand">
                         {dashboard.chiffre_affaires.toLocaleString(
                           "fr-FR"
                         )}{" "}
@@ -413,12 +311,9 @@ export default function VendeurDashboard() {
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-[#00A8FF]/20 bg-[#00A8FF]/10 p-3 text-2xl">
-                      💰
-                    </div>
                   </div>
 
-                  <p className="mt-5 text-xs text-gray-600">
+                  <p className="mt-5 text-xs text-muted">
                     Chiffre d'affaires total
                   </p>
                 </div>
@@ -434,14 +329,14 @@ export default function VendeurDashboard() {
               <AnimatedContainer delay={0.2}>
                 <div
                   className="
-                    rounded-2xl
-                    border border-white/10
-                    bg-zinc-950/55
+                    rounded-lg
+                    border border-line
+                    bg-surface
                     p-6
-                    backdrop-blur-md
+                    
                     transition-all duration-300
-                    hover:border-[#00A8FF]/25
-                    hover:shadow-[0_0_35px_rgba(0,168,255,0.06)]
+                    hover:border-brand/25
+                    
                   "
                 >
                   <div className="mb-6">
@@ -449,7 +344,7 @@ export default function VendeurDashboard() {
                       Évolution des ventes
                     </h2>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       Chiffre d'affaires des 6 derniers mois
                     </p>
                   </div>
@@ -464,27 +359,27 @@ export default function VendeurDashboard() {
                       >
                         <CartesianGrid
                           strokeDasharray="3 3"
-                          stroke="rgba(255,255,255,0.06)"
+                          stroke="var(--line)"
                         />
 
                         <XAxis
                           dataKey="mois"
-                          stroke="#71717a"
+                          stroke="var(--muted)"
                           tickLine={false}
                           axisLine={false}
                         />
 
                         <YAxis
-                          stroke="#71717a"
+                          stroke="var(--muted)"
                           tickLine={false}
                           axisLine={false}
                         />
 
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#09090b",
+                            backgroundColor: "var(--surface)",
                             border:
-                              "1px solid rgba(0,168,255,0.2)",
+                              "1px solid var(--line)",
                             borderRadius: "12px",
                             color: "#fff",
                           }}
@@ -500,7 +395,7 @@ export default function VendeurDashboard() {
 
                         <Bar
                           dataKey="ca"
-                          fill="#00A8FF"
+                          fill="var(--brand)"
                           radius={[6, 6, 0, 0]}
                         />
                       </BarChart>
@@ -513,14 +408,14 @@ export default function VendeurDashboard() {
               <AnimatedContainer delay={0.25}>
                 <div
                   className="
-                    rounded-2xl
-                    border border-white/10
-                    bg-zinc-950/55
+                    rounded-lg
+                    border border-line
+                    bg-surface
                     p-6
-                    backdrop-blur-md
+                    
                     transition-all duration-300
-                    hover:border-[#00A8FF]/25
-                    hover:shadow-[0_0_35px_rgba(0,168,255,0.06)]
+                    hover:border-brand/25
+                    
                   "
                 >
                   <div className="mb-6">
@@ -528,7 +423,7 @@ export default function VendeurDashboard() {
                       Évolution des commandes
                     </h2>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       Nombre de commandes des 6 derniers mois
                     </p>
                   </div>
@@ -545,18 +440,18 @@ export default function VendeurDashboard() {
                       >
                         <CartesianGrid
                           strokeDasharray="3 3"
-                          stroke="rgba(255,255,255,0.06)"
+                          stroke="var(--line)"
                         />
 
                         <XAxis
                           dataKey="mois"
-                          stroke="#71717a"
+                          stroke="var(--muted)"
                           tickLine={false}
                           axisLine={false}
                         />
 
                         <YAxis
-                          stroke="#71717a"
+                          stroke="var(--muted)"
                           tickLine={false}
                           axisLine={false}
                           allowDecimals={false}
@@ -564,9 +459,9 @@ export default function VendeurDashboard() {
 
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#09090b",
+                            backgroundColor: "var(--surface)",
                             border:
-                              "1px solid rgba(0,168,255,0.2)",
+                              "1px solid var(--line)",
                             borderRadius: "12px",
                             color: "#fff",
                           }}
@@ -579,11 +474,11 @@ export default function VendeurDashboard() {
                         <Line
                           type="monotone"
                           dataKey="commandes"
-                          stroke="#00A8FF"
+                          stroke="var(--brand)"
                           strokeWidth={3}
                           dot={{
                             r: 4,
-                            fill: "#00A8FF",
+                            fill: "var(--brand)",
                           }}
                           activeDot={{
                             r: 7,
@@ -602,33 +497,30 @@ export default function VendeurDashboard() {
             <AnimatedContainer delay={0.3}>
               <div
                 className="
-                  mt-8 rounded-2xl
-                  border border-white/10
-                  bg-zinc-950/55
+                  mt-8 rounded-lg
+                  border border-line
+                  bg-surface
                   p-6
-                  backdrop-blur-md
+                  
                   transition-all duration-300
-                  hover:border-[#00A8FF]/25
+                  hover:border-brand/25
                 "
               >
                 <div className="mb-6">
                   <h2 className="text-xl font-bold">
-                    🏆 Produits les plus vendus
+                    Produits les plus vendus
                   </h2>
 
-                  <p className="mt-1 text-sm text-gray-500">
+                  <p className="mt-1 text-sm text-muted">
                     Vos 5 produits ayant enregistré le
                     plus de ventes
                   </p>
                 </div>
 
                 {dashboard.top_produits.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/10 py-12 text-center">
-                    <div className="text-4xl">
-                      📦
-                    </div>
+                  <div className="rounded-md border border-dashed border-line py-12 text-center">
 
-                    <p className="mt-4 text-sm text-gray-500">
+                    <p className="mt-4 text-sm text-muted">
                       Vous n'avez pas encore enregistré
                       de ventes.
                     </p>
@@ -642,13 +534,13 @@ export default function VendeurDashboard() {
                           className="
                             flex items-center
                             justify-between
-                            rounded-xl
-                            border border-white/5
-                            bg-black/30
+                            rounded-md
+                            border border-line
+                            bg-surface-2
                             px-4 py-4
                             transition-all
-                            hover:border-[#00A8FF]/25
-                            hover:bg-[#00A8FF]/5
+                            hover:border-brand/25
+                            hover:bg-brand/5
                           "
                         >
                           <div className="flex min-w-0 items-center gap-4">
@@ -659,21 +551,21 @@ export default function VendeurDashboard() {
                                 items-center
                                 justify-center
                                 rounded-full
-                                border border-[#00A8FF]/20
-                                bg-[#00A8FF]/10
+                                border border-brand/20
+                                bg-brand/10
                                 font-bold
-                                text-[#00A8FF]
+                                text-brand
                               "
                             >
                               {index + 1}
                             </div>
 
                             <div className="min-w-0">
-                              <p className="truncate font-semibold text-white">
+                              <p className="truncate font-semibold text-ink">
                                 {product.nom}
                               </p>
 
-                              <p className="mt-1 text-xs text-gray-600">
+                              <p className="mt-1 text-xs text-muted">
                                 Produit #
                                 {product.product_id}
                               </p>
@@ -681,11 +573,11 @@ export default function VendeurDashboard() {
                           </div>
 
                           <div className="ml-4 shrink-0 text-right">
-                            <p className="font-bold text-[#00A8FF]">
+                            <p className="font-bold text-brand">
                               {product.quantite_vendue}
                             </p>
 
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-muted">
                               vendu
                               {product.quantite_vendue >
                               1
@@ -707,11 +599,11 @@ export default function VendeurDashboard() {
             <AnimatedContainer delay={0.35}>
               <div
                 className="
-                  mt-8 rounded-2xl
-                  border border-white/10
-                  bg-zinc-950/55
+                  mt-8 rounded-lg
+                  border border-line
+                  bg-surface
                   p-6
-                  backdrop-blur-md
+                  
                 "
               >
                 <h2 className="text-xl font-bold">
@@ -721,34 +613,34 @@ export default function VendeurDashboard() {
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
                   <div
                     className="
-                      rounded-xl
-                      border border-white/5
-                      bg-black/30
+                      rounded-md
+                      border border-line
+                      bg-surface-2
                       p-4
                     "
                   >
-                    <p className="text-xs uppercase tracking-wider text-gray-600">
+                    <p className="text-xs uppercase tracking-wider text-muted">
                       Nom
                     </p>
 
-                    <p className="mt-2 font-semibold text-white">
+                    <p className="mt-2 font-semibold text-ink">
                       {dashboard.vendeur.name}
                     </p>
                   </div>
 
                   <div
                     className="
-                      rounded-xl
-                      border border-white/5
-                      bg-black/30
+                      rounded-md
+                      border border-line
+                      bg-surface-2
                       p-4
                     "
                   >
-                    <p className="text-xs uppercase tracking-wider text-gray-600">
+                    <p className="text-xs uppercase tracking-wider text-muted">
                       Email
                     </p>
 
-                    <p className="mt-2 break-all font-semibold text-white">
+                    <p className="mt-2 break-all font-semibold text-ink">
                       {dashboard.vendeur.email}
                     </p>
                   </div>

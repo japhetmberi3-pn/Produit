@@ -4,6 +4,7 @@ import { API_URL } from "@/lib/config";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import Navbar from "@/app/components/Navbar";
 interface Notification {
     id: string;
     type: string;
@@ -36,8 +37,6 @@ export default function NotificationsPage() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    const [userName, setUserName] = useState("");
-    const [mobileMenu, setMobileMenu] = useState(false);
 
     /*
      * TOKEN
@@ -51,24 +50,6 @@ export default function NotificationsPage() {
     };
 
     /*
-     * UTILISATEUR CONNECTÉ
-     */
-    useEffect(() => {
-        if (typeof window === "undefined") return;
-
-        const storedUser = localStorage.getItem("user");
-
-        if (storedUser) {
-            try {
-                const user = JSON.parse(storedUser);
-                setUserName(user?.name || "");
-            } catch {
-                setUserName("");
-            }
-        }
-    }, []);
-
-    /*
      * DÉCONNEXION
      */
     const forceLogout = useCallback(() => {
@@ -78,25 +59,6 @@ export default function NotificationsPage() {
         router.push("/");
     }, [router]);
 
-    const handleLogout = async () => {
-        const token = getToken();
-
-        try {
-            if (token) {
-                await fetch(`${API_URL}/logout`, {
-                    method: "POST",
-                    headers: {
-                        Accept: "application/json",
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
-            }
-        } catch (error) {
-            console.error("Erreur logout :", error);
-        } finally {
-            forceLogout();
-        }
-    };
 
     /*
      * RÉCUPÉRER LES NOTIFICATIONS
@@ -409,210 +371,36 @@ export default function NotificationsPage() {
     };
 
     return (
-        <main className="min-h-screen bg-black text-white">
+        <main className="min-h-screen bg-page text-ink">
             {/* ===================================================== */}
             {/* NAVIGATION */}
             {/* ===================================================== */}
 
-            <header className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
-                <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
-
-                    {/* LOGO */}
-                    <button
-                        onClick={() => router.push("/")}
-                        className="group flex items-center gap-3"
-                    >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg shadow-blue-500/20 transition group-hover:scale-105">
-                            <span className="text-lg font-black">
-                                X
-                            </span>
-                        </div>
-
-                        <div className="text-left">
-                            <div className="text-xl font-black tracking-tight">
-                                Shop
-                                <span className="text-blue-500">
-                                    X
-                                </span>
-                            </div>
-
-                            <div className="hidden text-[9px] uppercase tracking-[0.3em] text-gray-500 sm:block">
-                                Premium Store
-                            </div>
-                        </div>
-                    </button>
-
-                    {/* NAV DESKTOP */}
-                    <nav className="hidden items-center gap-1 lg:flex">
-                        <button
-                            onClick={() => router.push("/")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            Accueil
-                        </button>
-
-                        <button
-                            onClick={() => router.push("/Produits")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            Catalogue
-                        </button>
-
-                        <button
-                            onClick={() => router.push("/Panier")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            Panier
-                        </button>
-
-                        <button
-                            onClick={() => router.push("/Commandes")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            Commandes
-                        </button>
-
-                        <button
-                            onClick={() => router.push("/Messageries")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            💬 Messagerie
-                        </button>
-
-                        <button
-                            className="relative rounded-xl bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-blue-400"
-                        >
-                            🔔 Notifications
-
-                            {unreadCount > 0 && (
-                                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-500 px-1 text-[10px] font-bold text-white shadow-lg shadow-blue-500/30">
-                                    {unreadCount > 9
-                                        ? "9+"
-                                        : unreadCount}
-                                </span>
-                            )}
-                        </button>
-
-                        <button
-                            onClick={() => router.push("/Compte")}
-                            className="rounded-xl px-4 py-2.5 text-sm font-medium text-gray-400 transition hover:bg-white/5 hover:text-white"
-                        >
-                            Compte
-                        </button>
-                    </nav>
-
-                    {/* ACTIONS */}
-                    <div className="hidden items-center gap-3 lg:flex">
-                        {userName && (
-                            <button
-                                onClick={() =>
-                                    router.push("/Compte")
-                                }
-                                className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 transition hover:border-blue-500/30 hover:bg-white/10"
-                            >
-                                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-600 text-xs font-bold">
-                                    {userName
-                                        .charAt(0)
-                                        .toUpperCase()}
-                                </div>
-
-                                <span className="max-w-24 truncate text-sm text-gray-300">
-                                    {userName}
-                                </span>
-                            </button>
-                        )}
-
-                        <button
-                            onClick={handleLogout}
-                            className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-sm font-semibold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/10"
-                        >
-                            Déconnexion
-                        </button>
-                    </div>
-
-                    {/* MOBILE BUTTON */}
-                    <button
-                        onClick={() =>
-                            setMobileMenu(!mobileMenu)
-                        }
-                        className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-xl lg:hidden"
-                    >
-                        {mobileMenu ? "✕" : "☰"}
-                    </button>
-                </div>
-
-                {/* MENU MOBILE */}
-                {mobileMenu && (
-                    <div className="border-t border-white/10 bg-black/95 px-5 py-5 lg:hidden">
-                        <div className="flex flex-col gap-2">
-
-                            {[
-                                ["Accueil", "/"],
-                                ["Catalogue", "/Produits"],
-                                ["Panier", "/Panier"],
-                                ["Commandes", "/Commandes"],
-                                ["💬 Messagerie", "/Messageries"],
-                                ["🔔 Notifications", "/Notifications"],
-                                ["Compte", "/Compte"],
-                            ].map(([label, path]) => (
-                                <button
-                                    key={path}
-                                    onClick={() => {
-                                        setMobileMenu(false);
-                                        router.push(path);
-                                    }}
-                                    className={`rounded-xl px-4 py-3 text-left text-sm font-medium transition ${
-                                        path ===
-                                        "/Notifications"
-                                            ? "bg-blue-500/10 text-blue-400"
-                                            : "text-gray-400 hover:bg-white/5 hover:text-white"
-                                    }`}
-                                >
-                                    {label}
-                                </button>
-                            ))}
-
-                            <div className="my-2 border-t border-white/10" />
-
-                            <button
-                                onClick={handleLogout}
-                                className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-left text-sm font-semibold text-red-400"
-                            >
-                                Déconnexion
-                            </button>
-                        </div>
-                    </div>
-                )}
-            </header>
+            <Navbar />
 
             {/* ===================================================== */}
             {/* CONTENU */}
             {/* ===================================================== */}
 
             <div className="relative overflow-hidden">
-                {/* GLOW BACKGROUND */}
-                <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[120px]" />
-                <div className="pointer-events-none absolute -right-40 top-80 h-96 w-96 rounded-full bg-violet-600/10 blur-[120px]" />
 
                 <div className="relative mx-auto max-w-6xl px-5 py-10 lg:px-8">
 
                     {/* HERO */}
                     <div className="mb-10">
-                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-400">
-                            <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-lg shadow-blue-400" />
+                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand">
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand text-on-brand" />
                             Centre de notifications
                         </div>
 
                         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                             <div>
-                                <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
+                                <h1 className="text-4xl font-display font-semibold tracking-tight sm:text-5xl">
                                     Vos{" "}
-                                    <span className="bg-gradient-to-r from-blue-400 via-blue-500 to-violet-500 bg-clip-text text-transparent">
-                                        notifications
-                                    </span>
+                                    notifications
                                 </h1>
 
-                                <p className="mt-3 max-w-2xl text-gray-400">
+                                <p className="mt-3 max-w-2xl text-muted">
                                     Retrouvez ici toutes les informations
                                     importantes concernant vos achats et
                                     votre compte ShopX.
@@ -620,17 +408,14 @@ export default function NotificationsPage() {
                             </div>
 
                             {/* COMPTEUR */}
-                            <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-xl">
-                                    🔔
-                                </div>
+                            <div className="flex items-center gap-3 rounded-lg border border-line bg-surface px-5 py-4">
 
                                 <div>
-                                    <p className="text-2xl font-black text-white">
+                                    <p className="text-2xl font-display font-semibold text-ink">
                                         {unreadCount}
                                     </p>
 
-                                    <p className="text-xs text-gray-500">
+                                    <p className="text-xs text-muted">
                                         non lue
                                         {unreadCount > 1
                                             ? "s"
@@ -642,16 +427,16 @@ export default function NotificationsPage() {
                     </div>
 
                     {/* ACTION BAR */}
-                    <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="mb-8 flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="h-10 w-1 rounded-full bg-gradient-to-b from-blue-500 to-violet-500" />
+                            <div className="h-10 w-1 rounded-full bg-brand text-on-brand" />
 
                             <div>
-                                <p className="text-sm font-semibold text-white">
+                                <p className="text-sm font-semibold text-ink">
                                     Centre de notification
                                 </p>
 
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-muted">
                                     Gérez vos alertes ShopX
                                 </p>
                             </div>
@@ -664,34 +449,22 @@ export default function NotificationsPage() {
                                 unreadCount === 0 ||
                                 markingAll
                             }
-                            className="rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-3 text-sm font-bold shadow-lg shadow-blue-500/10 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-md bg-brand px-5 py-3 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40 text-on-brand"
                         >
                             {markingAll
                                 ? "Traitement..."
-                                : "✓ Tout marquer comme lu"}
+                                : "Tout marquer comme lu"}
                         </button>
                     </div>
 
                     {/* ERREUR */}
                     {error && (
-                        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-500/20 bg-red-500/5 p-4 text-red-400">
-                            <span className="text-xl">⚠️</span>
-
-                            <div>
-                                <p className="font-semibold">
-                                    Une erreur est survenue
-                                </p>
-
-                                <p className="mt-1 text-sm text-red-400/80">
-                                    {error}
-                                </p>
-                            </div>
-                        </div>
+                        <p role="alert" className="notice mb-6">{error}</p>
                     )}
 
                     {/* SUCCÈS */}
                     {success && (
-                        <div className="mb-6 flex items-start gap-3 rounded-2xl border border-green-500/20 bg-green-500/5 p-4 text-green-400">
+                        <div className="mb-6 flex items-start gap-3 rounded-lg border border-success/20 bg-success/5 p-4 text-success">
                             <span className="text-xl">✓</span>
 
                             <div>
@@ -699,7 +472,7 @@ export default function NotificationsPage() {
                                     Opération réussie
                                 </p>
 
-                                <p className="mt-1 text-sm text-green-400/80">
+                                <p className="mt-1 text-sm text-success/80">
                                     {success}
                                 </p>
                             </div>
@@ -708,32 +481,28 @@ export default function NotificationsPage() {
 
                     {/* CHARGEMENT */}
                     {loading ? (
-                        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-16 text-center">
-                            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-blue-500/20 border-t-blue-500" />
+                        <div className="rounded-xl border border-line bg-surface p-16 text-center">
+                            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-brand/20 border-t-brand" />
 
                             <h2 className="text-lg font-bold">
                                 Chargement
                             </h2>
 
-                            <p className="mt-2 text-sm text-gray-500">
+                            <p className="mt-2 text-sm text-muted">
                                 Récupération de vos notifications...
                             </p>
                         </div>
                     ) : notifications.length === 0 ? (
                         /* AUCUNE NOTIFICATION */
-                        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.04] to-white/[0.01] p-12 text-center">
-                            <div className="pointer-events-none absolute left-1/2 top-0 h-40 w-40 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[70px]" />
+                        <div className="relative overflow-hidden rounded-xl border border-line bg-transparent p-12 text-center">
 
                             <div className="relative">
-                                <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-500/20 bg-blue-500/10 text-4xl">
-                                    🔔
-                                </div>
 
-                                <h2 className="text-2xl font-black">
+                                <h2 className="text-2xl font-display font-semibold">
                                     Aucune notification
                                 </h2>
 
-                                <p className="mx-auto mt-3 max-w-md text-gray-500">
+                                <p className="mx-auto mt-3 max-w-md text-muted">
                                     Vous êtes à jour. Les nouvelles
                                     notifications apparaîtront ici
                                     automatiquement.
@@ -745,188 +514,179 @@ export default function NotificationsPage() {
                                             "/Produits"
                                         )
                                     }
-                                    className="mt-7 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3 text-sm font-bold shadow-lg shadow-blue-500/10 transition hover:-translate-y-0.5"
+                                    className="mt-7 rounded-md bg-brand px-6 py-3 text-sm font-bold transition text-on-brand"
                                 >
                                     Découvrir le catalogue →
                                 </button>
                             </div>
-                        </div>
-                    ) : (
-                        /* LISTE */
-                        <div className="space-y-4">
-                            {notifications.map(
-                                (notification) => {
-                                    const isUnread =
-                                        notification.read_at ===
-                                        null;
+                </div>
+            ) : (
+                /* LISTE */
+                <div className="space-y-4">
+                    {notifications.map(
+                        (notification) => {
+                            const isUnread =
+                                notification.read_at ===
+                                null;
 
-                                    return (
-                                        <div
-                                            key={
-                                                notification.id
-                                            }
-                                            className={`group relative overflow-hidden rounded-2xl border p-5 transition duration-300 hover:-translate-y-0.5 ${
-                                                isUnread
-                                                    ? "border-blue-500/30 bg-gradient-to-r from-blue-950/30 to-violet-950/20 shadow-lg shadow-blue-950/10"
-                                                    : "border-white/10 bg-white/[0.025] hover:border-white/20"
-                                            }`}
-                                        >
-                                            {/* INDICATEUR NON LUE */}
-                                            {isUnread && (
-                                                <div className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-blue-400 to-violet-500" />
-                                            )}
+                            return (
+                                <div
+                                    key={
+                                        notification.id
+                                    }
+                                    className={`group relative overflow-hidden rounded-lg border p-5 transition duration-300  ${
+                                        isUnread
+                                            ? "border-brand/30 bg-brand/30"
+                                            : "border-line bg-surface hover:border-ink/20"
+                                    }`}
+                                >
+                                    {/* INDICATEUR NON LUE */}
+                                    {isUnread && (
+                                        <div className="absolute left-0 top-0 h-full w-1 bg-brand text-on-brand" />
+                                    )}
 
-                                            <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                                    <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
 
-                                                {/* CONTENU */}
-                                                <div className="flex min-w-0 gap-4">
-                                                    <div
-                                                        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl ${
-                                                            isUnread
-                                                                ? "bg-blue-500/15 text-blue-400 ring-1 ring-blue-500/20"
-                                                                : "bg-white/5 text-gray-500"
-                                                        }`}
-                                                    >
-                                                        🔔
-                                                    </div>
+                                        {/* CONTENU */}
+                                        <div className="flex min-w-0 gap-4">
 
-                                                    <div className="min-w-0">
-                                                        <div className="flex flex-wrap items-center gap-2">
-                                                            <h3 className="font-bold text-white">
-                                                                {notification
-                                                                    .data
-                                                                    ?.message ||
-                                                                    "Nouvelle notification"}
-                                                            </h3>
+                        <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-bold text-ink">
+                                    {notification
+                                        .data
+                                        ?.message ||
+                                        "Nouvelle notification"}
+                                </h3>
 
-                                                            {isUnread && (
-                                                                <span className="rounded-full bg-blue-500/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-400">
-                                                                    Nouveau
-                                                                </span>
-                                                            )}
-                                                        </div>
+                                {isUnread && (
+                                    <span className="rounded-full bg-brand/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">
+                                        Nouveau
+                                    </span>
+                                )}
+                            </div>
 
-                                                        {/* PRODUIT */}
-                                                        {notification
-                                                            .data
-                                                            ?.product_name && (
-                                                            <div className="mt-3 rounded-xl border border-white/5 bg-black/20 px-3 py-2">
-                                                                <p className="text-xs uppercase tracking-wider text-gray-600">
-                                                                    Produit
-                                                                </p>
+                            {/* PRODUIT */}
+                            {notification
+                                .data
+                                ?.product_name && (
+                                <div className="mt-3 rounded-md border border-line bg-surface-2 px-3 py-2">
+                                    <p className="text-xs uppercase tracking-wider text-muted">
+                                        Produit
+                                    </p>
 
-                                                                <p className="mt-1 text-sm font-semibold text-gray-300">
-                                                                    {
-                                                                        notification
-                                                                            .data
-                                                                            .product_name
-                                                                    }
-                                                                </p>
-                                                            </div>
-                                                        )}
+                                    <p className="mt-1 text-sm font-semibold text-ink-soft">
+                                        {
+                                            notification
+                                                .data
+                                                .product_name
+                                        }
+                                    </p>
+                                </div>
+                            )}
 
-                                                        {/* QUANTITÉ */}
-                                                        {notification
-                                                            .data
-                                                            ?.quantity !==
-                                                            undefined && (
-                                                            <p className="mt-3 text-sm text-gray-500">
-                                                                Quantité :{" "}
-                                                                <span className="font-semibold text-gray-300">
-                                                                    {
-                                                                        notification
-                                                                            .data
-                                                                            .quantity
-                                                                    }
-                                                                </span>
-                                                            </p>
-                                                        )}
+                            {/* QUANTITÉ */}
+                            {notification
+                                .data
+                                ?.quantity !==
+                                undefined && (
+                                <p className="mt-3 text-sm text-muted">
+                                    Quantité :{" "}
+                                    <span className="font-semibold text-ink-soft">
+                                        {
+                                            notification
+                                                .data
+                                                .quantity
+                                        }
+                                    </span>
+                                </p>
+                            )}
 
-                                                        {/* DATE */}
-                                                        <p className="mt-3 text-xs text-gray-600">
-                                                            {new Date(
-                                                                notification.created_at
-                                                            ).toLocaleString(
-                                                                "fr-FR"
-                                                            )}
-                                                        </p>
+                            {/* DATE */}
+                            <p className="mt-3 text-xs text-muted">
+                                {new Date(
+                                    notification.created_at
+                                ).toLocaleString(
+                                    "fr-FR"
+                                )}
+                            </p>
 
-                                                        {/* STATUT */}
-                                                        <div className="mt-3 flex items-center gap-2">
-                                                            <span
-                                                                className={`h-1.5 w-1.5 rounded-full ${
-                                                                    isUnread
-                                                                        ? "bg-blue-400 shadow-lg shadow-blue-400"
-                                                                        : "bg-green-400"
-                                                                }`}
-                                                            />
+                            {/* STATUT */}
+                            <div className="mt-3 flex items-center gap-2">
+                                <span
+                                    className={`h-1.5 w-1.5 rounded-full ${
+                                        isUnread
+                                            ? "bg-brand text-on-brand"
+                                            : "bg-success text-on-brand"
+                                    }`}
+                                />
 
-                                                            <span
-                                                                className={`text-xs font-semibold ${
-                                                                    isUnread
-                                                                        ? "text-blue-400"
-                                                                        : "text-green-400"
-                                                                }`}
-                                                            >
-                                                                {isUnread
-                                                                    ? "Non lue"
-                                                                    : "Lue"}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                {/* ACTIONS */}
-                                                <div className="flex shrink-0 gap-2 md:pt-1">
-                                                    {isUnread && (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() =>
-                                                                markAsRead(
-                                                                    notification.id
-                                                                )
-                                                            }
-                                                            disabled={
-                                                                processingId ===
-                                                                    notification.id ||
-                                                                markingAll
-                                                            }
-                                                            className="rounded-xl border border-green-500/20 bg-green-500/5 px-4 py-2.5 text-xs font-bold text-green-400 transition hover:border-green-500/40 hover:bg-green-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-                                                        >
-                                                            {processingId ===
-                                                            notification.id
-                                                                ? "..."
-                                                                : "✓ Lu"}
-                                                        </button>
-                                                    )}
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            deleteNotification(
-                                                                notification.id
-                                                            )
-                                                        }
-                                                        disabled={
-                                                            processingId ===
-                                                                notification.id ||
-                                                            markingAll
-                                                        }
-                                                        className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-2.5 text-xs font-bold text-red-400 transition hover:border-red-500/40 hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40"
-                                                    >
-                                                        {processingId ===
-                                                        notification.id
-                                                            ? "..."
-                                                            : "Supprimer"}
-                                                    </button>
-                                                </div>
+                                <span
+                                    className={`text-xs font-semibold ${
+                                        isUnread
+                                            ? "text-brand"
+                                            : "text-success"
+                                    }`}
+                                                >
+                                                    {isUnread
+                                                        ? "Non lue"
+                                                        : "Lue"}
+                                                </span>
                                             </div>
                                         </div>
-                                    );
-                                }
-                            )}
-                        </div>
+                                    </div>
+
+                                        {/* ACTIONS */}
+                                        <div className="flex shrink-0 gap-2 md:pt-1">
+                                            {isUnread && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        markAsRead(
+                                                            notification.id
+                                                        )
+                                                    }
+                                                    disabled={
+                                                        processingId ===
+                                                            notification.id ||
+                                                        markingAll
+                                                    }
+                                                    className="rounded-md border border-success/20 bg-success/5 px-4 py-2.5 text-xs font-bold text-success transition hover:border-success/40 hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-40"
+                                                >
+                                                    {processingId ===
+                                                    notification.id
+                                                        ? "..."
+                                                        : "Lu"}
+                                                </button>
+                                            )}
+
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    deleteNotification(
+                                                        notification.id
+                                                    )
+                                                }
+                                                disabled={
+                                                    processingId ===
+                                                        notification.id ||
+                                                    markingAll
+                                                }
+                                                className="rounded-md border border-danger/20 bg-danger/5 px-4 py-2.5 text-xs font-bold text-danger transition hover:border-danger/40 hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-40"
+                                            >
+                                                {processingId ===
+                                                notification.id
+                                                    ? "..."
+                                                    : "Supprimer"}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            );
+                        }
                     )}
+                </div>
+            )}
 
                     {/* FOOTER NAVIGATION */}
                     <div className="mt-10 grid gap-3 sm:grid-cols-3">
@@ -934,17 +694,14 @@ export default function NotificationsPage() {
                             onClick={() =>
                                 router.push("/Produits")
                             }
-                            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-blue-500/20 hover:bg-blue-500/5"
+                            className="group rounded-lg border border-line bg-surface p-4 text-left transition hover:border-brand/20 hover:bg-brand/5"
                         >
-                            <div className="mb-2 text-xl">
-                                🛍️
-                            </div>
 
                             <p className="font-bold">
                                 Catalogue
                             </p>
 
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-muted">
                                 Découvrir les produits
                             </p>
                         </button>
@@ -953,17 +710,14 @@ export default function NotificationsPage() {
                             onClick={() =>
                                 router.push("/Commandes")
                             }
-                            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-blue-500/20 hover:bg-blue-500/5"
+                            className="group rounded-lg border border-line bg-surface p-4 text-left transition hover:border-brand/20 hover:bg-brand/5"
                         >
-                            <div className="mb-2 text-xl">
-                                📦
-                            </div>
 
                             <p className="font-bold">
                                 Mes commandes
                             </p>
 
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-muted">
                                 Suivre vos achats
                             </p>
                         </button>
@@ -972,17 +726,14 @@ export default function NotificationsPage() {
                             onClick={() =>
                                 router.push("/Compte")
                             }
-                            className="group rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-blue-500/20 hover:bg-blue-500/5"
+                            className="group rounded-lg border border-line bg-surface p-4 text-left transition hover:border-brand/20 hover:bg-brand/5"
                         >
-                            <div className="mb-2 text-xl">
-                                👤
-                            </div>
 
                             <p className="font-bold">
                                 Mon compte
                             </p>
 
-                            <p className="mt-1 text-xs text-gray-500">
+                            <p className="mt-1 text-xs text-muted">
                                 Gérer votre profil
                             </p>
                         </button>

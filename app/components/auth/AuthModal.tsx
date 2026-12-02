@@ -33,7 +33,7 @@ export default function AuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-slate-950/50 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-surface sm:items-center sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -42,7 +42,7 @@ export default function AuthModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-title"
-        className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 shadow-2xl sm:max-w-md sm:rounded-3xl sm:p-8"
+        className="max-h-[94vh] w-full overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 sm:max-w-md sm:rounded-xl sm:p-8"
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>

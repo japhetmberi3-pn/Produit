@@ -51,8 +51,8 @@ function CountBadge({ count, tone = "accent" }: { count: number; tone?: "accent"
 
   return (
     <span
-      className={`absolute -right-1.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold ring-2 ring-surface ${
-        tone === "accent" ? "bg-accent text-on-accent" : "bg-brand text-on-brand"
+      className={`absolute -right-1.5 -top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold ring-2 ring-chrome ${
+        tone === "accent" ? "bg-accent text-on-accent" : "bg-surface text-ink"
       }`}
     >
       {count > 99 ? "99+" : count}
@@ -80,7 +80,7 @@ function IconLink({
       href={href}
       aria-label={count > 0 ? `${label} (${count})` : label}
       title={label}
-      className={`relative flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition hover:bg-surface-2 hover:text-ink ${className}`}
+      className={`relative flex h-10 w-10 items-center justify-center rounded-full text-on-chrome-muted transition hover:bg-chrome-soft hover:text-on-chrome ${className}`}
     >
       {children}
       <CountBadge count={count} tone={tone} />
@@ -225,12 +225,12 @@ export default function Navbar() {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
         placeholder="Rechercher un produit, une marque..."
-        className="h-11 w-full rounded-full border border-line bg-surface-2 pl-4 pr-12 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand focus:bg-surface focus:ring-4 focus:ring-brand/15"
+        className="h-11 w-full rounded-md border border-transparent bg-surface pl-4 pr-12 text-sm text-ink outline-none transition placeholder:text-muted focus:border-accent"
       />
       <button
         type="submit"
         aria-label="Lancer la recherche"
-        className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-brand text-on-brand transition hover:bg-brand-hover"
+        className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded bg-brand text-on-brand transition hover:bg-brand-hover"
       >
         <SearchIcon size={17} />
       </button>
@@ -239,7 +239,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-line bg-surface">
+        <div className="bg-chrome">
         {/* ===================== LIGNE PRINCIPALE ===================== */}
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-6 md:px-6">
           <button
@@ -247,7 +248,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={menuOpen}
-            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition hover:bg-surface-2 lg:hidden"
+            className="-ml-2 flex h-10 w-10 items-center justify-center rounded-full text-on-chrome transition hover:bg-chrome-soft lg:hidden"
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
@@ -258,11 +259,8 @@ export default function Navbar() {
             className="flex shrink-0 items-center gap-2"
             aria-label="ShopX — accueil"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-lg font-black text-on-brand">
-              X
-            </span>
-            <span className="hidden text-xl font-extrabold tracking-tight text-ink sm:block">
-              Shop<span className="text-brand">X</span>
+            <span className="font-display text-2xl font-bold tracking-[-0.04em] text-on-chrome">
+              shopx<span className="text-accent">.</span>
             </span>
           </Link>
 
@@ -274,7 +272,7 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
               title={isDark ? "Mode clair" : "Mode sombre"}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition hover:bg-surface-2 hover:text-ink"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-on-chrome-muted transition hover:bg-chrome-soft hover:text-on-chrome"
             >
               {isDark ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -302,10 +300,10 @@ export default function Navbar() {
             {user ? (
               <Link
                 href="/Compte"
-                className="ml-1 flex items-center gap-2 rounded-full py-1 pl-1 pr-1 transition hover:bg-surface-2 md:pr-3"
+                className="ml-1 flex items-center gap-2 rounded-full py-1 pl-1 pr-1 transition hover:bg-chrome-soft md:pr-3"
                 title="Mon compte"
               >
-                <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-bold text-brand">
+                <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-accent text-sm font-bold text-on-accent">
                   {user.profile_photo_url ? (
                     // eslint-disable-next-line @next/next/no-img-element -- URL externe fournie par l'API
                     <img src={user.profile_photo_url} alt="" className="h-full w-full object-cover" />
@@ -314,8 +312,8 @@ export default function Navbar() {
                   )}
                 </span>
                 <span className="hidden text-left leading-tight md:block">
-                  <span className="block text-[11px] text-muted">Bonjour,</span>
-                  <span className="block max-w-[110px] truncate text-sm font-semibold text-ink">
+                  <span className="block text-[11px] text-on-chrome-muted">Bonjour,</span>
+                  <span className="block max-w-[110px] truncate text-sm font-semibold text-on-chrome">
                     {firstName || "Mon compte"}
                   </span>
                 </span>
@@ -324,7 +322,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setAuthMode("login")}
-                className="ml-1 flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-sm font-semibold text-on-brand transition hover:bg-brand-hover"
+                className="ml-1 flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent transition hover:bg-accent-hover"
               >
                 <UserIcon size={17} />
                 <span className="hidden sm:inline">Se connecter</span>
@@ -335,6 +333,7 @@ export default function Navbar() {
 
         {/* ===================== RECHERCHE MOBILE ===================== */}
         <div className="px-4 pb-3 md:hidden">{searchForm("navbar-search-mobile")}</div>
+        </div>
 
         {/* ===================== LIENS (DESKTOP) ===================== */}
         <nav aria-label="Navigation principale" className="hidden border-t border-line lg:block">
@@ -346,7 +345,7 @@ export default function Navbar() {
                 aria-current={isActive(href) ? "page" : undefined}
                 className={`relative flex h-full items-center px-3 text-sm font-medium transition ${
                   isActive(href)
-                    ? "text-brand after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand"
+                    ? "text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:bg-accent"
                     : "text-ink-soft hover:text-ink"
                 }`}
               >
@@ -363,7 +362,7 @@ export default function Navbar() {
               {isSeller && (
                 <Link
                   href="/Vendeur"
-                  className="rounded-full bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-on-brand"
+                  className="rounded-md bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-on-brand"
                 >
                   Espace vendeur
                 </Link>
@@ -371,7 +370,7 @@ export default function Navbar() {
               {user?.role === "admin" && (
                 <Link
                   href="/Admin"
-                  className="rounded-full bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-on-brand"
+                  className="rounded-md bg-brand-soft px-3 py-1.5 text-xs font-semibold text-brand transition hover:bg-brand hover:text-on-brand"
                 >
                   Administration
                 </Link>
@@ -422,7 +421,7 @@ export default function Navbar() {
                     key={href}
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition ${
+                    className={`flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium transition ${
                       isActive(href) ? "bg-brand-soft text-brand" : "text-ink-soft hover:bg-surface-2"
                     }`}
                   >
@@ -441,7 +440,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="mt-1 flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-danger transition hover:bg-danger-soft"
+                  className="mt-1 flex items-center gap-3 rounded-md px-3 py-3 text-left text-sm font-medium text-danger transition hover:bg-danger-soft"
                 >
                   <LogoutIcon size={18} /> Déconnexion
                 </button>

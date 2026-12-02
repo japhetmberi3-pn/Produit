@@ -65,7 +65,7 @@ export default function AuthForm({
     } catch (err) {
       setError(
         err instanceof TypeError
-          ? "Impossible de contacter le serveur. Vérifiez que Laravel est lancé."
+          ? "Le serveur ne répond pas. Vérifiez votre connexion et réessayez."
           : errorMessage(err, "Une erreur est survenue.")
       );
     } finally {
@@ -179,7 +179,7 @@ export default function AuthForm({
         </label>
 
         {error && (
-          <p role="alert" className="rounded-xl bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
+          <p role="alert" className="notice">
             {error}
           </p>
         )}

@@ -495,19 +495,12 @@ export default function FavorisPage() {
    */
 
   return (
-    <main className="min-h-screen bg-[#020407] text-white">
+    <main className="min-h-screen bg-page text-ink">
 
       {/* =====================================================
           BACKGROUND
       ===================================================== */}
 
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-
-        <div className="absolute left-[-15%] top-[-15%] h-[500px] w-[500px] rounded-full bg-blue-600/[0.08] blur-[140px]" />
-
-        <div className="absolute right-[-10%] top-[20%] h-[450px] w-[450px] rounded-full bg-cyan-400/[0.06] blur-[140px]" />
-
-      </div>
 
       {/* =====================================================
           NAVIGATION GLOBALE SHOPX
@@ -527,35 +520,22 @@ export default function FavorisPage() {
 
         <AnimatedContainer>
 
-          <section className="mb-10 overflow-hidden rounded-3xl border border-red-400/10 bg-gradient-to-br from-red-500/[0.06] via-[#05070b] to-blue-500/[0.04] p-8">
+          <section className="mb-10 overflow-hidden rounded-xl border border-line bg-surface p-8">
 
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
 
               <div>
 
-                <div className="mb-4 flex items-center gap-2">
 
-                  <span className="text-2xl text-red-400">
-                    ♥
-                  </span>
-
-                  <span className="text-xs font-black uppercase tracking-[0.3em] text-red-400">
-                    SHOPX FAVORIS
-                  </span>
-
-                </div>
-
-                <h1 className="text-4xl font-black md:text-5xl">
+                <h1 className="text-4xl font-display font-semibold md:text-5xl">
 
                   Mes{" "}
 
-                  <span className="bg-gradient-to-r from-red-300 to-pink-400 bg-clip-text text-transparent">
-                    favoris
-                  </span>
+                  favoris
 
                 </h1>
 
-                <p className="mt-4 max-w-xl text-sm leading-7 text-zinc-500">
+                <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
                   Retrouvez ici les produits
                   que vous souhaitez garder
                   de côté.
@@ -563,13 +543,13 @@ export default function FavorisPage() {
 
               </div>
 
-              <div className="rounded-2xl border border-red-400/15 bg-red-500/[0.04] px-6 py-5">
+              <div className="rounded-lg border border-danger/15 bg-danger/[0.04] px-6 py-5">
 
-                <p className="text-[9px] uppercase tracking-wider text-zinc-600">
+                <p className="text-[9px] uppercase tracking-wider text-muted">
                   Produits favoris
                 </p>
 
-                <p className="mt-1 text-3xl font-black text-red-400">
+                <p className="mt-1 text-3xl font-display font-semibold text-danger">
                   {products.length}
                 </p>
 
@@ -589,7 +569,7 @@ export default function FavorisPage() {
 
           <AnimatedContainer delay={0.1}>
 
-            <div className="mb-8 rounded-2xl border border-red-500/20 bg-red-500/[0.06] p-4 text-sm text-red-400">
+            <div role="alert" className="notice mb-8">
               {error}
             </div>
 
@@ -609,9 +589,9 @@ export default function FavorisPage() {
 
               <div className="text-center">
 
-                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-r-red-400 border-t-red-400" />
+                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-line border-r-danger border-t-danger" />
 
-                <p className="text-sm text-zinc-600">
+                <p className="text-sm text-muted">
                   Chargement de vos favoris...
                 </p>
 
@@ -629,17 +609,17 @@ export default function FavorisPage() {
 
           <AnimatedContainer delay={0.2}>
 
-            <div className="rounded-3xl border border-white/10 bg-[#05070a] p-14 text-center">
+            <div className="rounded-xl border border-line bg-surface p-14 text-center">
 
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-red-400/15 bg-red-500/[0.05] text-3xl text-red-400">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-lg border border-danger/15 bg-danger/[0.05] text-3xl text-danger">
                 ♡
               </div>
 
-              <h2 className="text-xl font-black">
+              <h2 className="text-xl font-bold">
                 Aucun favori
               </h2>
 
-              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-zinc-600">
+              <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
                 Ajoutez des produits à vos
                 favoris depuis le catalogue
                 ShopX pour les retrouver ici.
@@ -647,7 +627,7 @@ export default function FavorisPage() {
 
               <Link
                 href="/Produits"
-                className="mt-6 inline-flex rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400 px-6 py-3 text-sm font-black text-white transition hover:shadow-[0_0_30px_rgba(59,130,246,0.25)]"
+                className="mt-6 inline-flex rounded-md bg-brand px-6 py-3 text-sm font-bold text-on-brand transition"
               >
                 Découvrir les produits
               </Link>
@@ -678,19 +658,19 @@ export default function FavorisPage() {
                   }
                 >
 
-                  <article className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#05070a] transition duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-[0_20px_60px_rgba(239,68,68,0.08)]">
+                  <article className="group relative overflow-hidden rounded-xl border border-line bg-surface transition duration-300 hover:border-danger/30">
 
-                    <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400 to-transparent opacity-60" />
+                    <div className="absolute left-0 right-0 top-0 h-px bg-danger opacity-60" />
 
                     {/* =================================================
                         PRODUIT
                     ================================================= */}
 
-                    <div className="relative border-b border-white/[0.06] p-6">
+                    <div className="relative border-b border-line p-6">
 
                       <div className="mb-5 flex items-start justify-between">
 
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-500/10 text-3xl text-blue-300">
+                        <div className="flex h-16 w-16 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-3xl text-brand">
                           ◈
                         </div>
 
@@ -701,7 +681,7 @@ export default function FavorisPage() {
                               product.id
                             )
                           }
-                          className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-400/30 bg-red-500/10 text-xl text-red-400 transition hover:border-red-400/50 hover:bg-red-500/20 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]"
+                          className="flex h-11 w-11 items-center justify-center rounded-md border border-danger/30 bg-danger/10 text-xl text-danger transition hover:border-danger/50 hover:bg-danger/20"
                           title="Retirer des favoris"
                           aria-label="Retirer des favoris"
                         >
@@ -710,11 +690,11 @@ export default function FavorisPage() {
 
                       </div>
 
-                      <h2 className="line-clamp-1 text-xl font-black">
+                      <h2 className="line-clamp-1 text-xl font-bold">
                         {product.name}
                       </h2>
 
-                      <p className="mt-2 min-h-[42px] text-sm leading-6 text-zinc-600">
+                      <p className="mt-2 min-h-[42px] text-sm leading-6 text-muted">
                         {product.description ||
                           "Aucune description disponible."}
                       </p>
@@ -738,20 +718,20 @@ export default function FavorisPage() {
                               `/Boutique/${product.shop?.id}`
                             )
                           }
-                          className="mb-5 flex w-full items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 text-left transition hover:border-blue-400/20 hover:bg-blue-500/[0.04]"
+                          className="mb-5 flex w-full items-center gap-3 rounded-lg border border-line bg-surface p-4 text-left transition hover:border-brand/20 hover:bg-brand/[0.04]"
                         >
 
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/15 bg-blue-500/10 text-blue-300">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-brand/15 bg-brand/10 text-brand">
                             ◇
                           </div>
 
                           <div className="min-w-0">
 
-                            <p className="text-[9px] uppercase tracking-wider text-zinc-600">
+                            <p className="text-[9px] uppercase tracking-wider text-muted">
                               Boutique
                             </p>
 
-                            <p className="truncate text-sm font-bold text-blue-300">
+                            <p className="truncate text-sm font-bold text-brand">
                               {product.shop.name}
                             </p>
 
@@ -767,11 +747,11 @@ export default function FavorisPage() {
 
                         <div>
 
-                          <p className="text-[9px] font-bold uppercase tracking-wider text-zinc-600">
+                          <p className="text-[9px] font-bold uppercase tracking-wider text-muted">
                             Prix
                           </p>
 
-                          <p className="mt-1 text-2xl font-black text-blue-300">
+                          <p className="mt-1 text-2xl font-display font-semibold text-brand">
 
                             {Number(
                               product.price
@@ -779,7 +759,7 @@ export default function FavorisPage() {
                               "fr-FR"
                             )}{" "}
 
-                            <span className="text-sm text-cyan-400">
+                            <span className="text-sm text-brand">
                               FCFA
                             </span>
 
@@ -789,15 +769,15 @@ export default function FavorisPage() {
 
                         <div className="text-right">
 
-                          <p className="text-[9px] uppercase tracking-wider text-zinc-600">
+                          <p className="text-[9px] uppercase tracking-wider text-muted">
                             Stock
                           </p>
 
                           <p
-                            className={`mt-1 text-lg font-black ${
+                            className={`mt-1 text-lg font-bold ${
                               product.stock > 0
-                                ? "text-emerald-400"
-                                : "text-red-400"
+                                ? "text-success"
+                                : "text-danger"
                             }`}
                           >
                             {product.stock}
@@ -819,10 +799,10 @@ export default function FavorisPage() {
                         disabled={
                           product.stock <= 0
                         }
-                        className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-400 px-5 py-3 text-sm font-black text-white transition hover:shadow-[0_0_25px_rgba(59,130,246,0.2)] disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:bg-none disabled:text-zinc-600"
+                        className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-bold text-on-brand transition disabled:cursor-not-allowed disabled:bg-surface disabled:bg-none disabled:text-muted"
                       >
                         {product.stock > 0
-                          ? "🛒 Ajouter au panier"
+                          ? "Ajouter au panier"
                           : "Rupture de stock"}
                       </button>
 

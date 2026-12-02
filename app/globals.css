@@ -16,23 +16,33 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --page: #f4f6fa;
+  /* Fond blanc, neutres légèrement chauds */
+  /* Fond blanc cassé : les cartes blanches ressortent */
+  --page: #e7e3da;
   --surface: #ffffff;
-  --surface-2: #f1f4f9;
-  --ink: #0f172a;
-  --ink-soft: #334155;
-  --muted: #64748b;
-  --line: #e2e8f0;
+  --surface-2: #efece6;
+  --ink: #0f0f0f;
+  --ink-soft: #262626;
+  --muted: #4f4f4f;
+  --line: #d2cdc2;
 
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
-  --brand-soft: #eff6ff;
+  /* Barre du haut / pied de page : noir */
+  --chrome: #0f0f0f;
+  --chrome-soft: #1f1f1f;
+  --on-chrome: #ffffff;
+  --on-chrome-muted: #b5b5b5;
+
+  /* Couleur signature 1 : vert sapin */
+  --brand: #1f4d3a;
+  --brand-hover: #163a2b;
+  --brand-soft: #e8efea;
   --on-brand: #ffffff;
 
-  --accent: #f97316;
-  --accent-hover: #ea580c;
-  --accent-soft: #fff7ed;
-  --on-accent: #ffffff;
+  /* Couleur signature 2 : jaune safran */
+  --accent: #f2b632;
+  --accent-hover: #e2a41c;
+  --accent-soft: #fdf3d9;
+  --on-accent: #141414;
 
   --success: #15803d;
   --success-soft: #f0fdf4;
@@ -44,23 +54,28 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --page: #0b0f17;
-  --surface: #121926;
-  --surface-2: #1a2232;
-  --ink: #e8edf5;
-  --ink-soft: #cbd5e1;
-  --muted: #94a3b8;
-  --line: #263044;
+  --page: #111311;
+  --surface: #181b18;
+  --surface-2: #20241f;
+  --ink: #f1f0ea;
+  --ink-soft: #d3d1c8;
+  --muted: #9c9a90;
+  --line: #2d312c;
 
-  --brand: #3b82f6;
-  --brand-hover: #60a5fa;
-  --brand-soft: #172554;
-  --on-brand: #ffffff;
+  --chrome: #0a0b0a;
+  --chrome-soft: #1a1c1a;
+  --on-chrome: #f1f0ea;
+  --on-chrome-muted: #9c9a90;
 
-  --accent: #fb923c;
-  --accent-hover: #fdba74;
-  --accent-soft: #3b2412;
-  --on-accent: #1c1917;
+  --brand: #6fbf98;
+  --brand-hover: #8fd1b0;
+  --brand-soft: #1b2e24;
+  --on-brand: #0d1a13;
+
+  --accent: #f5c252;
+  --accent-hover: #f8d27e;
+  --accent-soft: #352a12;
+  --on-accent: #141414;
 
   --success: #4ade80;
   --success-soft: #0f2a1a;
@@ -77,6 +92,10 @@
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-chrome: var(--chrome);
+  --color-chrome-soft: var(--chrome-soft);
+  --color-on-chrome: var(--on-chrome);
+  --color-on-chrome-muted: var(--on-chrome-muted);
 
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
@@ -94,8 +113,8 @@
   --color-danger-soft: var(--danger-soft);
   --color-star: var(--star);
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
 }
 
 body {
@@ -111,15 +130,30 @@ body {
 ========================================================= */
 
 .product-visual {
-  background:
-    radial-gradient(circle at 80% 15%, hsl(var(--h) 90% 97% / 0.9), transparent 45%),
-    linear-gradient(135deg, hsl(var(--h) 75% 93%), hsl(calc(var(--h) + 35) 70% 85%));
-  color: hsl(var(--h) 55% 32%);
+  font-family: var(--font-display);
 }
 
-[data-theme="dark"] .product-visual {
-  background:
-    radial-gradient(circle at 80% 15%, hsl(var(--h) 60% 40% / 0.35), transparent 45%),
-    linear-gradient(135deg, hsl(var(--h) 35% 17%), hsl(calc(var(--h) + 35) 35% 24%));
-  color: hsl(var(--h) 70% 78%);
+/* =========================================================
+   MESSAGES (erreur / succès / info)
+   Un seul style partout : bandeau sobre avec une barre de couleur.
+========================================================= */
+
+.notice {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--danger);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.notice-success {
+  border-left-color: var(--success);
+}
+
+.notice-title {
+  color: var(--ink);
+  font-weight: 600;
 }

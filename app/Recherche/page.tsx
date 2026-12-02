@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
+import Navbar from "@/app/components/Navbar";
 interface Shop {
   id: number;
   name: string;
@@ -70,7 +71,7 @@ function RechercheContent() {
           const data = await response.json().catch(() => null);
 
           throw new Error(
-            data?.message || "Erreur lors de la recherche."
+            data?.message || "La recherche n'a pas fonctionné. Réessayez."
           );
         }
 
@@ -96,49 +97,16 @@ function RechercheContent() {
   }, [query]);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-page text-ink">
 
       {/* ========================================================= */}
       {/* ARRIÈRE-PLAN                                              */}
-      {/* ========================================================= */}
-
-      <div
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute left-[5%] top-[15%] h-32 w-32 rounded-full border border-blue-500/10 bg-blue-500/5 blur-[1px]" />
-
-        <div className="absolute right-[8%] top-[25%] h-24 w-24 rotate-12 rounded-2xl border border-purple-500/10 bg-purple-500/5" />
-
-        <div className="absolute left-[15%] top-[60%] h-20 w-20 rotate-45 border border-cyan-400/10 bg-cyan-400/5" />
-
-        <div className="absolute right-[15%] top-[70%] h-32 w-32 rounded-full border border-indigo-500/10 bg-indigo-500/5" />
-      </div>
 
       {/* ========================================================= */}
       {/* HEADER                                                     */}
       {/* ========================================================= */}
 
-      <header className="relative z-10 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-
-          <Link
-            href="/"
-            className="text-xl font-black tracking-tight"
-          >
-            <span className="text-white">SHOP</span>
-            <span className="text-blue-500">X</span>
-          </Link>
-
-          <Link
-            href="/Produits"
-            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-white"
-          >
-            Voir les produits
-          </Link>
-
-        </div>
-      </header>
+      <Navbar />
 
       {/* ========================================================= */}
       {/* CONTENU                                                     */}
@@ -153,19 +121,17 @@ function RechercheContent() {
         <AnimatedContainer delay={0}>
           <div className="mb-10">
 
-            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-blue-400">
+            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-brand">
               Recherche ShopX
             </p>
 
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            <h1 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
               Résultats pour{" "}
-              <span className="text-blue-500">
-                « {query} »
-              </span>
+              « {query} »
             </h1>
 
             {!loading && !error && (
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-muted">
                 {products.length}{" "}
                 {products.length > 1
                   ? "produits trouvés"
@@ -186,9 +152,9 @@ function RechercheContent() {
 
               <div className="text-center">
 
-                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-zinc-700 border-t-blue-500" />
+                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-line border-t-brand" />
 
-                <p className="text-sm text-gray-400">
+                <p className="text-sm text-muted">
                   Recherche des produits...
                 </p>
 
@@ -204,17 +170,7 @@ function RechercheContent() {
 
         {!loading && error && (
           <AnimatedContainer delay={0.1}>
-            <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-6">
-
-              <p className="font-semibold text-red-400">
-                Une erreur est survenue
-              </p>
-
-              <p className="mt-2 text-sm text-gray-400">
-                {error}
-              </p>
-
-            </div>
+            <p role="alert" className="notice">{error}</p>
           </AnimatedContainer>
         )}
 
@@ -224,21 +180,18 @@ function RechercheContent() {
 
         {!loading && !error && products.length === 0 && (
           <AnimatedContainer delay={0.15}>
-            <div className="flex min-h-[350px] items-center justify-center rounded-3xl border border-white/10 bg-zinc-900/40 px-6">
+            <div className="flex min-h-[350px] items-center justify-center rounded-xl border border-line bg-surface px-6">
 
               <div className="max-w-md text-center">
 
-                <div className="mb-5 text-5xl">
-                  🔍
-                </div>
 
                 <h2 className="text-2xl font-bold">
                   Aucun produit trouvé
                 </h2>
 
-                <p className="mt-3 text-sm leading-6 text-gray-400">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   Aucun produit ne correspond à votre recherche
-                  <span className="font-semibold text-gray-300">
+                  <span className="font-semibold text-ink-soft">
                     {" "}
                     « {query} »
                   </span>
@@ -247,7 +200,7 @@ function RechercheContent() {
 
                 <Link
                   href="/Produits"
-                  className="mt-6 inline-flex rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition hover:scale-[1.02]"
+                  className="mt-6 inline-flex rounded-md bg-brand px-6 py-3 text-sm font-bold text-on-brand transition"
                 >
                   Parcourir les produits
                 </Link>
@@ -271,27 +224,23 @@ function RechercheContent() {
                 delay={0.1 + index * 0.08}
               >
                 <article
-                  className="group overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/70 shadow-xl shadow-black/20 backdrop-blur-sm transition duration-300 hover:-translate-y-2 hover:border-blue-500/30 hover:shadow-blue-500/10"
+                  className="group overflow-hidden rounded-lg border border-line bg-surface transition duration-300 hover:border-brand/30"
                 >
 
                   {/* Image / aperçu */}
-                  <div className="relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br from-zinc-800 via-zinc-900 to-black">
+                  <div className="relative flex h-52 items-center justify-center overflow-hidden bg-page">
 
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10 opacity-0 transition duration-500 group-hover:opacity-100" />
 
-                    <div className="relative text-6xl transition duration-500 group-hover:scale-110 group-hover:rotate-3">
-                      🛍️
-                    </div>
 
                     {/* Stock */}
                     <div className="absolute right-3 top-3">
 
                       {product.stock > 0 ? (
-                        <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-400">
+                        <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-[11px] font-semibold text-success">
                           En stock
                         </span>
                       ) : (
-                        <span className="rounded-full border border-red-400/20 bg-red-500/10 px-3 py-1 text-[11px] font-semibold text-red-400">
+                        <span className="rounded-full border border-danger/20 bg-danger/10 px-3 py-1 text-[11px] font-semibold text-danger">
                           Rupture
                         </span>
                       )}
@@ -303,20 +252,20 @@ function RechercheContent() {
                   {/* Informations */}
                   <div className="p-5">
 
-                    <h2 className="line-clamp-1 text-lg font-bold text-white">
+                    <h2 className="line-clamp-1 text-lg font-bold text-ink">
                       {product.name}
                     </h2>
 
-                    <p className="mt-2 line-clamp-2 min-h-[40px] text-sm leading-5 text-gray-400">
+                    <p className="mt-2 line-clamp-2 min-h-[40px] text-sm leading-5 text-muted">
                       {product.description ||
                         "Aucune description disponible."}
                     </p>
 
                     {/* Boutique */}
                     {product.shop && (
-                      <p className="mt-4 text-xs text-gray-500">
+                      <p className="mt-4 text-xs text-muted">
                         Boutique :{" "}
-                        <span className="font-medium text-gray-300">
+                        <span className="font-medium text-ink-soft">
                           {product.shop.name}
                         </span>
                       </p>
@@ -327,11 +276,11 @@ function RechercheContent() {
 
                       <div>
 
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-muted">
                           Prix
                         </p>
 
-                        <p className="text-xl font-black text-blue-400">
+                        <p className="text-xl font-bold text-brand">
                           {Number(product.price).toLocaleString(
                             "fr-FR"
                           )}{" "}
@@ -344,7 +293,7 @@ function RechercheContent() {
 
                       <Link
                         href={`/Produits/${product.id}`}
-                        className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-blue-500/10 transition hover:-translate-y-1 hover:from-blue-500 hover:to-indigo-500"
+                        className="rounded-md bg-brand px-4 py-2 text-xs font-bold text-on-brand transition"
                       >
                         Voir
                       </Link>

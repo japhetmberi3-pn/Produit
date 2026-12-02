@@ -61,13 +61,13 @@ export default function BoutiquesPage() {
 
         if (!response.ok) {
           throw new Error(
-            data.message || `Erreur HTTP ${response.status}`
+            data.message || "Les boutiques n'ont pas pu être chargées."
           );
         }
 
         if (!Array.isArray(data)) {
           throw new Error(
-            "La réponse de Laravel n'est pas une liste de boutiques."
+            "Les boutiques n'ont pas pu être chargées."
           );
         }
 
@@ -89,7 +89,7 @@ export default function BoutiquesPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-page text-ink">
       {/* =========================
           NAVIGATION GLOBALE SHOPX
       ========================== */}
@@ -106,27 +106,17 @@ export default function BoutiquesPage() {
         ========================== */}
 
         <AnimatedContainer>
-          <section className="relative mb-12 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-950/40 via-gray-950 to-violet-950/30 p-8 md:p-12">
-            {/* Glow */}
+          <section className="relative mb-12 overflow-hidden rounded-xl border border-line bg-surface p-8 md:p-12">
 
-            <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
-
-            <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-violet-600/10 blur-3xl" />
 
             <div className="relative">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-400">
-                <span>✦</span>
-                ShopX Marketplace
-              </div>
 
-              <h1 className="max-w-3xl text-4xl font-black tracking-tight md:text-6xl">
+              <h1 className="max-w-3xl text-4xl font-display font-semibold tracking-tight md:text-6xl">
                 Découvrez nos{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
-                  boutiques
-                </span>
+                boutiques
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-7 text-gray-400 md:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-7 text-muted md:text-lg">
                 Explorez les boutiques présentes sur ShopX et
                 découvrez leurs produits, leurs offres et leurs
                 collections.
@@ -135,13 +125,12 @@ export default function BoutiquesPage() {
               <div className="mt-7 flex flex-wrap gap-4">
                 <Link
                   href="/Produits"
-                  className="rounded-xl bg-blue-600 px-6 py-3 font-bold shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:bg-blue-500"
+                  className="rounded-md bg-brand px-6 py-3 font-bold transition hover:bg-brand-hover text-on-brand"
                 >
                   Voir le catalogue →
                 </Link>
 
-                <div className="flex items-center rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm text-gray-300">
-                  🏪{" "}
+                <div className="flex items-center rounded-md border border-line bg-surface-2 px-5 py-3 text-sm text-ink-soft">
                   <span className="ml-2">
                     {shops.length} boutique
                     {shops.length > 1 ? "s" : ""}
@@ -160,9 +149,9 @@ export default function BoutiquesPage() {
           <AnimatedContainer delay={0.1}>
             <div className="flex min-h-[300px] items-center justify-center">
               <div className="text-center">
-                <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-gray-800 border-t-blue-500" />
+                <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-line border-t-brand" />
 
-                <p className="text-gray-400">
+                <p className="text-muted">
                   Chargement des boutiques...
                 </p>
               </div>
@@ -176,27 +165,12 @@ export default function BoutiquesPage() {
 
         {!loading && error && (
           <AnimatedContainer delay={0.1}>
-            <div className="mx-auto max-w-2xl rounded-2xl border border-red-500/20 bg-red-500/10 p-8 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 text-2xl">
-                ⚠️
-              </div>
-
-              <h2 className="text-xl font-bold text-red-400">
-                Impossible de charger les boutiques
-              </h2>
-
-              <p className="mt-3 text-gray-400">
-                {error}
-              </p>
-
-              <p className="mt-4 text-sm text-gray-500">
-                Vérifie également la console du navigateur pour
-                voir la réponse exacte de Laravel.
-              </p>
-
+            <div role="alert" className="notice mx-auto max-w-2xl">
+              <p>{error}</p>
               <button
+                type="button"
                 onClick={() => window.location.reload()}
-                className="mt-6 rounded-xl bg-red-500/10 px-5 py-3 font-semibold text-red-400 transition hover:bg-red-500/20"
+                className="mt-2 font-semibold text-ink underline underline-offset-4 hover:text-brand"
               >
                 Réessayer
               </button>
@@ -210,23 +184,20 @@ export default function BoutiquesPage() {
 
         {!loading && !error && shops.length === 0 && (
           <AnimatedContainer delay={0.2}>
-            <div className="rounded-3xl border border-white/10 bg-gray-950 p-12 text-center">
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-blue-500/10 text-4xl">
-                🏪
-              </div>
+            <div className="rounded-xl border border-line bg-surface p-12 text-center">
 
               <h2 className="text-2xl font-bold">
                 Aucune boutique disponible
               </h2>
 
-              <p className="mx-auto mt-3 max-w-md text-gray-400">
+              <p className="mx-auto mt-3 max-w-md text-muted">
                 Les boutiques apparaîtront ici lorsqu'elles seront
                 créées sur ShopX.
               </p>
 
               <Link
                 href="/Produits"
-                className="mt-7 inline-block rounded-xl bg-blue-600 px-6 py-3 font-bold transition hover:bg-blue-500"
+                className="mt-7 inline-block rounded-md bg-brand px-6 py-3 font-bold transition hover:bg-brand-hover text-on-brand"
               >
                 Explorer les produits
               </Link>
@@ -243,7 +214,7 @@ export default function BoutiquesPage() {
             <AnimatedContainer delay={0.15}>
               <div className="mb-6 flex items-end justify-between">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-widest text-blue-500">
+                  <p className="text-sm font-semibold uppercase tracking-widest text-brand">
                     Marketplace
                   </p>
 
@@ -252,7 +223,7 @@ export default function BoutiquesPage() {
                   </h2>
                 </div>
 
-                <span className="hidden rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-400 sm:block">
+                <span className="hidden rounded-full border border-line bg-surface-2 px-4 py-2 text-sm text-muted sm:block">
                   {shops.length} disponible
                   {shops.length > 1 ? "s" : ""}
                 </span>
@@ -269,54 +240,48 @@ export default function BoutiquesPage() {
                     key={shop.id}
                     delay={0.2 + index * 0.08}
                   >
-                    <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-gray-950 to-black p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10">
-                      {/* Glow */}
-
-                      <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-blue-600/10 blur-3xl transition group-hover:bg-blue-600/20" />
+                    <div className="group relative h-full overflow-hidden rounded-xl border border-line bg-page p-6 transition duration-300 hover:border-brand/50">
 
                       {/* Icône */}
 
                       <div className="relative mb-6 flex items-center justify-between">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-500/20 bg-gradient-to-br from-blue-500/20 to-violet-500/10 text-3xl shadow-lg shadow-blue-500/5">
-                          🏪
-                        </div>
 
-                        <span className="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400">
+                        <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
                           ● Active
                         </span>
                       </div>
 
                       {/* Nom */}
 
-                      <h2 className="relative text-2xl font-bold transition group-hover:text-blue-400">
+                      <h2 className="relative text-2xl font-bold transition group-hover:text-brand">
                         {shop.name}
                       </h2>
 
                       {/* Description */}
 
-                      <p className="mt-3 min-h-[56px] text-sm leading-6 text-gray-400">
+                      <p className="mt-3 min-h-[56px] text-sm leading-6 text-muted">
                         {shop.description ||
                           "Cette boutique n'a pas encore ajouté de description."}
                       </p>
 
                       {/* Produits */}
 
-                      <div className="mt-6 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
+                      <div className="mt-6 rounded-lg border border-line bg-surface p-4">
                         <div className="flex items-center justify-between">
-                          <span className="text-sm text-gray-400">
+                          <span className="text-sm text-muted">
                             Produits disponibles
                           </span>
 
-                          <span className="text-lg font-bold text-white">
+                          <span className="text-lg font-bold text-ink">
                             {productCount}
                           </span>
                         </div>
 
                         {/* Petite barre */}
 
-                        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-800">
+                        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-blue-500 to-violet-500"
+                            className="h-full rounded-full bg-brand text-on-brand"
                             style={{
                               width: `${Math.min(
                                 Math.max(
@@ -332,20 +297,20 @@ export default function BoutiquesPage() {
 
                       {/* Footer carte */}
 
-                      <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+                      <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
                         <div>
-                          <p className="text-xs text-gray-500">
+                          <p className="text-xs text-muted">
                             Boutique
                           </p>
 
-                          <p className="mt-1 text-sm font-semibold text-gray-300">
+                          <p className="mt-1 text-sm font-semibold text-ink-soft">
                             ShopX Store
                           </p>
                         </div>
 
                         <Link
                           href={`/Boutique/${shop.id}`}
-                          className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold shadow-lg shadow-blue-600/10 transition hover:bg-blue-500"
+                          className="rounded-md bg-brand px-4 py-2.5 text-sm font-bold transition hover:bg-brand-hover text-on-brand"
                         >
                           Découvrir →
                         </Link>
@@ -363,8 +328,8 @@ export default function BoutiquesPage() {
           FOOTER
       ========================== */}
 
-      <footer className="mt-16 border-t border-white/10 bg-gray-950/50">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
+      <footer className="mt-16 border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} ShopX. Tous droits réservés.
           </p>
@@ -372,21 +337,21 @@ export default function BoutiquesPage() {
           <div className="flex gap-5">
             <Link
               href="/Produits"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Catalogue
             </Link>
 
             <Link
               href="/Commandes"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Commandes
             </Link>
 
             <Link
               href="/Compte"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Mon compte
             </Link>

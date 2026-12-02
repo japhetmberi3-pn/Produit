@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import {
   CartIcon,
@@ -26,6 +26,14 @@ const hueFor = (product: Pick<Product, "id" | "name">) => {
   return hash;
 };
 
+/** Couleurs de la charte : vert, jaune, noir, vert clair. */
+const VISUAL_TONES = [
+  "bg-brand text-on-brand",
+  "bg-accent text-on-accent",
+  "bg-chrome text-on-chrome",
+  "bg-surface text-brand",
+];
+
 export function ProductVisual({
   product,
   className = "",
@@ -40,13 +48,14 @@ export function ProductVisual({
     .map((word) => word[0]?.toUpperCase())
     .join("");
 
+  const tone = VISUAL_TONES[hueFor(product) % VISUAL_TONES.length];
+
   return (
     <div
-      className={`product-visual flex items-center justify-center ${className}`}
-      style={{ "--h": hueFor(product) } as CSSProperties}
+      className={`product-visual flex items-center justify-center ${tone} ${className}`}
       aria-hidden="true"
     >
-      <span className="text-5xl font-black tracking-tight opacity-80 sm:text-6xl">
+      <span className="text-5xl font-display font-semibold tracking-tight opacity-80 sm:text-6xl">
         {initials || "?"}
       </span>
     </div>
@@ -107,25 +116,25 @@ export default function ProductCard({
   const productHref = `/Produits/${product.id}`;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:shadow-black/30">
+    <article className="group flex h-full flex-col bg-surface">
       {/* VISUEL */}
       <div className="relative">
         <Link href={productHref} tabIndex={-1} aria-hidden="true">
           <ProductVisual
             product={product}
-            className={`aspect-[4/3] transition duration-300 group-hover:scale-[1.02] ${
+            className={`aspect-[4/5] rounded-lg transition group-hover:brightness-95 ${
               inStock ? "" : "grayscale"
             }`}
           />
         </Link>
 
         <span
-          className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+          className={`absolute left-2.5 top-2.5 rounded px-2 py-0.5 text-[11px] font-semibold ${
             !inStock
               ? "bg-danger-soft text-danger"
               : lowStock
-              ? "bg-accent-soft text-accent"
-              : "bg-success-soft text-success"
+              ? "bg-accent text-on-accent"
+              : "bg-surface text-ink"
           }`}
         >
           {!inStock ? "Rupture" : lowStock ? `Plus que ${product.stock}` : "Disponible"}
@@ -137,8 +146,8 @@ export default function ProductCard({
           aria-label={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
           title={isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"}
           aria-pressed={isFavorite}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface/90 shadow-sm backdrop-blur transition hover:scale-110 ${
-            isFavorite ? "text-rose-500" : "text-muted hover:text-rose-500"
+          className={`absolute right-2.5 top-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-surface transition ${
+            isFavorite ? "text-danger" : "text-ink-soft hover:text-danger"
           }`}
         >
           <HeartIcon size={18} filled={isFavorite} />
@@ -146,7 +155,7 @@ export default function ProductCard({
       </div>
 
       {/* CONTENU */}
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
+      <div className="flex flex-1 flex-col pt-3">
         {product.shop ? (
           <Link
             href={`/Boutique/${product.shop.id}`}
@@ -180,7 +189,7 @@ export default function ProductCard({
         )}
 
         <div className="mt-auto pt-4">
-          <p className="text-lg font-bold tracking-tight text-ink sm:text-xl">
+          <p className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {formatPrice(product.price)}
             <span className="ml-1 text-sm font-semibold text-muted">FCFA</span>
           </p>
@@ -199,12 +208,12 @@ export default function ProductCard({
                   ? "Ajout au panier en cours"
                   : "Ajouter au panier"
               }
-              className={`mt-3 flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 py-2.5 text-xs font-semibold sm:gap-2 sm:px-4 sm:text-sm transition disabled:cursor-not-allowed ${
+              className={`mt-3 flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2.5 text-xs font-semibold sm:gap-2 sm:px-4 sm:text-sm transition disabled:cursor-not-allowed ${
                 !inStock
                   ? "bg-surface-2 text-muted"
                   : addState === "added"
-                  ? "bg-success text-white"
-                  : "bg-accent text-on-accent hover:bg-accent-hover disabled:opacity-70"
+                  ? "bg-success text-on-brand"
+                  : "bg-brand text-on-brand hover:bg-brand-hover disabled:opacity-70"
               }`}
             >
               {!inStock ? (
@@ -242,14 +251,14 @@ export default function ProductCard({
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface" aria-hidden="true">
-      <div className="aspect-[4/3] animate-pulse bg-surface-2" />
-      <div className="space-y-3 p-4">
+    <div aria-hidden="true">
+      <div className="aspect-[4/5] animate-pulse rounded-lg bg-surface-2" />
+      <div className="space-y-3 pt-3">
         <div className="h-3 w-1/3 animate-pulse rounded bg-surface-2" />
         <div className="h-4 w-4/5 animate-pulse rounded bg-surface-2" />
         <div className="h-3 w-1/2 animate-pulse rounded bg-surface-2" />
         <div className="h-6 w-2/5 animate-pulse rounded bg-surface-2" />
-        <div className="h-10 w-full animate-pulse rounded-xl bg-surface-2" />
+        <div className="h-10 w-full animate-pulse rounded-md bg-surface-2" />
       </div>
     </div>
   );

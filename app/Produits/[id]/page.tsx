@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
+import Navbar from "@/app/components/Navbar";
 interface Shop {
   id: number;
   name: string;
@@ -165,13 +166,13 @@ export default function ProduitDetailPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-black text-white">
+      <main className="min-h-screen bg-page text-ink">
         <div className="flex min-h-screen items-center justify-center">
           <AnimatedContainer>
             <div className="text-center">
-              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-zinc-700 border-t-blue-500" />
+              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-line border-t-brand" />
 
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted">
                 Chargement du produit...
               </p>
             </div>
@@ -189,27 +190,15 @@ export default function ProduitDetailPage() {
 
   if (error || !product) {
     return (
-      <main className="min-h-screen bg-black px-6 py-24 text-white">
+      <main className="min-h-screen bg-page px-6 py-24 text-ink">
         <AnimatedContainer>
-          <div className="mx-auto max-w-2xl rounded-3xl border border-red-500/20 bg-zinc-900/70 p-10 text-center shadow-2xl">
-            <div className="mb-5 text-5xl">
-              ⚠️
-            </div>
-
-            <h1 className="text-2xl font-bold">
-              Produit introuvable
-            </h1>
-
-            <p className="mt-3 text-sm leading-6 text-gray-400">
-              {error ||
-                "Ce produit n'existe pas ou n'est plus disponible."}
+          <div className="mx-auto max-w-md">
+            <h1 className="font-display text-2xl font-semibold">Produit introuvable</h1>
+            <p className="mt-2 text-sm text-muted">
+              {error || "Ce produit n'existe pas ou a été retiré."}
             </p>
-
-            <Link
-              href="/Produits"
-              className="mt-7 inline-flex rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition hover:scale-[1.02]"
-            >
-              Retour aux produits
+            <Link href="/Produits" className="mt-5 inline-flex text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
+              ← Retour aux produits
             </Link>
           </div>
         </AnimatedContainer>
@@ -221,59 +210,16 @@ export default function ProduitDetailPage() {
   const isAvailable = product.stock > 0;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-black text-white">
+    <main className="relative min-h-screen overflow-hidden bg-page text-ink">
 
       {/* ========================================================= */}
       {/* DÉCORATIONS                                               */}
-      {/* ========================================================= */}
-
-      <div
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute left-[5%] top-[15%] h-28 w-28 rounded-full border border-blue-500/15 bg-blue-500/5 blur-[1px]" />
-
-        <div className="absolute right-[8%] top-[20%] h-24 w-24 rotate-12 rounded-2xl border border-purple-500/15 bg-purple-500/5" />
-
-        <div className="absolute left-[15%] top-[65%] h-20 w-20 rotate-45 border border-cyan-400/15 bg-cyan-400/5" />
-
-        <div className="absolute right-[12%] top-[70%] h-32 w-32 rounded-full border border-indigo-500/15 bg-indigo-500/5" />
-      </div>
 
       {/* ========================================================= */}
       {/* HEADER                                                     */}
       {/* ========================================================= */}
 
-      <header className="relative z-20 border-b border-white/10 bg-zinc-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-
-          <Link
-            href="/"
-            className="text-xl font-black tracking-tight"
-          >
-            <span className="text-white">SHOP</span>
-            <span className="text-blue-500">X</span>
-          </Link>
-
-          <div className="flex items-center gap-3">
-
-            <Link
-              href="/Produits"
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-white"
-            >
-              Produits
-            </Link>
-
-            <Link
-              href="/Panier"
-              className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-sm font-bold text-white shadow-lg shadow-blue-500/10 transition hover:from-blue-500 hover:to-indigo-500"
-            >
-              🛒 Panier
-            </Link>
-
-          </div>
-        </div>
-      </header>
+      <Navbar />
 
       {/* ========================================================= */}
       {/* CONTENU                                                    */}
@@ -286,7 +232,7 @@ export default function ProduitDetailPage() {
           <div className="mb-8">
             <Link
               href="/Produits"
-              className="text-sm text-gray-500 transition hover:text-blue-400"
+              className="text-sm text-muted transition hover:text-brand"
             >
               ← Retour aux produits
             </Link>
@@ -304,26 +250,22 @@ export default function ProduitDetailPage() {
           {/* ===================================================== */}
 
           <AnimatedContainer delay={0.1}>
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/70 shadow-2xl shadow-black/30 transition duration-500 hover:-translate-y-1 hover:border-blue-500/20">
+            <div className="relative overflow-hidden rounded-xl border border-line bg-surface transition duration-500 hover:border-brand/20">
 
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-transparent to-purple-500/10" />
 
               <div className="relative flex min-h-[450px] items-center justify-center">
 
-                <div className="text-[120px] transition duration-700 hover:scale-110 hover:rotate-3">
-                  🛍️
-                </div>
 
                 {/* Badge stock */}
                 <AnimatedContainer delay={0.35}>
                   <div className="absolute right-5 top-5">
 
                     {isAvailable ? (
-                      <span className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-400 backdrop-blur-md">
-                        ✓ En stock
+                      <span className="rounded-full border border-success/20 bg-success/10 px-4 py-2 text-xs font-bold text-success">
+                        En stock
                       </span>
                     ) : (
-                      <span className="rounded-full border border-red-400/20 bg-red-500/10 px-4 py-2 text-xs font-bold text-red-400 backdrop-blur-md">
+                      <span className="rounded-full border border-danger/20 bg-danger/10 px-4 py-2 text-xs font-bold text-danger">
                         Rupture de stock
                       </span>
                     )}
@@ -342,11 +284,11 @@ export default function ProduitDetailPage() {
           <AnimatedContainer delay={0.2}>
             <div className="flex flex-col justify-center">
 
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-blue-400">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted">
                 Produit ShopX
               </p>
 
-              <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+              <h1 className="text-4xl font-display font-semibold leading-tight tracking-tight sm:text-5xl">
                 {product.name}
               </h1>
 
@@ -354,11 +296,11 @@ export default function ProduitDetailPage() {
               <AnimatedContainer delay={0.3}>
                 <div className="mt-6">
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted">
                     Prix
                   </p>
 
-                  <p className="mt-1 text-3xl font-black text-blue-400">
+                  <p className="mt-1 text-3xl font-display font-semibold text-brand">
                     {price.toLocaleString("fr-FR")}{" "}
                     <span className="text-lg">
                       FCFA
@@ -370,13 +312,13 @@ export default function ProduitDetailPage() {
 
               {/* Description */}
               <AnimatedContainer delay={0.4}>
-                <div className="mt-8 border-t border-white/10 pt-7">
+                <div className="mt-8 border-t border-line pt-7">
 
-                  <h2 className="text-sm font-bold uppercase tracking-wider text-gray-300">
+                  <h2 className="text-sm font-bold uppercase tracking-wider text-ink-soft">
                     Description
                   </h2>
 
-                  <p className="mt-3 text-sm leading-7 text-gray-400">
+                  <p className="mt-3 text-sm leading-7 text-muted">
                     {product.description ||
                       "Aucune description disponible pour ce produit."}
                   </p>
@@ -387,13 +329,13 @@ export default function ProduitDetailPage() {
               {/* Boutique */}
               {product.shop && (
                 <AnimatedContainer delay={0.5}>
-                  <div className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-blue-500/20 hover:bg-white/[0.05]">
+                  <div className="mt-7 rounded-lg border border-line bg-surface p-4 transition duration-300 hover:border-brand/20 hover:bg-surface-2">
 
-                    <p className="text-xs uppercase tracking-wider text-gray-500">
+                    <p className="text-xs uppercase tracking-wider text-muted">
                       Boutique
                     </p>
 
-                    <p className="mt-1 font-semibold text-white">
+                    <p className="mt-1 font-semibold text-ink">
                       {product.shop.name}
                     </p>
 
@@ -407,10 +349,10 @@ export default function ProduitDetailPage() {
 
               {product.user && (
                 <AnimatedContainer delay={0.6}>
-                  <div className="mt-4 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition duration-300 hover:border-purple-500/20 hover:bg-white/[0.05]">
+                  <div className="mt-4 flex items-center gap-4 rounded-lg border border-line bg-surface p-4 transition duration-300 hover:border-brand/20 hover:bg-surface-2">
 
                     {/* Photo vendeur */}
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-purple-500/30 to-blue-500/30 text-sm font-black text-purple-300 ring-1 ring-purple-400/20">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand/30 text-sm font-bold text-brand ring-1 ring-brand/20">
                       {product.user.profile_photo_url ? (
                         <img
                           src={product.user.profile_photo_url}
@@ -426,16 +368,16 @@ export default function ProduitDetailPage() {
 
                     {/* Informations vendeur */}
                     <div className="min-w-0">
-                      <p className="text-xs uppercase tracking-wider text-gray-500">
+                      <p className="text-xs uppercase tracking-wider text-muted">
                         Vendeur
                       </p>
 
-                      <p className="mt-1 truncate font-semibold text-white">
+                      <p className="mt-1 truncate font-semibold text-ink">
                         {product.user.name}
                       </p>
 
                       {product.user.email && (
-                        <p className="mt-0.5 truncate text-xs text-gray-500">
+                        <p className="mt-0.5 truncate text-xs text-muted">
                           {product.user.email}
                         </p>
                       )}
@@ -449,15 +391,15 @@ export default function ProduitDetailPage() {
               <AnimatedContainer delay={0.7}>
                 <div className="mt-5 flex items-center gap-2 text-sm">
 
-                  <span className="text-gray-500">
+                  <span className="text-muted">
                     Disponibilité :
                   </span>
 
                   <span
                     className={
                       isAvailable
-                        ? "font-semibold text-emerald-400"
-                        : "font-semibold text-red-400"
+                        ? "font-semibold text-success"
+                        : "font-semibold text-danger"
                     }
                   >
                     {isAvailable
@@ -481,7 +423,7 @@ export default function ProduitDetailPage() {
                     <div className="flex items-center gap-4">
 
                       {/* Quantité */}
-                      <div className="flex items-center overflow-hidden rounded-xl border border-white/10 bg-zinc-900">
+                      <div className="flex items-center overflow-hidden rounded-md border border-line bg-surface">
 
                         <button
                           type="button"
@@ -490,7 +432,7 @@ export default function ProduitDetailPage() {
                               Math.max(1, current - 1)
                             )
                           }
-                          className="px-4 py-3 text-lg text-gray-400 transition hover:bg-white/5 hover:text-white"
+                          className="px-4 py-3 text-lg text-muted transition hover:bg-surface-2 hover:text-ink"
                         >
                           −
                         </button>
@@ -509,7 +451,7 @@ export default function ProduitDetailPage() {
                               )
                             )
                           }
-                          className="px-4 py-3 text-lg text-gray-400 transition hover:bg-white/5 hover:text-white"
+                          className="px-4 py-3 text-lg text-muted transition hover:bg-surface-2 hover:text-ink"
                         >
                           +
                         </button>
@@ -521,11 +463,11 @@ export default function ProduitDetailPage() {
                         type="button"
                         onClick={handleAddToCart}
                         disabled={addingToCart}
-                        className="flex-1 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:-translate-y-1 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex-1 rounded-md bg-brand px-6 py-3.5 text-sm font-bold text-on-brand transition duration-300 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {addingToCart
                           ? "Ajout..."
-                          : "🛒 Ajouter au panier"}
+                          : "Ajouter au panier"}
                       </button>
 
                     </div>
@@ -534,10 +476,10 @@ export default function ProduitDetailPage() {
                     {cartMessage && (
                       <AnimatedContainer delay={0}>
                         <div
-                          className={`mt-4 rounded-xl border p-3 text-center text-sm ${
+                          className={`mt-4 rounded-md border p-3 text-center text-sm ${
                             cartMessage.includes("ajouté")
-                              ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                              : "border-red-500/20 bg-red-500/10 text-red-400"
+                              ? "border-success/20 bg-success/10 text-success"
+                              : "border-danger/20 bg-danger/10 text-danger"
                           }`}
                         >
                           {cartMessage}
@@ -551,7 +493,7 @@ export default function ProduitDetailPage() {
 
               {!isAvailable && (
                 <AnimatedContainer delay={0.8}>
-                  <div className="mt-8 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-center text-sm font-semibold text-red-400">
+                  <div className="notice mt-8">
                     Ce produit est actuellement indisponible.
                   </div>
                 </AnimatedContainer>

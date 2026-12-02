@@ -4,6 +4,7 @@ import { API_URL } from "@/lib/config";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
+import Navbar from "@/app/components/Navbar";
 interface Product {
   id: number;
   name: string;
@@ -388,7 +389,7 @@ export default function CommandesPage() {
         setGettingLocation(false);
 
         console.log(
-          "📍 Position récupérée :",
+          "Position récupérée :",
           {
             latitude: lat,
             longitude: lng,
@@ -594,7 +595,7 @@ export default function CommandesPage() {
       };
 
       console.log(
-        "📦 DONNÉES COMMANDE SHOPX",
+        "DONNÉES COMMANDE SHOPX",
         orderData
       );
 
@@ -625,12 +626,12 @@ export default function CommandesPage() {
         await response.json();
 
       console.log(
-        "📡 Status Laravel :",
+        "Status Laravel :",
         response.status
       );
 
       console.log(
-        "📡 Réponse Laravel :",
+        "Réponse Laravel :",
         data
       );
 
@@ -664,13 +665,13 @@ export default function CommandesPage() {
 
         throw new Error(
           data.message ||
-            `Erreur Laravel ${response.status}`
+            "Un problème est survenu. Réessayez dans un instant."
         );
       }
 
       if (!data.order) {
         throw new Error(
-          "Laravel n'a pas retourné la commande."
+          "Votre commande n'a pas pu être enregistrée. Réessayez."
         );
       }
 
@@ -774,7 +775,7 @@ export default function CommandesPage() {
         await response.json();
 
       console.log(
-        "📡 Modification statut :",
+        "Modification statut :",
         data
       );
 
@@ -797,13 +798,13 @@ export default function CommandesPage() {
       if (!response.ok) {
         throw new Error(
           data.message ||
-            `Erreur Laravel ${response.status}`
+            "Un problème est survenu. Réessayez dans un instant."
         );
       }
 
       if (!data.order) {
         throw new Error(
-          "Laravel n'a pas retourné la commande modifiée."
+          "La commande n'a pas pu être modifiée. Réessayez."
         );
       }
 
@@ -874,26 +875,26 @@ export default function CommandesPage() {
   ) => {
     switch (status) {
       case "pending":
-        return "border-yellow-400/20 bg-yellow-400/10 text-yellow-300";
+        return "border-accent/20 bg-accent/10 text-star";
 
       case "confirmed":
-        return "border-blue-400/20 bg-blue-400/10 text-blue-300";
+        return "border-brand/20 bg-brand/10 text-brand";
 
       case "preparing":
-        return "border-orange-400/20 bg-orange-400/10 text-orange-300";
+        return "border-accent/20 bg-accent/10 text-star";
 
       case "shipped":
-        return "border-indigo-400/20 bg-indigo-400/10 text-indigo-300";
+        return "border-brand/20 bg-brand/10 text-brand";
 
       case "delivered":
       case "completed":
-        return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+        return "border-success/20 bg-success/10 text-success";
 
       case "cancelled":
-        return "border-red-400/20 bg-red-400/10 text-red-300";
+        return "border-danger/20 bg-danger/10 text-danger";
 
       default:
-        return "border-gray-700 bg-gray-800 text-gray-300";
+        return "border-line bg-surface text-ink-soft";
     }
   };
 
@@ -924,12 +925,12 @@ export default function CommandesPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#050509] text-white">
+      <main className="min-h-screen bg-page text-ink">
         <div className="flex min-h-screen items-center justify-center">
           <div className="text-center">
-            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-blue-500/20 border-t-blue-500" />
+            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-2 border-brand/20 border-t-brand" />
 
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-muted">
               Chargement de votre espace...
             </p>
           </div>
@@ -939,17 +940,11 @@ export default function CommandesPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#050509] text-white">
+    <main className="min-h-screen overflow-hidden bg-page text-ink">
+      <Navbar />
 
       {/* ===================================================== */}
       {/* LUEURS DE FOND */}
-      {/* ===================================================== */}
-
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl" />
-
-        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-600/10 blur-3xl" />
-      </div>
 
       <div className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
 
@@ -962,38 +957,24 @@ export default function CommandesPage() {
 
             <div>
 
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-300">
 
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
-
-                {isAdmin
-                  ? "ESPACE ADMIN SHOPX"
-                  : isSeller
-                  ? "ESPACE VENDEUR SHOPX"
-                  : "ESPACE SHOPX"}
-              </div>
-
-              <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
+              <h1 className="text-4xl font-display font-semibold tracking-tight sm:text-5xl">
 
                 {isManagementUser ? (
                   <>
                     Gestion des{" "}
-                    <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
-                      commandes
-                    </span>
+                    commandes
                   </>
                 ) : (
                   <>
                     Mes{" "}
-                    <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
-                      commandes
-                    </span>
+                    commandes
                   </>
                 )}
 
               </h1>
 
-              <p className="mt-3 max-w-2xl text-gray-400">
+              <p className="mt-3 max-w-2xl text-muted">
 
                 {isAdmin
                   ? "Consultez toutes les commandes ShopX et gérez leur statut."
@@ -1007,9 +988,9 @@ export default function CommandesPage() {
 
             <div className="flex gap-3">
 
-              <div className="rounded-2xl border border-white/5 bg-white/[0.03] px-5 py-3 backdrop-blur">
+              <div className="rounded-lg border border-line bg-surface px-5 py-3">
 
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-muted">
                   Commandes
                 </p>
 
@@ -1020,9 +1001,9 @@ export default function CommandesPage() {
               </div>
 
               {isClient && (
-                <div className="rounded-2xl border border-white/5 bg-white/[0.03] px-5 py-3 backdrop-blur">
+                <div className="rounded-lg border border-line bg-surface px-5 py-3">
 
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-muted">
                     Produits
                   </p>
 
@@ -1043,25 +1024,7 @@ export default function CommandesPage() {
         {/* =================================================== */}
 
         {error && (
-          <div className="mb-7 flex items-start gap-3 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-red-300 shadow-lg shadow-red-950/10">
-
-            <span className="text-xl">
-              ⚠️
-            </span>
-
-            <div>
-
-              <p className="font-semibold">
-                Une erreur est survenue
-              </p>
-
-              <p className="mt-1 text-sm text-red-300/80">
-                {error}
-              </p>
-
-            </div>
-
-          </div>
+          <p role="alert" className="notice mb-7">{error}</p>
         )}
 
         {/* =================================================== */}
@@ -1069,11 +1032,8 @@ export default function CommandesPage() {
         {/* =================================================== */}
 
         {success && (
-          <div className="mb-7 flex items-start gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-emerald-300 shadow-lg shadow-emerald-950/10">
+          <div className="mb-7 flex items-start gap-3 rounded-lg border border-success/20 bg-success/10 p-4 text-success">
 
-            <span className="text-xl">
-              ✓
-            </span>
 
             <div>
 
@@ -1081,7 +1041,7 @@ export default function CommandesPage() {
                 Opération réussie
               </p>
 
-              <p className="mt-1 text-sm text-emerald-300/80">
+              <p className="mt-1 text-sm text-success/80">
                 {success}
               </p>
 
@@ -1099,7 +1059,7 @@ export default function CommandesPage() {
 
             <div className="mb-6">
 
-              <p className="text-sm font-medium uppercase tracking-[0.2em] text-blue-400">
+              <p className="text-sm font-semibold uppercase tracking-wider text-muted">
                 Catalogue
               </p>
 
@@ -1111,17 +1071,14 @@ export default function CommandesPage() {
 
             {products.length === 0 ? (
 
-              <div className="rounded-3xl border border-white/5 bg-white/[0.025] p-12 text-center backdrop-blur">
+              <div className="rounded-xl border border-line bg-surface p-12 text-center">
 
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl">
-                  🛍️
-                </div>
 
                 <h3 className="text-xl font-bold">
                   Aucun produit disponible
                 </h3>
 
-                <p className="mx-auto mt-2 max-w-md text-gray-500">
+                <p className="mx-auto mt-2 max-w-md text-muted">
                   Aucun produit n'est actuellement disponible dans le catalogue ShopX.
                 </p>
 
@@ -1136,22 +1093,18 @@ export default function CommandesPage() {
 
                     <article
                       key={product.id}
-                      className="group relative overflow-hidden rounded-3xl border border-white/[0.07] bg-[#0d0d14] p-5 shadow-2xl shadow-black/20 transition duration-300 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-blue-950/20"
+                      className="group relative overflow-hidden rounded-xl border border-line bg-surface p-5 transition duration-300 hover:border-brand/30"
                     >
 
-                      <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-blue-500/10 blur-3xl transition group-hover:bg-blue-500/20" />
 
                       <div className="mb-5 flex items-start justify-between">
 
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-500/10 bg-gradient-to-br from-blue-500/15 to-violet-500/10 text-xl">
-                          🛍️
-                        </div>
 
                         <span
                           className={`rounded-full border px-3 py-1 text-xs font-medium ${
                             product.stock > 0
-                              ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-                              : "border-red-400/20 bg-red-400/10 text-red-300"
+                              ? "border-success/20 bg-success/10 text-success"
+                              : "border-danger/20 bg-danger/10 text-danger"
                           }`}
                         >
                           {product.stock >
@@ -1166,20 +1119,20 @@ export default function CommandesPage() {
                         {product.name}
                       </h3>
 
-                      <p className="mt-2 min-h-[42px] text-sm leading-6 text-gray-500">
+                      <p className="mt-2 min-h-[42px] text-sm leading-6 text-muted">
                         {product.description ||
                           "Découvrez ce produit dans le catalogue ShopX."}
                       </p>
 
-                      <div className="my-6 flex items-end justify-between border-y border-white/[0.06] py-5">
+                      <div className="my-6 flex items-end justify-between border-y border-line py-5">
 
                         <div>
 
-                          <p className="text-xs uppercase tracking-wider text-gray-600">
+                          <p className="text-xs uppercase tracking-wider text-muted">
                             Prix
                           </p>
 
-                          <p className="mt-1 text-2xl font-black text-blue-400">
+                          <p className="mt-1 text-2xl font-display font-semibold text-brand">
 
                             {Number(
                               product.price
@@ -1187,7 +1140,7 @@ export default function CommandesPage() {
                               "fr-FR"
                             )}{" "}
 
-                            <span className="text-sm font-semibold text-blue-400/70">
+                            <span className="text-sm font-semibold text-brand/70">
                               FCFA
                             </span>
 
@@ -1197,7 +1150,7 @@ export default function CommandesPage() {
 
                         <div className="text-right">
 
-                          <p className="text-xs uppercase tracking-wider text-gray-600">
+                          <p className="text-xs uppercase tracking-wider text-muted">
                             Stock
                           </p>
 
@@ -1205,8 +1158,8 @@ export default function CommandesPage() {
                             className={`mt-1 text-lg font-bold ${
                               product.stock >
                               0
-                                ? "text-emerald-400"
-                                : "text-red-400"
+                                ? "text-success"
+                                : "text-danger"
                             }`}
                           >
                             {product.stock}
@@ -1227,7 +1180,7 @@ export default function CommandesPage() {
                             product
                           )
                         }
-                        className="relative w-full overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 font-bold shadow-lg shadow-blue-950/30 transition duration-300 hover:from-blue-500 hover:to-indigo-500 hover:shadow-blue-900/40 disabled:cursor-not-allowed disabled:from-gray-800 disabled:to-gray-800 disabled:text-gray-600 disabled:shadow-none"
+                        className="relative w-full overflow-hidden rounded-md bg-brand px-4 py-3.5 font-bold transition duration-300 disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-muted text-on-brand"
                       >
                         {product.stock >
                         0
@@ -1259,7 +1212,7 @@ export default function CommandesPage() {
 
           <div className="mb-6">
 
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-violet-400">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted">
               {isManagementUser
                 ? "Administration"
                 : "Historique"}
@@ -1277,17 +1230,14 @@ export default function CommandesPage() {
 
           {orders.length === 0 ? (
 
-            <div className="rounded-3xl border border-white/5 bg-white/[0.025] p-12 text-center backdrop-blur">
+            <div className="rounded-xl border border-line bg-surface p-12 text-center">
 
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-500/10 text-3xl">
-                📦
-              </div>
 
               <h3 className="text-xl font-bold">
                 Aucune commande
               </h3>
 
-              <p className="mx-auto mt-2 max-w-md text-gray-500">
+              <p className="mx-auto mt-2 max-w-md text-muted">
 
                 {isAdmin
                   ? "Aucune commande n'est actuellement enregistrée."
@@ -1308,7 +1258,7 @@ export default function CommandesPage() {
 
                   <div
                     key={order.id}
-                    className="group rounded-3xl border border-white/[0.07] bg-[#0d0d14] p-6 shadow-xl shadow-black/20 transition hover:border-blue-500/20"
+                    className="group rounded-xl border border-line bg-surface p-6 transition hover:border-brand/20"
                   >
 
                     {/* EN-TÊTE COMMANDE */}
@@ -1317,9 +1267,6 @@ export default function CommandesPage() {
 
                       <div className="flex items-center gap-4">
 
-                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-xl">
-                          📦
-                        </div>
 
                         <div>
 
@@ -1327,7 +1274,7 @@ export default function CommandesPage() {
                             Commande #{order.id}
                           </h3>
 
-                          <p className="mt-1 text-sm text-gray-500">
+                          <p className="mt-1 text-sm text-muted">
 
                             {new Date(
                               order.created_at
@@ -1344,7 +1291,7 @@ export default function CommandesPage() {
 
                           {isManagementUser &&
                             order.user && (
-                              <p className="mt-1 text-xs text-blue-300/70">
+                              <p className="mt-1 text-xs text-brand/70">
 
                                 Client :{" "}
                                 {order.user.name ||
@@ -1374,15 +1321,15 @@ export default function CommandesPage() {
                     {/* ================================================= */}
 
                     {isManagementUser && (
-                      <div className="mb-6 rounded-2xl border border-indigo-500/15 bg-indigo-500/[0.05] p-5">
+                      <div className="mb-6 rounded-lg border border-brand/15 bg-brand/[0.05] p-5">
 
                         <div className="mb-4">
 
-                          <p className="text-sm font-bold text-indigo-300">
-                            ⚙️ Gestion du statut
+                          <p className="text-sm font-bold text-brand">
+                            Gestion du statut
                           </p>
 
-                          <p className="mt-1 text-xs text-gray-500">
+                          <p className="mt-1 text-xs text-muted">
                             {isAdmin
                               ? "Vous pouvez modifier le statut de cette commande."
                               : "Vous pouvez modifier le statut des commandes contenant vos produits."}
@@ -1409,47 +1356,47 @@ export default function CommandesPage() {
                                   .value
                               )
                             }
-                            className="w-full rounded-xl border border-white/[0.08] bg-[#11111a] px-4 py-3 text-sm font-semibold text-white outline-none transition focus:border-indigo-500/60 focus:ring-2 focus:ring-indigo-500/10 sm:max-w-xs"
+                            className="w-full rounded-md border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink outline-none transition focus:border-brand/60 focus:ring-2 focus:ring-brand/10 sm:max-w-xs"
                           >
 
                             <option
                               value="pending"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               En attente
                             </option>
 
                             <option
                               value="confirmed"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               Confirmée
                             </option>
 
                             <option
                               value="preparing"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               En préparation
                             </option>
 
                             <option
                               value="shipped"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               Expédiée
                             </option>
 
                             <option
                               value="delivered"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               Livrée
                             </option>
 
                             <option
                               value="cancelled"
-                              className="bg-[#11111a]"
+                              className="bg-surface"
                             >
                               Annulée
                             </option>
@@ -1458,9 +1405,9 @@ export default function CommandesPage() {
 
                           {updatingOrderId ===
                             order.id && (
-                            <div className="flex items-center gap-2 text-sm text-indigo-300">
+                            <div className="flex items-center gap-2 text-sm text-brand">
 
-                              <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-400/20 border-t-indigo-400" />
+                              <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand/20 border-t-brand" />
 
                               Mise à jour...
 
@@ -1481,7 +1428,7 @@ export default function CommandesPage() {
 
                           <div
                             key={item.id}
-                            className="rounded-2xl border border-white/[0.05] bg-black/20 p-4"
+                            className="rounded-lg border border-line bg-surface-2 p-4"
                           >
 
                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -1493,7 +1440,7 @@ export default function CommandesPage() {
                                     `Produit #${item.product_id}`}
                                 </p>
 
-                                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+                                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
 
                                   <span>
                                     Quantité :{" "}
@@ -1516,7 +1463,7 @@ export default function CommandesPage() {
 
                               </div>
 
-                              <p className="font-bold text-blue-400">
+                              <p className="font-bold text-brand">
 
                                 {(
                                   Number(
@@ -1550,21 +1497,18 @@ export default function CommandesPage() {
                         order.latitude !==
                           undefined)) && (
 
-                      <div className="mt-5 rounded-2xl border border-blue-500/15 bg-gradient-to-r from-blue-500/[0.08] to-violet-500/[0.05] p-5">
+                      <div className="mt-5 rounded-lg border border-brand/15 bg-brand/[0.08] p-5">
 
                         <div className="mb-4 flex items-center gap-3">
 
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
-                            📍
-                          </div>
 
                           <div>
 
-                            <h4 className="font-bold text-blue-300">
+                            <h4 className="font-bold text-brand">
                               Livraison
                             </h4>
 
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-muted">
                               Informations de livraison
                             </p>
 
@@ -1572,12 +1516,12 @@ export default function CommandesPage() {
 
                         </div>
 
-                        <div className="grid gap-4 text-sm text-gray-300 sm:grid-cols-2">
+                        <div className="grid gap-4 text-sm text-ink-soft sm:grid-cols-2">
 
                           {order.recipient_name && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 DESTINATAIRE
                               </p>
 
@@ -1593,7 +1537,7 @@ export default function CommandesPage() {
                           {order.delivery_date && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 DATE DE LIVRAISON
                               </p>
 
@@ -1613,7 +1557,7 @@ export default function CommandesPage() {
                           {order.delivery_time && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 CRÉNEAU
                               </p>
 
@@ -1629,7 +1573,7 @@ export default function CommandesPage() {
                           {order.phone && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 TÉLÉPHONE
                               </p>
 
@@ -1643,7 +1587,7 @@ export default function CommandesPage() {
                           {order.city && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 VILLE
                               </p>
 
@@ -1657,7 +1601,7 @@ export default function CommandesPage() {
                           {order.neighborhood && (
                             <div>
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 QUARTIER
                               </p>
 
@@ -1673,7 +1617,7 @@ export default function CommandesPage() {
                           {order.address && (
                             <div className="sm:col-span-2">
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 ADRESSE
                               </p>
 
@@ -1687,7 +1631,7 @@ export default function CommandesPage() {
                           {order.address_details && (
                             <div className="sm:col-span-2">
 
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs text-muted">
                                 COMPLÉMENT
                               </p>
 
@@ -1713,17 +1657,17 @@ export default function CommandesPage() {
                           order.longitude !==
                             undefined && (
 
-                            <div className="mt-5 rounded-xl border border-cyan-400/10 bg-cyan-400/[0.04] p-4">
+                            <div className="mt-5 rounded-md border border-brand/10 bg-brand/[0.04] p-4">
 
                               <div className="flex items-center justify-between gap-4">
 
                                 <div>
 
-                                  <p className="text-xs text-gray-600">
+                                  <p className="text-xs text-muted">
                                     POSITION GPS
                                   </p>
 
-                                  <p className="mt-1 text-sm text-cyan-300">
+                                  <p className="mt-1 text-sm text-brand">
 
                                     {Number(
                                       order.latitude
@@ -1743,9 +1687,6 @@ export default function CommandesPage() {
 
                                 </div>
 
-                                <span className="text-xl">
-                                  🗺️
-                                </span>
 
                               </div>
 
@@ -1755,13 +1696,13 @@ export default function CommandesPage() {
                         {/* REMARQUE */}
 
                         {order.delivery_note && (
-                          <div className="mt-4 border-t border-white/[0.06] pt-4">
+                          <div className="mt-4 border-t border-line pt-4">
 
-                            <p className="text-xs text-gray-600">
+                            <p className="text-xs text-muted">
                               REMARQUE
                             </p>
 
-                            <p className="mt-1 text-sm text-gray-400">
+                            <p className="mt-1 text-sm text-muted">
                               {
                                 order.delivery_note
                               }
@@ -1775,13 +1716,13 @@ export default function CommandesPage() {
 
                     {/* TOTAL */}
 
-                    <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-5">
+                    <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
 
-                      <span className="text-gray-500">
+                      <span className="text-muted">
                         Total de la commande
                       </span>
 
-                      <span className="text-2xl font-black text-blue-400">
+                      <span className="text-2xl font-display font-semibold text-brand">
 
                         {calculateTotal(
                           order
@@ -1789,7 +1730,7 @@ export default function CommandesPage() {
                           "fr-FR"
                         )}{" "}
 
-                        <span className="text-sm font-semibold text-blue-400/70">
+                        <span className="text-sm font-semibold text-brand/70">
                           FCFA
                         </span>
 
@@ -1814,7 +1755,7 @@ export default function CommandesPage() {
 
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/80 px-4 py-8 backdrop-blur-md"
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/80 px-4 py-8"
           onMouseDown={(event) => {
             if (
               event.target ===
@@ -1825,33 +1766,30 @@ export default function CommandesPage() {
           }}
         >
 
-          <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-white/10 bg-[#0b0b12] shadow-2xl shadow-black/70">
+          <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-xl border border-line bg-surface">
 
             {/* HEADER */}
 
-            <div className="relative overflow-hidden border-b border-white/[0.06] px-6 py-6 sm:px-8">
+            <div className="relative overflow-hidden border-b border-line px-6 py-6 sm:px-8">
 
-              <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-blue-600/10 blur-3xl" />
+              <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-brand/10 " />
 
               <div className="relative flex items-start justify-between gap-4">
 
                 <div>
 
-                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-300">
+                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
 
-                    <span>
-                      📦
-                    </span>
 
                     LIVRAISON SHOPX
 
                   </div>
 
-                  <h2 className="text-2xl font-black">
+                  <h2 className="text-2xl font-display font-semibold">
                     Préparer ma commande
                   </h2>
 
-                  <p className="mt-2 text-sm text-gray-500">
+                  <p className="mt-2 text-sm text-muted">
                     Indiquez où et quand vous souhaitez recevoir votre commande.
                   </p>
 
@@ -1863,7 +1801,7 @@ export default function CommandesPage() {
                     closeOrderModal
                   }
                   disabled={buying}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.03] text-gray-400 transition hover:bg-white/[0.08] hover:text-white disabled:opacity-50"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-muted transition hover:bg-surface-2 hover:text-ink disabled:opacity-50"
                 >
                   ✕
                 </button>
@@ -1876,13 +1814,10 @@ export default function CommandesPage() {
 
               {/* PRODUIT */}
 
-              <div className="mb-7 flex items-center justify-between gap-4 rounded-2xl border border-blue-500/15 bg-gradient-to-r from-blue-500/[0.08] to-violet-500/[0.05] p-4">
+              <div className="mb-7 flex items-center justify-between gap-4 rounded-lg border border-brand/15 bg-brand/[0.08] p-4">
 
                 <div className="flex items-center gap-4">
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-xl">
-                    🛍️
-                  </div>
 
                   <div>
 
@@ -1892,7 +1827,7 @@ export default function CommandesPage() {
                       }
                     </p>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
 
                       {Number(
                         selectedProduct.price
@@ -1909,11 +1844,11 @@ export default function CommandesPage() {
 
                 <div className="text-right">
 
-                  <p className="text-xs text-gray-600">
+                  <p className="text-xs text-muted">
                     STOCK
                   </p>
 
-                  <p className="font-bold text-emerald-400">
+                  <p className="font-bold text-success">
                     {
                       selectedProduct.stock
                     }
@@ -1936,9 +1871,9 @@ export default function CommandesPage() {
 
                   <label
                     htmlFor="recipient_name"
-                    className="mb-2 block text-sm font-semibold text-gray-300"
+                    className="mb-2 block text-sm font-semibold text-ink-soft"
                   >
-                    👤 Nom du destinataire
+                    Nom du destinataire
                   </label>
 
                   <input
@@ -1957,7 +1892,7 @@ export default function CommandesPage() {
                     }
                     placeholder="Nom complet"
                     required
-                    className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:bg-blue-500/[0.04] focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:bg-brand/[0.04] focus:ring-2 focus:ring-brand/10"
                   />
 
                 </div>
@@ -1968,11 +1903,11 @@ export default function CommandesPage() {
 
                   <div className="mb-3">
 
-                    <p className="text-sm font-semibold text-gray-300">
-                      🚚 Livraison
+                    <p className="text-sm font-semibold text-ink-soft">
+                      Livraison
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-600">
+                    <p className="mt-1 text-xs text-muted">
                       Choisissez le jour et le créneau souhaités.
                     </p>
 
@@ -1984,7 +1919,7 @@ export default function CommandesPage() {
 
                       <label
                         htmlFor="delivery_date"
-                        className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+                        className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted"
                       >
                         Date
                       </label>
@@ -2011,7 +1946,7 @@ export default function CommandesPage() {
                           )
                         }
                         required
-                        className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white outline-none transition focus:border-blue-500/60 focus:bg-blue-500/[0.04] focus:ring-2 focus:ring-blue-500/10"
+                        className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition focus:border-brand/60 focus:bg-brand/[0.04] focus:ring-2 focus:ring-brand/10"
                       />
 
                     </div>
@@ -2020,7 +1955,7 @@ export default function CommandesPage() {
 
                       <label
                         htmlFor="delivery_time"
-                        className="mb-2 block text-xs font-semibold uppercase tracking-wider text-gray-500"
+                        className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted"
                       >
                         Créneau
                       </label>
@@ -2039,47 +1974,47 @@ export default function CommandesPage() {
                           )
                         }
                         required
-                        className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white outline-none transition focus:border-blue-500/60 focus:bg-blue-500/[0.04] focus:ring-2 focus:ring-blue-500/10"
+                        className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition focus:border-brand/60 focus:bg-brand/[0.04] focus:ring-2 focus:ring-brand/10"
                       >
 
                         <option
                           value=""
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           Choisir un créneau
                         </option>
 
                         <option
                           value="08:00 - 10:00"
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           08:00 - 10:00
                         </option>
 
                         <option
                           value="10:00 - 12:00"
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           10:00 - 12:00
                         </option>
 
                         <option
                           value="12:00 - 14:00"
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           12:00 - 14:00
                         </option>
 
                         <option
                           value="14:00 - 16:00"
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           14:00 - 16:00
                         </option>
 
                         <option
                           value="16:00 - 18:00"
-                          className="bg-[#0b0b12]"
+                          className="bg-surface"
                         >
                           16:00 - 18:00
                         </option>
@@ -2098,9 +2033,9 @@ export default function CommandesPage() {
 
                   <label
                     htmlFor="phone"
-                    className="mb-2 block text-sm font-semibold text-gray-300"
+                    className="mb-2 block text-sm font-semibold text-ink-soft"
                   >
-                    📞 Téléphone
+                    Téléphone
                   </label>
 
                   <input
@@ -2117,22 +2052,19 @@ export default function CommandesPage() {
                     }
                     placeholder="Ex : 06 123 45 67"
                     required
-                    className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:bg-blue-500/[0.04] focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:bg-brand/[0.04] focus:ring-2 focus:ring-brand/10"
                   />
 
                 </div>
 
                 {/* LOCALISATION */}
 
-                <div className="rounded-3xl border border-blue-500/15 bg-gradient-to-br from-blue-500/[0.06] to-violet-500/[0.04] p-5 sm:p-6">
+                <div className="rounded-xl border border-brand/15 bg-brand/[0.06] p-5 sm:p-6">
 
                   <div className="mb-5">
 
                     <div className="flex items-center gap-3">
 
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-xl">
-                        📍
-                      </div>
 
                       <div>
 
@@ -2140,7 +2072,7 @@ export default function CommandesPage() {
                           Localisation de livraison
                         </h3>
 
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-muted">
                           Aidez le livreur à trouver précisément votre adresse.
                         </p>
 
@@ -2158,7 +2090,7 @@ export default function CommandesPage() {
 
                       <label
                         htmlFor="city"
-                        className="mb-2 block text-sm font-semibold text-gray-300"
+                        className="mb-2 block text-sm font-semibold text-ink-soft"
                       >
                         Ville
                       </label>
@@ -2177,7 +2109,7 @@ export default function CommandesPage() {
                         }
                         placeholder="Ex : Pointe-Noire"
                         required
-                        className="w-full rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/10"
+                        className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:ring-2 focus:ring-brand/10"
                       />
 
                     </div>
@@ -2186,7 +2118,7 @@ export default function CommandesPage() {
 
                       <label
                         htmlFor="neighborhood"
-                        className="mb-2 block text-sm font-semibold text-gray-300"
+                        className="mb-2 block text-sm font-semibold text-ink-soft"
                       >
                         Quartier
                       </label>
@@ -2207,7 +2139,7 @@ export default function CommandesPage() {
                         }
                         placeholder="Ex : Loandjili"
                         required
-                        className="w-full rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/10"
+                        className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:ring-2 focus:ring-brand/10"
                       />
 
                     </div>
@@ -2220,7 +2152,7 @@ export default function CommandesPage() {
 
                     <label
                       htmlFor="address"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Adresse
                     </label>
@@ -2239,7 +2171,7 @@ export default function CommandesPage() {
                       }
                       placeholder="Rue, avenue, numéro..."
                       required
-                      className="w-full rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/10"
+                      className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:ring-2 focus:ring-brand/10"
                     />
 
                   </div>
@@ -2250,7 +2182,7 @@ export default function CommandesPage() {
 
                     <label
                       htmlFor="address_details"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Complément d'adresse
                     </label>
@@ -2270,44 +2202,41 @@ export default function CommandesPage() {
                         )
                       }
                       placeholder="Ex : portail noir, maison bleue..."
-                      className="w-full rounded-xl border border-white/[0.08] bg-black/20 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/10"
+                      className="w-full rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:ring-2 focus:ring-brand/10"
                     />
 
                   </div>
 
                   {/* CARTE */}
 
-                  <div className="mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08080d]">
+                  <div className="mt-5 overflow-hidden rounded-lg border border-line bg-surface">
 
                     <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden">
 
                       <div className="absolute inset-0 opacity-30">
 
-                        <div className="absolute left-[10%] top-[25%] h-px w-[80%] rotate-12 bg-blue-400/30" />
+                        <div className="absolute left-[10%] top-[25%] h-px w-[80%] rotate-12 bg-brand/30" />
 
-                        <div className="absolute left-[15%] top-[60%] h-px w-[70%] -rotate-6 bg-cyan-400/20" />
+                        <div className="absolute left-[15%] top-[60%] h-px w-[70%] -rotate-6 bg-brand/20" />
 
-                        <div className="absolute left-[40%] top-0 h-full w-px rotate-12 bg-blue-400/20" />
+                        <div className="absolute left-[40%] top-0 h-full w-px rotate-12 bg-brand/20" />
 
-                        <div className="absolute left-[65%] top-0 h-full w-px -rotate-[20deg] bg-violet-400/20" />
+                        <div className="absolute left-[65%] top-0 h-full w-px -rotate-[20deg] bg-brand/20" />
 
-                        <div className="absolute left-[25%] top-[45%] h-32 w-32 rounded-full border border-blue-400/10" />
+                        <div className="absolute left-[25%] top-[45%] h-32 w-32 rounded-full border border-brand/10" />
 
-                        <div className="absolute right-[15%] top-[15%] h-24 w-24 rounded-full border border-cyan-400/10" />
+                        <div className="absolute right-[15%] top-[15%] h-24 w-24 rounded-full border border-brand/10" />
 
                       </div>
 
                       <div className="relative z-10 text-center">
 
-                        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-blue-400/30 bg-blue-500/10 text-2xl shadow-[0_0_35px_rgba(59,130,246,0.2)]">
-                          📍
-                        </div>
 
-                        <p className="font-semibold text-gray-300">
+                        <p className="font-semibold text-ink-soft">
                           Carte de localisation
                         </p>
 
-                        <p className="mt-1 max-w-xs text-xs text-gray-600">
+                        <p className="mt-1 max-w-xs text-xs text-muted">
                           Votre position GPS sera enregistrée avec la commande.
                         </p>
 
@@ -2315,7 +2244,7 @@ export default function CommandesPage() {
 
                     </div>
 
-                    <div className="border-t border-white/[0.06] p-4">
+                    <div className="border-t border-line p-4">
 
                       <button
                         type="button"
@@ -2325,18 +2254,18 @@ export default function CommandesPage() {
                         disabled={
                           gettingLocation
                         }
-                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-3 font-semibold text-blue-300 transition hover:bg-blue-500/15 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex w-full items-center justify-center gap-2 rounded-md border border-brand/20 bg-brand/10 px-4 py-3 font-semibold text-brand transition hover:bg-brand/15 disabled:cursor-not-allowed disabled:opacity-50"
                       >
 
                         {gettingLocation ? (
                           <>
-                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-400/20 border-t-blue-400" />
+                            <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand/20 border-t-brand" />
 
                             Localisation en cours...
                           </>
                         ) : (
                           <>
-                            📍 Utiliser ma position actuelle
+                            Utiliser ma position actuelle
                           </>
                         )}
 
@@ -2353,17 +2282,17 @@ export default function CommandesPage() {
                     longitude !==
                       null && (
 
-                      <div className="mt-4 rounded-xl border border-emerald-500/15 bg-emerald-500/[0.05] p-4">
+                      <div className="mt-4 rounded-md border border-success/15 bg-success/[0.05] p-4">
 
                         <div className="flex items-center justify-between gap-4">
 
                           <div>
 
-                            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400/60">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-success/60">
                               Position GPS détectée
                             </p>
 
-                            <p className="mt-1 text-sm font-medium text-emerald-300">
+                            <p className="mt-1 text-sm font-medium text-success">
 
                               {latitude.toFixed(
                                 6
@@ -2379,9 +2308,6 @@ export default function CommandesPage() {
 
                           </div>
 
-                          <span className="text-xl">
-                            ✓
-                          </span>
 
                         </div>
 
@@ -2396,9 +2322,9 @@ export default function CommandesPage() {
 
                   <label
                     htmlFor="delivery_note"
-                    className="mb-2 block text-sm font-semibold text-gray-300"
+                    className="mb-2 block text-sm font-semibold text-ink-soft"
                   >
-                    📝 Remarque pour la livraison
+                    Remarque pour la livraison
                   </label>
 
                   <textarea
@@ -2416,24 +2342,24 @@ export default function CommandesPage() {
                     }
                     rows={4}
                     placeholder="Ex : Appelez-moi avant d'arriver..."
-                    className="w-full resize-none rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 text-white outline-none transition placeholder:text-gray-700 focus:border-blue-500/60 focus:bg-blue-500/[0.04] focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full resize-none rounded-md border border-line bg-surface-2 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand/60 focus:bg-brand/[0.04] focus:ring-2 focus:ring-brand/10"
                   />
 
                 </div>
 
                 {/* TOTAL */}
 
-                <div className="rounded-2xl border border-blue-500/15 bg-gradient-to-r from-blue-500/10 to-violet-500/10 p-5">
+                <div className="rounded-lg border border-brand/15 bg-brand/10 p-5">
 
                   <div className="flex items-center justify-between">
 
                     <div>
 
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-muted">
                         Total de la commande
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-600">
+                      <p className="mt-1 text-xs text-muted">
 
                         {quantity} ×{" "}
 
@@ -2448,7 +2374,7 @@ export default function CommandesPage() {
 
                     </div>
 
-                    <p className="text-2xl font-black text-blue-400">
+                    <p className="text-2xl font-display font-semibold text-brand">
 
                       {(
                         Number(
@@ -2471,7 +2397,7 @@ export default function CommandesPage() {
 
                 {/* INFORMATION */}
 
-                <div className="rounded-2xl border border-amber-500/15 bg-amber-500/[0.04] p-4">
+                <div className="rounded-lg border border-accent/15 bg-accent/[0.04] p-4">
 
                   <div className="flex gap-3">
 
@@ -2481,11 +2407,11 @@ export default function CommandesPage() {
 
                     <div>
 
-                      <p className="text-sm font-semibold text-amber-300">
+                      <p className="text-sm font-semibold text-star">
                         Étape de préparation
                       </p>
 
-                      <p className="mt-1 text-xs leading-5 text-amber-200/60">
+                      <p className="mt-1 text-xs leading-5 text-star/60">
                         Vos informations de livraison seront enregistrées avec votre commande. Le paiement sera ajouté dans une étape séparée ultérieurement.
                       </p>
 
@@ -2505,7 +2431,7 @@ export default function CommandesPage() {
                       closeOrderModal
                     }
                     disabled={buying}
-                    className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.04] px-4 py-3.5 font-semibold text-gray-300 transition hover:bg-white/[0.08] hover:text-white disabled:opacity-50"
+                    className="flex-1 rounded-md border border-line bg-surface-2 px-4 py-3.5 font-semibold text-ink-soft transition hover:bg-surface-2 hover:text-ink disabled:opacity-50"
                   >
                     Annuler
                   </button>
@@ -2513,7 +2439,7 @@ export default function CommandesPage() {
                   <button
                     type="submit"
                     disabled={buying}
-                    className="flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 font-bold shadow-lg shadow-blue-950/30 transition hover:from-blue-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex-1 rounded-md bg-brand px-4 py-3.5 font-bold transition disabled:cursor-not-allowed disabled:opacity-50 text-on-brand"
                   >
 
                     {buying

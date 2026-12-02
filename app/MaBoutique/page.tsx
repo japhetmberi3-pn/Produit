@@ -5,6 +5,7 @@ import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
+import Navbar from "@/app/components/Navbar";
 interface Product {
   id: number;
   user_id: number;
@@ -385,13 +386,13 @@ export default function MaBoutiquePage() {
    */
   if (loading) {
     return (
-      <main className="min-h-screen bg-black text-white">
+      <main className="min-h-screen bg-page text-ink">
         <div className="mx-auto flex min-h-screen max-w-7xl items-center justify-center px-6">
           <AnimatedContainer>
             <div className="text-center">
-              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-gray-800 border-t-blue-500" />
+              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-line border-t-brand" />
 
-              <p className="text-gray-400">
+              <p className="text-muted">
                 Chargement de votre boutique...
               </p>
             </div>
@@ -402,91 +403,11 @@ export default function MaBoutiquePage() {
   }
 
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-page text-ink">
       {/* =========================
           NAVIGATION
       ========================== */}
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-3"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600 shadow-lg shadow-blue-500/20">
-              <span className="text-xl font-black">
-                X
-              </span>
-            </div>
-
-            <span className="text-2xl font-black">
-              Shop<span className="text-blue-500">X</span>
-            </span>
-          </Link>
-
-          {/* Navigation */}
-          <div className="hidden items-center gap-7 md:flex">
-            <Link
-              href="/"
-              className="text-sm text-gray-400 transition hover:text-white"
-            >
-              Accueil
-            </Link>
-
-            <Link
-              href="/Produits"
-              className="text-sm text-gray-400 transition hover:text-white"
-            >
-              Catalogue
-            </Link>
-
-            <Link
-              href="/Boutique"
-              className="text-sm text-gray-400 transition hover:text-white"
-            >
-              Boutiques
-            </Link>
-
-            <Link
-              href="/Commandes"
-              className="text-sm text-gray-400 transition hover:text-white"
-            >
-              Commandes
-            </Link>
-
-            <Link
-              href="/MaBoutique"
-              className="text-sm font-semibold text-blue-400"
-            >
-              Ma boutique
-            </Link>
-
-            <Link
-              href="/Compte"
-              className="text-sm text-gray-400 transition hover:text-white"
-            >
-              Mon compte
-            </Link>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/Boutique"
-              className="hidden rounded-xl border border-gray-700 px-4 py-2 text-sm font-semibold text-gray-300 transition hover:border-blue-500 hover:text-white sm:block"
-            >
-              Boutiques
-            </Link>
-
-            <Link
-              href="/Produits"
-              className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
-            >
-              Catalogue
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* =========================
           CONTENU
@@ -494,33 +415,25 @@ export default function MaBoutiquePage() {
       <div className="mx-auto max-w-7xl px-6 py-12">
         {/* HEADER */}
         <AnimatedContainer>
-          <section className="relative mb-10 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-blue-950/40 via-gray-950 to-violet-950/30 p-8 md:p-12">
-            <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl" />
+          <section className="relative mb-10 overflow-hidden rounded-xl border border-line bg-surface p-8 md:p-12">
 
-            <div className="pointer-events-none absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-violet-600/10 blur-3xl" />
 
             <div className="relative">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-400">
-                <span>✦</span>
-                Espace vendeur
-              </div>
 
-              <h1 className="text-4xl font-black tracking-tight md:text-6xl">
+              <h1 className="text-4xl font-display font-semibold tracking-tight md:text-6xl">
                 Ma{" "}
-                <span className="bg-gradient-to-r from-blue-400 to-violet-500 bg-clip-text text-transparent">
-                  boutique
-                </span>
+                boutique
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-7 text-gray-400 md:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-7 text-muted md:text-lg">
                 Gérez votre boutique, ajoutez vos produits et
                 développez votre activité sur ShopX.
               </p>
 
               {shop && (
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <div className="rounded-xl border border-white/10 bg-white/5 px-5 py-3">
-                    <span className="text-xs text-gray-500">
+                  <div className="rounded-md border border-line bg-surface-2 px-5 py-3">
+                    <span className="text-xs text-muted">
                       Produits
                     </span>
 
@@ -529,12 +442,12 @@ export default function MaBoutiquePage() {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-green-500/20 bg-green-500/10 px-5 py-3">
-                    <span className="text-xs text-green-500/70">
+                  <div className="rounded-md border border-success/20 bg-success/10 px-5 py-3">
+                    <span className="text-xs text-success/70">
                       Statut
                     </span>
 
-                    <p className="mt-1 text-sm font-bold text-green-400">
+                    <p className="mt-1 text-sm font-bold text-success">
                       ● Active
                     </p>
                   </div>
@@ -547,32 +460,14 @@ export default function MaBoutiquePage() {
         {/* ERREUR */}
         {error && (
           <AnimatedContainer delay={0.1}>
-            <div className="mb-6 rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-red-400">
-              <div className="flex items-start gap-3">
-                <span className="text-xl">⚠️</span>
-
-                <div>
-                  <p className="font-semibold">
-                    {error}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p role="alert" className="notice mb-6">{error}</p>
           </AnimatedContainer>
         )}
 
         {/* SUCCÈS */}
         {success && (
           <AnimatedContainer delay={0.1}>
-            <div className="mb-6 rounded-2xl border border-green-500/20 bg-green-500/10 p-5 text-green-400">
-              <div className="flex items-center gap-3">
-                <span className="text-xl">✓</span>
-
-                <p className="font-semibold">
-                  {success}
-                </p>
-              </div>
-            </div>
+            <p className="notice notice-success mb-6">{success}</p>
           </AnimatedContainer>
         )}
 
@@ -581,13 +476,10 @@ export default function MaBoutiquePage() {
         ========================== */}
         {!shop ? (
           <AnimatedContainer delay={0.2}>
-            <div className="mx-auto max-w-3xl rounded-3xl border border-white/10 bg-gradient-to-b from-gray-950 to-black p-8 shadow-2xl md:p-10">
+            <div className="mx-auto max-w-3xl rounded-xl border border-line bg-page p-8 md:p-10">
               <div className="mb-8">
-                <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-500/20 to-violet-500/10 text-4xl shadow-lg shadow-blue-500/10">
-                  🏪
-                </div>
 
-                <div className="mb-2 text-sm font-bold uppercase tracking-widest text-blue-500">
+                <div className="mb-2 text-sm font-bold uppercase tracking-widest text-brand">
                   Première étape
                 </div>
 
@@ -595,7 +487,7 @@ export default function MaBoutiquePage() {
                   Créer ma boutique
                 </h2>
 
-                <p className="mt-3 leading-7 text-gray-400">
+                <p className="mt-3 leading-7 text-muted">
                   Donnez un nom à votre boutique et présentez-la
                   à vos futurs clients.
                 </p>
@@ -608,7 +500,7 @@ export default function MaBoutiquePage() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block text-sm font-semibold text-gray-300"
+                    className="mb-2 block text-sm font-semibold text-ink-soft"
                   >
                     Nom de la boutique
                   </label>
@@ -622,14 +514,14 @@ export default function MaBoutiquePage() {
                     }
                     placeholder="Ex : Japhet Shop"
                     required
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full rounded-md border border-line bg-surface px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="description"
-                    className="mb-2 block text-sm font-semibold text-gray-300"
+                    className="mb-2 block text-sm font-semibold text-ink-soft"
                   >
                     Description
                   </label>
@@ -644,14 +536,14 @@ export default function MaBoutiquePage() {
                     }
                     placeholder="Présentez votre boutique..."
                     rows={5}
-                    className="w-full resize-none rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full resize-none rounded-md border border-line bg-surface px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={creating}
-                  className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-4 font-bold shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-blue-400 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-md bg-brand px-6 py-4 font-bold transition disabled:cursor-not-allowed disabled:opacity-50 text-on-brand"
                 >
                   {creating
                     ? "Création de la boutique..."
@@ -666,31 +558,27 @@ export default function MaBoutiquePage() {
                 INFOS BOUTIQUE
             ========================== */}
             <AnimatedContainer delay={0.2}>
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-gray-950 to-black p-8">
-                <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-blue-600/10 blur-3xl" />
+              <div className="relative overflow-hidden rounded-xl border border-line bg-page p-8">
 
                 <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                   <div className="flex items-center gap-5">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-blue-500/20 bg-blue-500/10 text-4xl">
-                      🏪
-                    </div>
 
                     <div>
                       <div className="mb-2 flex flex-wrap items-center gap-3">
-                        <span className="rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400">
+                        <span className="rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
                           ● Active
                         </span>
 
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-muted">
                           Boutique #{shop.id}
                         </span>
                       </div>
 
-                      <h2 className="text-3xl font-black">
+                      <h2 className="text-3xl font-display font-semibold">
                         {shop.name}
                       </h2>
 
-                      <p className="mt-2 max-w-xl text-gray-400">
+                      <p className="mt-2 max-w-xl text-muted">
                         {shop.description ||
                           "Aucune description pour cette boutique."}
                       </p>
@@ -699,7 +587,7 @@ export default function MaBoutiquePage() {
 
                   <Link
                     href={`/Boutique/${shop.id}`}
-                    className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-5 py-3 text-center font-semibold text-blue-400 transition hover:bg-blue-500/20"
+                    className="rounded-md border border-brand/30 bg-brand/10 px-5 py-3 text-center font-semibold text-brand transition hover:bg-brand/20"
                   >
                     Voir ma boutique →
                   </Link>
@@ -711,9 +599,9 @@ export default function MaBoutiquePage() {
                 AJOUT PRODUIT
             ========================== */}
             <AnimatedContainer delay={0.3}>
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-gray-950 to-black p-8">
+              <div className="rounded-xl border border-line bg-page p-8">
                 <div className="mb-8">
-                  <div className="mb-3 text-sm font-bold uppercase tracking-widest text-blue-500">
+                  <div className="mb-3 text-sm font-bold uppercase tracking-widest text-brand">
                     Gestion des produits
                   </div>
 
@@ -721,29 +609,17 @@ export default function MaBoutiquePage() {
                     Ajouter un produit
                   </h2>
 
-                  <p className="mt-2 text-gray-400">
+                  <p className="mt-2 text-muted">
                     Ajoutez un nouveau produit à votre boutique.
                   </p>
                 </div>
 
                 {productError && (
-                  <div className="mb-6 rounded-2xl border border-red-500/20 bg-red-500/10 p-5 text-red-400">
-                    <div className="flex items-start gap-3">
-                      <span>⚠️</span>
-
-                      <p>{productError}</p>
-                    </div>
-                  </div>
+                  <p role="alert" className="notice mb-6">{productError}</p>
                 )}
 
                 {productSuccess && (
-                  <div className="mb-6 rounded-2xl border border-green-500/20 bg-green-500/10 p-5 text-green-400">
-                    <div className="flex items-center gap-3">
-                      <span>✓</span>
-
-                      <p>{productSuccess}</p>
-                    </div>
-                  </div>
+                  <p className="notice notice-success mb-6">{productSuccess}</p>
                 )}
 
                 <form
@@ -754,7 +630,7 @@ export default function MaBoutiquePage() {
                   <div>
                     <label
                       htmlFor="product-name"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Nom du produit
                     </label>
@@ -767,7 +643,7 @@ export default function MaBoutiquePage() {
                       onChange={handleProductChange}
                       placeholder="Ex : iPhone 15 Pro"
                       required
-                      className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                      className="w-full rounded-md border border-line bg-surface px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                     />
                   </div>
 
@@ -775,7 +651,7 @@ export default function MaBoutiquePage() {
                   <div>
                     <label
                       htmlFor="product-price"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Prix
                     </label>
@@ -791,10 +667,10 @@ export default function MaBoutiquePage() {
                         onChange={handleProductChange}
                         placeholder="250000"
                         required
-                        className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 pr-20 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                        className="w-full rounded-md border border-line bg-surface px-4 py-3.5 pr-20 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                       />
 
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-500">
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-muted">
                         FCFA
                       </span>
                     </div>
@@ -804,7 +680,7 @@ export default function MaBoutiquePage() {
                   <div>
                     <label
                       htmlFor="product-stock"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Stock disponible
                     </label>
@@ -818,7 +694,7 @@ export default function MaBoutiquePage() {
                       onChange={handleProductChange}
                       placeholder="10"
                       required
-                      className="w-full rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                      className="w-full rounded-md border border-line bg-surface px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                     />
                   </div>
 
@@ -826,7 +702,7 @@ export default function MaBoutiquePage() {
                   <div className="md:col-span-2">
                     <label
                       htmlFor="product-description"
-                      className="mb-2 block text-sm font-semibold text-gray-300"
+                      className="mb-2 block text-sm font-semibold text-ink-soft"
                     >
                       Description
                     </label>
@@ -840,7 +716,7 @@ export default function MaBoutiquePage() {
                       }
                       onChange={handleProductChange}
                       placeholder="Décrivez votre produit..."
-                      className="w-full resize-none rounded-xl border border-white/10 bg-black/60 px-4 py-3.5 text-white outline-none transition placeholder:text-gray-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                      className="w-full resize-none rounded-md border border-line bg-surface px-4 py-3.5 text-ink outline-none transition placeholder:text-muted focus:border-brand focus:ring-2 focus:ring-brand/10"
                     />
                   </div>
 
@@ -849,7 +725,7 @@ export default function MaBoutiquePage() {
                     <button
                       type="submit"
                       disabled={creatingProduct}
-                      className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-4 font-bold shadow-xl shadow-blue-600/10 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="w-full rounded-md bg-brand px-6 py-4 font-bold transition disabled:cursor-not-allowed disabled:opacity-50 text-on-brand"
                     >
                       {creatingProduct
                         ? "Ajout du produit..."
@@ -864,10 +740,10 @@ export default function MaBoutiquePage() {
                 MES PRODUITS
             ========================== */}
             <AnimatedContainer delay={0.4}>
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-gray-950 to-black p-8">
+              <div className="rounded-xl border border-line bg-page p-8">
                 <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <div className="text-sm font-bold uppercase tracking-widest text-blue-500">
+                    <div className="text-sm font-bold uppercase tracking-widest text-brand">
                       Catalogue vendeur
                     </div>
 
@@ -875,28 +751,25 @@ export default function MaBoutiquePage() {
                       Mes produits
                     </h2>
 
-                    <p className="mt-2 text-gray-400">
+                    <p className="mt-2 text-muted">
                       Les produits actuellement présents dans votre boutique.
                     </p>
                   </div>
 
-                  <div className="flex h-14 min-w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 px-4 text-lg font-bold text-blue-400">
+                  <div className="flex h-14 min-w-14 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 px-4 text-lg font-bold text-brand">
                     {shop.products?.length || 0}
                   </div>
                 </div>
 
                 {!shop.products ||
                 shop.products.length === 0 ? (
-                  <div className="rounded-2xl border border-white/10 bg-black/50 p-10 text-center">
-                    <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 text-3xl">
-                      📦
-                    </div>
+                  <div className="rounded-lg border border-line bg-surface-2 p-10 text-center">
 
                     <h3 className="text-xl font-bold">
                       Aucun produit
                     </h3>
 
-                    <p className="mt-2 text-gray-500">
+                    <p className="mt-2 text-muted">
                       Commencez par ajouter votre premier produit.
                     </p>
                   </div>
@@ -910,20 +783,16 @@ export default function MaBoutiquePage() {
                             0.45 + index * 0.08
                           }
                         >
-                          <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5">
-                            <div className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-blue-600/10 blur-3xl transition group-hover:bg-blue-600/20" />
+                          <div className="group relative overflow-hidden rounded-lg border border-line bg-surface p-6 transition duration-300 hover:border-brand/40">
 
                             <div className="relative">
                               <div className="mb-5 flex items-start justify-between">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 text-2xl">
-                                  📦
-                                </div>
 
                                 <span
                                   className={
                                     product.stock > 0
-                                      ? "rounded-full border border-green-500/20 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-400"
-                                      : "rounded-full border border-red-500/20 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400"
+                                      ? "rounded-full border border-success/20 bg-success/10 px-3 py-1 text-xs font-semibold text-success"
+                                      : "rounded-full border border-danger/20 bg-danger/10 px-3 py-1 text-xs font-semibold text-danger"
                                   }
                                 >
                                   {product.stock > 0
@@ -932,22 +801,22 @@ export default function MaBoutiquePage() {
                                 </span>
                               </div>
 
-                              <h3 className="text-xl font-bold transition group-hover:text-blue-400">
+                              <h3 className="text-xl font-bold transition group-hover:text-brand">
                                 {product.name}
                               </h3>
 
-                              <p className="mt-2 min-h-[48px] text-sm leading-6 text-gray-500">
+                              <p className="mt-2 min-h-[48px] text-sm leading-6 text-muted">
                                 {product.description ||
                                   "Aucune description disponible."}
                               </p>
 
                               <div className="mt-6 grid grid-cols-2 gap-3">
-                                <div className="rounded-xl border border-white/5 bg-white/[0.03] p-4">
-                                  <p className="text-xs text-gray-500">
+                                <div className="rounded-md border border-line bg-surface p-4">
+                                  <p className="text-xs text-muted">
                                     Prix
                                   </p>
 
-                                  <p className="mt-1 font-bold text-blue-400">
+                                  <p className="mt-1 font-bold text-brand">
                                     {Number(
                                       product.price
                                     ).toLocaleString(
@@ -957,8 +826,8 @@ export default function MaBoutiquePage() {
                                   </p>
                                 </div>
 
-                                <div className="rounded-xl border border-white/5 bg-white/[0.03] p-4">
-                                  <p className="text-xs text-gray-500">
+                                <div className="rounded-md border border-line bg-surface p-4">
+                                  <p className="text-xs text-muted">
                                     Stock
                                   </p>
 
@@ -966,8 +835,8 @@ export default function MaBoutiquePage() {
                                     className={
                                       product.stock >
                                       0
-                                        ? "mt-1 font-bold text-green-400"
-                                        : "mt-1 font-bold text-red-400"
+                                        ? "mt-1 font-bold text-success"
+                                        : "mt-1 font-bold text-danger"
                                     }
                                   >
                                     {product.stock}
@@ -990,8 +859,8 @@ export default function MaBoutiquePage() {
       {/* =========================
           FOOTER
       ========================== */}
-      <footer className="mt-16 border-t border-white/10 bg-gray-950/50">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-gray-500 md:flex-row md:items-center md:justify-between">
+      <footer className="mt-16 border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} ShopX. Tous droits réservés.
           </p>
@@ -999,28 +868,28 @@ export default function MaBoutiquePage() {
           <div className="flex flex-wrap gap-5">
             <Link
               href="/Produits"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Catalogue
             </Link>
 
             <Link
               href="/Boutique"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Boutiques
             </Link>
 
             <Link
               href="/Commandes"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Commandes
             </Link>
 
             <Link
               href="/Compte"
-              className="transition hover:text-blue-400"
+              className="transition hover:text-brand"
             >
               Mon compte
             </Link>

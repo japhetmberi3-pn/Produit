@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 
+import Navbar from "@/app/components/Navbar";
 interface Product {
 id: number;
 name: string;
@@ -37,8 +38,8 @@ return ( <div className="flex items-center gap-1">
 key={star}
 className={
 star <= Math.round(rating)
-? "text-yellow-400"
-: "text-zinc-700"
+? "text-star"
+: "text-muted"
 }
 >
 ★ </span>
@@ -179,7 +180,7 @@ try {
     return;
   }
 
-  setMessage("✅ Votre avis a été ajouté avec succès.");
+  setMessage("Votre avis a été ajouté avec succès.");
   setComment("");
   setRating(5);
   setHoveredRating(null);
@@ -194,22 +195,21 @@ try {
 
 }
 
-return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div className="mx-auto max-w-6xl">
+return ( <main className="min-h-screen bg-page text-ink"> <Navbar /> <div className="mx-auto max-w-6xl px-5 py-10">
 {/* Retour */} <Link
        href="/"
-       className="mb-8 inline-flex text-sm text-gray-400 transition hover:text-white"
+       className="mb-8 inline-flex text-sm text-muted transition hover:text-ink"
      >
 ← Retour à l'accueil </Link>
 
     {/* En-tête */}
     <div className="mb-10">
-      <div className="mb-3 text-5xl">⭐</div>
 
       <h1 className="text-4xl font-bold">
         Avis & évaluations
       </h1>
 
-      <p className="mt-3 max-w-2xl text-gray-400">
+      <p className="mt-3 max-w-2xl text-muted">
         Consultez les avis des clients et partagez votre expérience
         sur les produits ShopX.
       </p>
@@ -217,9 +217,9 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
 
     {/* Chargement */}
     {loading && (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-10 text-center">
+      <div className="rounded-lg border border-line bg-surface p-10 text-center">
         <div className="text-3xl">⏳</div>
-        <p className="mt-3 text-gray-400">
+        <p className="mt-3 text-muted">
           Chargement des produits...
         </p>
       </div>
@@ -227,21 +227,20 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
 
     {/* Erreur */}
     {!loading && error && (
-      <div className="rounded-2xl border border-red-900/50 bg-red-950/20 p-6 text-red-400">
+      <div role="alert" className="notice">
         {error}
       </div>
     )}
 
     {/* Aucun produit */}
     {!loading && !error && products.length === 0 && (
-      <div className="rounded-2xl border border-zinc-800 bg-zinc-950 p-10 text-center">
-        <div className="text-5xl">📦</div>
+      <div className="rounded-lg border border-line bg-surface p-10 text-center">
 
         <h2 className="mt-4 text-2xl font-semibold">
           Aucun produit
         </h2>
 
-        <p className="mt-2 text-gray-400">
+        <p className="mt-2 text-muted">
           Aucun produit n'est actuellement disponible.
         </p>
       </div>
@@ -256,22 +255,22 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
           return (
             <section
               key={product.id}
-              className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950"
+              className="overflow-hidden rounded-lg border border-line bg-surface"
             >
               {/* Produit */}
-              <div className="border-b border-zinc-800 p-6">
+              <div className="border-b border-line p-6">
                 <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                   <div>
                     <h2 className="text-2xl font-bold">
                       {product.name}
                     </h2>
 
-                    <p className="mt-2 text-lg font-semibold text-blue-400">
+                    <p className="mt-2 text-lg font-semibold text-brand">
                       {Number(product.price).toLocaleString("fr-FR")} FCFA
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-zinc-800 bg-black px-5 py-4">
+                  <div className="rounded-md border border-line bg-page px-5 py-4">
                     <div className="flex items-center gap-3">
                       <span className="text-2xl font-bold">
                         {productReviews?.average?.toFixed(1) ?? "0.0"}
@@ -282,7 +281,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                       />
                     </div>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       {productReviews?.count ?? 0} avis
                     </p>
                   </div>
@@ -297,8 +296,8 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
 
                 {!productReviews ||
                 productReviews.reviews.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-zinc-800 p-6 text-center">
-                    <p className="text-gray-500">
+                  <div className="rounded-md border border-dashed border-line p-6 text-center">
+                    <p className="text-muted">
                       Aucun avis pour ce produit.
                     </p>
                   </div>
@@ -307,7 +306,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                     {productReviews.reviews.map((review) => (
                       <div
                         key={review.id}
-                        className="rounded-xl border border-zinc-800 bg-black p-5"
+                        className="rounded-md border border-line bg-page p-5"
                       >
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                           <div>
@@ -318,7 +317,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                             <Stars rating={review.rating} />
                           </div>
 
-                          <span className="text-xs text-gray-600">
+                          <span className="text-xs text-muted">
                             {new Date(
                               review.created_at
                             ).toLocaleDateString("fr-FR")}
@@ -326,7 +325,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                         </div>
 
                         {review.comment && (
-                          <p className="mt-4 leading-relaxed text-gray-400">
+                          <p className="mt-4 leading-relaxed text-muted">
                             {review.comment}
                           </p>
                         )}
@@ -347,22 +346,22 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                       );
                       setMessage("");
                     }}
-                    className="rounded-xl bg-blue-600 px-5 py-3 font-semibold transition hover:bg-blue-500"
+                    className="rounded-md bg-brand px-5 py-3 font-semibold transition hover:bg-brand-hover text-on-brand"
                   >
-                    ⭐ Donner mon avis
+                    Donner mon avis
                   </button>
                 </div>
 
                 {/* Formulaire */}
                 {selectedProduct === product.id && (
-                  <div className="mt-6 rounded-2xl border border-zinc-800 bg-black p-6">
+                  <div className="mt-6 rounded-lg border border-line bg-page p-6">
                     <h3 className="text-xl font-semibold">
                       Votre avis sur {product.name}
                     </h3>
 
                     {/* Note */}
                     <div className="mt-6">
-                      <label className="mb-3 block text-sm font-medium text-gray-300">
+                      <label className="mb-3 block text-sm font-medium text-ink-soft">
                         Votre note
                       </label>
 
@@ -380,8 +379,8 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                             disabled={sending}
                             className={`text-4xl transition ${
                               star <= (hoveredRating ?? rating)
-                                ? "text-yellow-400"
-                                : "text-zinc-700 hover:text-yellow-500"
+                                ? "text-star"
+                                : "text-muted hover:text-star"
                             }`}
                             aria-pressed={star === rating}
                             aria-label={`Donner ${star} étoile${
@@ -398,7 +397,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                     <div className="mt-6">
                       <label
                         htmlFor={`comment-${product.id}`}
-                        className="mb-2 block text-sm font-medium text-gray-300"
+                        className="mb-2 block text-sm font-medium text-ink-soft"
                       >
                         Votre commentaire
                       </label>
@@ -412,17 +411,17 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                         maxLength={1000}
                         rows={5}
                         placeholder="Partagez votre expérience avec ce produit..."
-                        className="w-full resize-none rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-blue-500"
+                        className="w-full resize-none rounded-md border border-line bg-surface px-4 py-3 text-ink outline-none transition placeholder:text-muted focus:border-brand"
                       />
 
-                      <p className="mt-2 text-right text-xs text-gray-600">
+                      <p className="mt-2 text-right text-xs text-muted">
                         {comment.length}/1000
                       </p>
                     </div>
 
                     {/* Message */}
                     {message && (
-                      <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-950 p-4 text-sm text-gray-300">
+                      <div className="mt-4 rounded-md border border-line bg-surface p-4 text-sm text-ink-soft">
                         {message}
                       </div>
                     )}
@@ -435,7 +434,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                           submitReview(product.id)
                         }
                         disabled={sending}
-                        className="rounded-xl bg-blue-600 px-6 py-3 font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="rounded-md bg-brand px-6 py-3 font-semibold transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50 text-on-brand"
                       >
                         {sending
                           ? "Envoi..."
@@ -451,7 +450,7 @@ return ( <main className="min-h-screen bg-black px-5 py-10 text-white"> <div cla
                           setHoveredRating(null);
                           setMessage("");
                         }}
-                        className="rounded-xl border border-zinc-800 px-6 py-3 font-semibold text-gray-400 transition hover:border-zinc-700 hover:text-white"
+                        className="rounded-md border border-line px-6 py-3 font-semibold text-muted transition hover:border-line hover:text-ink"
                       >
                         Annuler
                       </button>

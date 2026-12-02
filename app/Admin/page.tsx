@@ -18,6 +18,7 @@ import {
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
 
+import Navbar from "@/app/components/Navbar";
 interface VenteMensuelle {
   mois: string;
   ca: number;
@@ -125,12 +126,12 @@ export default function AdminDashboardPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#05070d] text-white">
+      <main className="flex min-h-screen items-center justify-center bg-page text-ink">
         <AnimatedContainer>
           <div className="text-center">
-            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-blue-500" />
+            <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brand" />
 
-            <p className="text-zinc-400">
+            <p className="text-muted">
               Chargement des statistiques...
             </p>
           </div>
@@ -147,26 +148,13 @@ export default function AdminDashboardPage() {
 
   if (error) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#05070d] px-6 text-white">
+      <main className="flex min-h-screen items-center justify-center bg-page px-6 text-ink">
         <AnimatedContainer>
-          <div className="max-w-md rounded-2xl border border-red-500/20 bg-[#0b0f18] p-8 text-center shadow-2xl">
-            <div className="mb-4 text-5xl">
-              ⚠️
-            </div>
-
-            <h1 className="mb-2 text-xl font-bold">
-              Impossible d'accéder au dashboard
-            </h1>
-
-            <p className="mb-6 text-sm text-zinc-400">
-              {error}
-            </p>
-
-            <Link
-              href="/"
-              className="inline-flex rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:bg-blue-500"
-            >
-              Retour à l'accueil
+          <div className="max-w-md">
+            <h1 className="font-display text-2xl font-semibold">Accès impossible</h1>
+            <p className="mt-2 text-sm text-muted">{error}</p>
+            <Link href="/" className="mt-5 inline-flex text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
+              ← Retour à l'accueil
             </Link>
           </div>
         </AnimatedContainer>
@@ -188,31 +176,31 @@ export default function AdminDashboardPage() {
     {
       title: "Clients",
       value: dashboard.clients,
-      icon: "👥",
+      icon: "",
       description: "Clients inscrits",
     },
     {
       title: "Vendeurs",
       value: dashboard.vendeurs,
-      icon: "🏪",
+      icon: "",
       description: "Vendeurs inscrits",
     },
     {
       title: "Administrateurs",
       value: dashboard.admins,
-      icon: "🛡️",
+      icon: "",
       description: "Administrateurs",
     },
     {
       title: "Produits",
       value: dashboard.produits,
-      icon: "📦",
+      icon: "",
       description: "Produits disponibles",
     },
     {
       title: "Commandes",
       value: dashboard.commandes,
-      icon: "🛒",
+      icon: "",
       description: "Commandes enregistrées",
     },
     {
@@ -220,53 +208,18 @@ export default function AdminDashboardPage() {
       value: formatCurrency(
         dashboard.chiffre_affaires
       ),
-      icon: "💰",
+      icon: "",
       description: "Total des ventes",
     },
   ];
 
   return (
-    <main className="min-h-screen bg-[#05070d] text-white">
+    <main className="min-h-screen bg-page text-ink">
       {/* =====================================================
           HEADER
       ===================================================== */}
 
-      <header className="border-b border-white/5 bg-[#080b12]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <AnimatedContainer>
-            <Link
-              href="/"
-              className="text-xl font-black tracking-tight"
-            >
-              <span className="text-blue-500">
-                SHOP
-              </span>
-
-              <span className="text-white">
-                X
-              </span>
-            </Link>
-          </AnimatedContainer>
-
-          <AnimatedContainer delay={0.1}>
-            <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600/20">
-                👤
-              </div>
-
-              <div className="hidden sm:block">
-                <p className="text-sm font-semibold">
-                  Admin ShopX
-                </p>
-
-                <p className="text-xs text-zinc-500">
-                  Administrateur
-                </p>
-              </div>
-            </div>
-          </AnimatedContainer>
-        </div>
-      </header>
+      <Navbar />
 
       {/* =====================================================
           CONTENU
@@ -280,15 +233,15 @@ export default function AdminDashboardPage() {
 
         <AnimatedContainer delay={0.15}>
           <div className="mb-10">
-            <p className="mb-2 text-sm font-medium text-blue-400">
+            <p className="mb-2 text-sm font-medium text-brand">
               Administration
             </p>
 
-            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            <h1 className="text-3xl font-display font-semibold tracking-tight sm:text-4xl">
               Dashboard Admin
             </h1>
 
-            <p className="mt-2 max-w-2xl text-zinc-400">
+            <p className="mt-2 max-w-2xl text-muted">
               Vue générale de l'activité de votre
               plateforme ShopX.
             </p>
@@ -305,27 +258,18 @@ export default function AdminDashboardPage() {
               key={stat.title}
               delay={0.2 + index * 0.08}
             >
-              <div className="group h-full rounded-2xl border border-white/5 bg-[#0b0f18] p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-blue-500/30 hover:bg-[#0d121d]">
+              <div className="group h-full rounded-lg border border-line bg-surface p-6 transition duration-300 hover:border-brand/30 hover:bg-surface">
 
-                <div className="mb-6 flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-2xl transition duration-300 group-hover:scale-110">
-                    {stat.icon}
-                  </div>
 
-                  <span className="text-xs font-medium text-zinc-600">
-                    ShopX
-                  </span>
-                </div>
-
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-muted">
                   {stat.title}
                 </p>
 
-                <p className="mt-2 text-2xl font-black tracking-tight text-white">
+                <p className="mt-2 text-2xl font-display font-semibold tracking-tight text-ink">
                   {stat.value}
                 </p>
 
-                <p className="mt-2 text-xs text-zinc-600">
+                <p className="mt-2 text-xs text-muted">
                   {stat.description}
                 </p>
               </div>
@@ -344,14 +288,14 @@ export default function AdminDashboardPage() {
           ================================================= */}
 
           <AnimatedContainer delay={0.65}>
-            <section className="rounded-2xl border border-white/5 bg-[#0b0f18] p-6">
+            <section className="rounded-lg border border-line bg-surface p-6">
 
               <div className="mb-6">
                 <h2 className="text-xl font-bold">
                   Chiffre d'affaires
                 </h2>
 
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-muted">
                   Évolution des ventes sur les 6 derniers mois.
                 </p>
               </div>
@@ -368,16 +312,16 @@ export default function AdminDashboardPage() {
                   >
                     <CartesianGrid
                       strokeDasharray="3 3"
-                      stroke="#27272a"
+                      stroke="var(--line)"
                     />
 
                     <XAxis
                       dataKey="mois"
-                      stroke="#71717a"
+                      stroke="var(--muted)"
                     />
 
                     <YAxis
-                      stroke="#71717a"
+                      stroke="var(--muted)"
                       tickFormatter={(value) =>
                         `${value / 1000}k`
                       }
@@ -391,9 +335,9 @@ export default function AdminDashboardPage() {
                       }
                       contentStyle={{
                         backgroundColor:
-                          "#0b0f18",
+                          "var(--surface)",
                         border:
-                          "1px solid #27272a",
+                          "1px solid var(--line)",
                         borderRadius:
                           "12px",
                         color: "#fff",
@@ -402,7 +346,7 @@ export default function AdminDashboardPage() {
 
                     <Bar
                       dataKey="ca"
-                      fill="#3b82f6"
+                      fill="var(--brand)"
                       radius={[
                         6,
                         6,
@@ -421,14 +365,14 @@ export default function AdminDashboardPage() {
           ================================================= */}
 
           <AnimatedContainer delay={0.75}>
-            <section className="rounded-2xl border border-white/5 bg-[#0b0f18] p-6">
+            <section className="rounded-lg border border-line bg-surface p-6">
 
               <div className="mb-6">
                 <h2 className="text-xl font-bold">
                   Commandes
                 </h2>
 
-                <p className="mt-1 text-sm text-zinc-500">
+                <p className="mt-1 text-sm text-muted">
                   Évolution des commandes sur les 6 derniers mois.
                 </p>
               </div>
@@ -445,16 +389,16 @@ export default function AdminDashboardPage() {
                   >
                     <CartesianGrid
                       strokeDasharray="3 3"
-                      stroke="#27272a"
+                      stroke="var(--line)"
                     />
 
                     <XAxis
                       dataKey="mois"
-                      stroke="#71717a"
+                      stroke="var(--muted)"
                     />
 
                     <YAxis
-                      stroke="#71717a"
+                      stroke="var(--muted)"
                     />
 
                     <Tooltip
@@ -463,9 +407,9 @@ export default function AdminDashboardPage() {
                       }
                       contentStyle={{
                         backgroundColor:
-                          "#0b0f18",
+                          "var(--surface)",
                         border:
-                          "1px solid #27272a",
+                          "1px solid var(--line)",
                         borderRadius:
                           "12px",
                         color: "#fff",
@@ -475,7 +419,7 @@ export default function AdminDashboardPage() {
                     <Line
                       type="monotone"
                       dataKey="commandes"
-                      stroke="#60a5fa"
+                      stroke="var(--brand)"
                       strokeWidth={3}
                       dot={{
                         r: 5,
@@ -496,22 +440,22 @@ export default function AdminDashboardPage() {
         =================================================== */}
 
         <AnimatedContainer delay={0.85}>
-          <section className="mt-8 rounded-2xl border border-white/5 bg-[#0b0f18] p-6">
+          <section className="mt-8 rounded-lg border border-line bg-surface p-6">
 
             <div className="mb-6">
               <h2 className="text-xl font-bold">
                 Résumé ShopX
               </h2>
 
-              <p className="mt-1 text-sm text-zinc-500">
+              <p className="mt-1 text-sm text-muted">
                 Vue synthétique de votre plateforme.
               </p>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
 
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-5">
-                <p className="text-sm text-zinc-500">
+              <div className="rounded-md border border-line bg-surface p-5">
+                <p className="text-sm text-muted">
                   Utilisateurs
                 </p>
 
@@ -521,13 +465,13 @@ export default function AdminDashboardPage() {
                     dashboard.admins}
                 </p>
 
-                <p className="mt-1 text-xs text-zinc-600">
+                <p className="mt-1 text-xs text-muted">
                   Tous les comptes
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-5">
-                <p className="text-sm text-zinc-500">
+              <div className="rounded-md border border-line bg-surface p-5">
+                <p className="text-sm text-muted">
                   Catalogue
                 </p>
 
@@ -535,13 +479,13 @@ export default function AdminDashboardPage() {
                   {dashboard.produits}
                 </p>
 
-                <p className="mt-1 text-xs text-zinc-600">
+                <p className="mt-1 text-xs text-muted">
                   Produits enregistrés
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/5 bg-white/[0.02] p-5">
-                <p className="text-sm text-zinc-500">
+              <div className="rounded-md border border-line bg-surface p-5">
+                <p className="text-sm text-muted">
                   Ventes
                 </p>
 
@@ -551,7 +495,7 @@ export default function AdminDashboardPage() {
                   )}
                 </p>
 
-                <p className="mt-1 text-xs text-zinc-600">
+                <p className="mt-1 text-xs text-muted">
                   Chiffre d'affaires total
                 </p>
               </div>
@@ -566,8 +510,8 @@ export default function AdminDashboardPage() {
       ===================================================== */}
 
       <AnimatedContainer delay={0.95}>
-        <footer className="border-t border-white/5 px-6 py-8 text-center">
-          <p className="text-xs text-zinc-600">
+        <footer className="border-t border-line px-6 py-8 text-center">
+          <p className="text-xs text-muted">
             © {new Date().getFullYear()} ShopX —
             Administration
           </p>

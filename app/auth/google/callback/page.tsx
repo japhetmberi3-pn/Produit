@@ -3,7 +3,7 @@ import { API_URL } from "@/lib/config";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import AnimatedContainer from "@/app/components/AnimatedContainer";
+import { notifyLocalStorageChange } from "@/lib/useLocalStorage";
 
 interface User {
     id: number;
@@ -109,6 +109,10 @@ export default function GoogleCallbackPage() {
                     JSON.stringify(data.user)
                 );
 
+                // Sans cette notification, AuthContext garde
+                // l'ancien état (déconnecté) après la redirection.
+                notifyLocalStorageChange();
+
                 // ==========================================
                 // 6. Nettoyer le token de l'URL
                 // ==========================================
@@ -123,7 +127,9 @@ export default function GoogleCallbackPage() {
                 // 7. Rediriger selon le rôle
                 // ==========================================
 
-                if (
+                if (data.user.role === "admin") {
+                    router.replace("/Admin");
+                } else if (
                     data.user.role === "vendeur" ||
                     data.user.role === "seller"
                 ) {
@@ -158,43 +164,24 @@ export default function GoogleCallbackPage() {
     // ==========================================
 
     return (
-        <main className="flex min-h-screen items-center justify-center bg-black px-6 text-white">
-            <div className="w-full max-w-md rounded-2xl border border-gray-800 bg-gray-900 p-8 text-center shadow-2xl">
+        <main className="flex min-h-screen items-center justify-center bg-page px-6 text-ink">
+            <div className="w-full max-w-md rounded-lg border border-line bg-surface p-8 text-center">
                 {error ? (
                     <>
-                        <div className="mb-4 text-4xl">
-                            ❌
-                        </div>
-
-                        <h1 className="mb-3 text-2xl font-bold">
-                            Connexion impossible
-                        </h1>
-
-                        <p className="mb-6 text-gray-400">
-                            {error}
-                        </p>
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                router.replace("/")
-                            }
-                            className="rounded-lg bg-blue-600 px-6 py-3 font-semibold transition hover:bg-blue-700"
-                        >
-                            Retour à la connexion
-                        </button>
+                      <h1 className="font-display text-2xl font-semibold">Connexion impossible</h1>
+                      <p className="mt-2 text-sm text-muted">{error}</p>
+                      <button type="button" onClick={() => router.replace("/")} className="mt-5 inline-flex text-sm font-semibold text-ink underline underline-offset-4 hover:text-brand">
+                        ← Retour à l&apos;accueil
+                      </button>
                     </>
                 ) : (
                     <>
-                        <div className="mb-4 text-4xl">
-                            🔐
-                        </div>
 
                         <h1 className="mb-3 text-2xl font-bold">
                             Connexion en cours...
                         </h1>
 
-                        <p className="text-gray-400">
+                        <p className="text-muted">
                             Nous finalisons votre connexion à ShopX.
                         </p>
                     </>

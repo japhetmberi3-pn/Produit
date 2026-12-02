@@ -519,7 +519,7 @@ function ProduitsContent() {
       });
 
       await fetchProductReviews(productId);
-      setReviewMessage("✅ Votre avis a été ajouté avec succès.");
+      setReviewMessage("Votre avis a été ajouté avec succès.");
       setReviewComment("");
       setReviewRating(5);
       setTimeout(closeReview, 1200);
@@ -695,7 +695,7 @@ function ProduitsContent() {
 
         {/* ERREUR */}
         {error && (
-          <div role="alert" className="mt-5 flex items-start justify-between gap-3 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+          <div role="alert" className="notice mt-5 flex items-start justify-between gap-3">
             <span>{error}</span>
             <button type="button" onClick={() => setError("")} aria-label="Masquer l'erreur">
               <CloseIcon size={16} />
