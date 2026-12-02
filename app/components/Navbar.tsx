@@ -26,7 +26,8 @@ import {
 import { useAuth } from "@/app/context/AuthContext";
 import { useTheme } from "@/app/context/ThemeContext";
 import { apiFetch, UnauthorizedError } from "@/lib/api";
-import { CART_UPDATED_EVENT, useFavorites } from "@/lib/shop";
+import echo from "@/lib/echo";
+import { CART_UPDATED_EVENT, MESSAGES_UPDATED_EVENT, useFavorites } from "@/lib/shop";
 
 interface Conversation {
   id: number;
@@ -117,13 +118,34 @@ export default function Navbar() {
     };
 
     window.addEventListener(CART_UPDATED_EVENT, onCartUpdated);
+    window.addEventListener(MESSAGES_UPDATED_EVENT, onCartUpdated);
     window.addEventListener(OPEN_AUTH_EVENT, onOpenAuth);
 
     return () => {
       window.removeEventListener(CART_UPDATED_EVENT, onCartUpdated);
+      window.removeEventListener(MESSAGES_UPDATED_EVENT, onCartUpdated);
       window.removeEventListener(OPEN_AUTH_EVENT, onOpenAuth);
     };
   }, []);
+
+  /* ===================== TEMPS RÉEL (MESSAGES) ===================== */
+
+  // Un nouveau message reçu recharge le badge de la messagerie.
+  const userId = user?.id;
+
+  useEffect(() => {
+    if (!echo || !token || !userId) return;
+
+    const channel = echo.private(`App.Models.User.${userId}`);
+    const onMessageSent = () => setRefreshKey((key) => key + 1);
+
+    channel.listen(".message.sent", onMessageSent);
+
+    // stopListening (et non leave) : la page Messageries écoute le même canal.
+    return () => {
+      channel.stopListening(".message.sent", onMessageSent);
+    };
+  }, [token, userId]);
 
   /* ===================== COMPTEURS ===================== */
 

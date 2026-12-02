@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import echo from "@/lib/echo";
+import { MESSAGES_UPDATED_EVENT } from "@/lib/shop";
 import { useAuth } from "@/app/context/AuthContext";
 
 import Navbar from "@/app/components/Navbar";
@@ -530,6 +531,16 @@ export default function MessageriesPage() {
       }
 
       setShowAdminList(false);
+
+      /*
+       * Ouvrir une conversation existante depuis
+       * la liste des contacts doit aussi marquer
+       * ses messages comme lus (et mettre à jour
+       * le badge de la Navbar).
+       */
+      await handleMarkConversationAsRead(
+        newConversation
+      );
     } catch (error) {
       console.error(
         "Erreur création conversation :",
@@ -588,6 +599,14 @@ export default function MessageriesPage() {
                   }
                 : currentConversation
           )
+      );
+
+      /*
+       * Prévenir la Navbar pour qu'elle
+       * recharge le badge de la messagerie.
+       */
+      window.dispatchEvent(
+        new Event(MESSAGES_UPDATED_EVENT)
       );
 
       setSelectedConversation(
@@ -800,6 +819,85 @@ export default function MessageriesPage() {
       block: "end",
     });
   }, [messages, selectedConversation]);
+
+  /*
+   * ============================================================
+   * NOUVEAUX MESSAGES (CANAL PRIVÉ DE L'UTILISATEUR)
+   * ============================================================
+   *
+   * Met à jour le compteur des conversations qui ne sont
+   * pas ouvertes. La conversation ouverte est gérée par
+   * son propre canal (et marquée lue automatiquement).
+   */
+
+  const selectedConversationIdRef = useRef<number | null>(null);
+  const conversationIdsRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    selectedConversationIdRef.current =
+      selectedConversation?.id ?? null;
+  }, [selectedConversation]);
+
+  useEffect(() => {
+    conversationIdsRef.current = conversations.map(
+      (conversation) => conversation.id
+    );
+  }, [conversations]);
+
+  useEffect(() => {
+    if (!echo || !currentUserId) {
+      return;
+    }
+
+    const channel = echo.private(
+      `App.Models.User.${currentUserId}`
+    );
+
+    const onMessageSent = (data: Message) => {
+      if (
+        data.sender_id === currentUserId ||
+        data.conversation_id ===
+          selectedConversationIdRef.current
+      ) {
+        return;
+      }
+
+      /*
+       * Conversation inconnue (nouvelle ou masquée) :
+       * on recharge la liste depuis l'API.
+       */
+      if (
+        !conversationIdsRef.current.includes(
+          data.conversation_id
+        )
+      ) {
+        fetchConversations();
+        return;
+      }
+
+      setConversations((currentConversations) =>
+        currentConversations.map((conversation) =>
+          conversation.id === data.conversation_id
+            ? {
+                ...conversation,
+                unread_count:
+                  (conversation.unread_count ?? 0) + 1,
+              }
+            : conversation
+        )
+      );
+    };
+
+    channel.listen(".message.sent", onMessageSent);
+
+    return () => {
+      channel.stopListening(
+        ".message.sent",
+        onMessageSent
+      );
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUserId]);
 
   /*
    * ============================================================
@@ -1789,23 +1887,17 @@ export default function MessageriesPage() {
                       setShowProfile(false)
                     }
                   >
-
                     <div
-                      className="relative w-full max-w-md overflow-hidden rounded-xl border border-line bg-surface"
+                      className="relative max-h-full w-full max-w-sm overflow-y-auto rounded-xl border border-line bg-surface"
                       onClick={(event) =>
                         event.stopPropagation()
                       }
                     >
-
                       {/* BACKGROUND PROFILE */}
 
-                      <div className="absolute inset-x-0 top-0 h-40 overflow-hidden">
-
-                        <div className="absolute -left-10 -top-20 h-60 w-60 rounded-full bg-brand/[0.12] " />
-
-                        <div className="absolute -right-10 -top-20 h-60 w-60 rounded-full bg-brand/[0.14] " />
-
-
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 overflow-hidden">
+                        <div className="absolute -left-10 -top-16 h-40 w-40 rounded-full bg-brand/[0.12]" />
+                        <div className="absolute -right-10 -top-16 h-40 w-40 rounded-full bg-brand/[0.14]" />
                       </div>
 
                       {/* BOUTON FERMER */}
@@ -1815,24 +1907,20 @@ export default function MessageriesPage() {
                         onClick={() =>
                           setShowProfile(false)
                         }
-                        className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface-2 text-muted transition hover:border-ink/20 hover:bg-surface-2 hover:text-ink"
+                        className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface-2 text-sm text-muted transition hover:border-ink/20 hover:text-ink"
                         title="Fermer"
+                        aria-label="Fermer le profil"
                       >
                         ✕
                       </button>
 
-                      {/* CONTENU */}
+                      <div className="relative px-5 pb-5 pt-6">
 
-                      <div className="relative px-6 pb-7 pt-10">
+                        {/* PHOTO + NOM */}
 
-                        {/* PHOTO */}
-
-                        <div className="flex justify-center">
-
+                        <div className="flex flex-col items-center text-center">
                           <div className="relative">
-
-                            <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-[32px] border border-line bg-brand/20 text-4xl font-display font-semibold text-brand ring-4 ring-line">
-
+                            <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-line bg-brand/20 text-3xl font-display font-semibold text-brand ring-4 ring-line">
                               {selectedUser.profile_photo_url ? (
                                 <img
                                   src={
@@ -1848,47 +1936,34 @@ export default function MessageriesPage() {
                                   .charAt(0)
                                   .toUpperCase()
                               )}
-
                             </div>
 
-                            {/* STATUT */}
-
                             <span
-                              className={`absolute -bottom-1 -right-1 h-6 w-6 rounded-full border-4 border-line ${
+                              className={`absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-4 border-surface ${
                                 selectedUserOnline
-                                  ? "bg-success text-on-brand"
+                                  ? "bg-success"
                                   : "bg-surface-2"
                               }`}
                             />
-
                           </div>
 
-                        </div>
-
-                        {/* NOM */}
-
-                        <div className="mt-5 text-center">
-
-                          <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">
+                          <h3 className="mt-3 max-w-full truncate text-xl font-display font-semibold tracking-tight text-ink">
                             {selectedUser.name}
                           </h3>
 
-                          {/* ROLE */}
-
-                          <div className="mt-2 flex items-center justify-center gap-2">
-
-                            <span className="rounded-full border border-brand/20 bg-brand/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-brand">
+                          <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                            <span className="rounded-full border border-brand/20 bg-brand/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-brand">
                               {selectedUser.role ===
                               "admin"
-                                ? "Administrateur ShopX"
+                                ? "Administrateur"
                                 : selectedUser.role ===
                                   "vendeur"
-                                ? "Vendeur ShopX"
-                                : "Client ShopX"}
+                                ? "Vendeur"
+                                : "Client"}
                             </span>
 
                             <span
-                              className={`rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                              className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                                 selectedUserOnline
                                   ? "border-success/20 bg-success/10 text-success"
                                   : "border-line bg-surface text-muted"
@@ -1898,122 +1973,34 @@ export default function MessageriesPage() {
                                 ? "En ligne"
                                 : "Hors ligne"}
                             </span>
-
                           </div>
-
                         </div>
 
                         {/* INFORMATIONS */}
 
-                        <div className="mt-7 space-y-3">
-
-                          {/* EMAIL */}
-
-                          <div className="rounded-lg border border-line bg-surface-2 p-4">
-
-                            <div className="flex items-start gap-3">
-
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-brand/10 bg-brand/[0.06] text-brand">
-                                @
-                              </div>
-
-                              <div className="min-w-0">
-
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-muted">
-                                  Adresse email
-                                </p>
-
-                                <p className="mt-1 break-all text-sm font-semibold text-ink">
-                                  {selectedUser.email ||
-                                    "Email non renseigné"}
-                                </p>
-
-                              </div>
-
-                            </div>
-
+                        <dl className="mt-5 divide-y divide-line rounded-lg border border-line bg-surface-2 text-sm">
+                          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+                            <dt className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                              Email
+                            </dt>
+                            <dd
+                              className="min-w-0 truncate font-semibold text-ink"
+                              title={selectedUser.email || undefined}
+                            >
+                              {selectedUser.email ||
+                                "Non renseigné"}
+                            </dd>
                           </div>
 
-                          {/* STATUT */}
-
-                          <div className="rounded-lg border border-line bg-surface-2 p-4">
-
-                            <div className="flex items-start gap-3">
-
-                              <div
-                                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
-                                  selectedUserOnline
-                                    ? "border border-success/10 bg-success/[0.06] text-success"
-                                    : "border border-line bg-surface text-muted"
-                                }`}
-                              >
-                                ●
-                              </div>
-
-                              <div>
-
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-muted">
-                                  Statut
-                                </p>
-
-                                <p
-                                  className={`mt-1 text-sm font-semibold ${
-                                    selectedUserOnline
-                                      ? "text-success"
-                                      : "text-muted"
-                                  }`}
-                                >
-                                  {selectedUserOnline
-                                    ? "Disponible maintenant"
-                                    : "Hors ligne"}
-                                </p>
-
-                              </div>
-
-                            </div>
-
+                          <div className="flex items-center justify-between gap-3 px-4 py-2.5">
+                            <dt className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                              Identifiant
+                            </dt>
+                            <dd className="font-semibold text-ink">
+                              #{selectedUser.id}
+                            </dd>
                           </div>
-
-                          {/* IDENTIFIANT */}
-
-                          <div className="rounded-lg border border-line bg-surface-2 p-4">
-
-                            <div className="flex items-start gap-3">
-
-                              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-brand/10 bg-brand/[0.06] text-brand">
-                                #
-                              </div>
-
-                              <div>
-
-                                <p className="text-[9px] font-semibold uppercase tracking-wider text-muted">
-                                  Identifiant
-                                </p>
-
-                                <p className="mt-1 text-sm font-semibold text-ink">
-                                  #{selectedUser.id}
-                                </p>
-
-                              </div>
-
-                            </div>
-
-                          </div>
-
-                        </div>
-
-                        {/* BOUTON FERMER */}
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setShowProfile(false)
-                          }
-                          className="mt-6 w-full rounded-lg border border-line bg-surface-2 px-4 py-3 text-sm font-bold text-ink-soft transition hover:border-brand/20 hover:bg-brand/[0.06] hover:text-ink"
-                        >
-                          Fermer le profil
-                        </button>
-
+                        </dl>
                       </div>
                     </div>
                   </div>
@@ -2025,7 +2012,7 @@ export default function MessageriesPage() {
 
                 <div className="relative min-h-0 flex-1 overflow-y-auto px-5 py-6">
 
-                  <div className="mx-auto flex max-w-4xl flex-col gap-3">
+                  <div className="mx-auto flex max-w-4xl flex-col gap-1.5">
 
                     {messages.length === 0 ? (
                       <div className="flex h-full min-h-[400px] items-center justify-center">
@@ -2066,26 +2053,25 @@ export default function MessageriesPage() {
                           >
 
                             <div
-                              className={`relative max-w-[78%] rounded-lg px-4 py-3  ${
+                              className={`relative max-w-[75%] rounded-2xl px-3 py-1.5 sm:max-w-[60%] ${
                                 isMine
-                                  ? "rounded-br-md bg-brand text-on-brand"
-                                  : "rounded-bl-md border border-line bg-surface-2 text-ink"
+                                  ? "rounded-br-sm bg-brand text-on-brand"
+                                  : "rounded-bl-sm border border-line bg-surface-2 text-ink"
                               }`}
                             >
+                              {/* Texte + heure sur la même ligne si la place le permet */}
+                              <div className="flex flex-wrap items-end justify-end gap-x-2">
+                                <p className="min-w-0 whitespace-pre-wrap break-words text-sm leading-5">
+                                  {message.message}
+                                </p>
 
-                              <p className="break-words text-sm leading-6">
-                                {message.message}
-                              </p>
-
-                              <div
-                                className={`mt-1.5 flex items-center justify-end gap-2 text-[10px] ${
-                                  isMine
-                                    ? "text-muted"
-                                    : "text-muted"
-                                }`}
-                              >
-
-                                <span>
+                                <span
+                                  className={`flex shrink-0 items-center gap-1 text-[10px] leading-4 ${
+                                    isMine
+                                      ? "text-on-brand/70"
+                                      : "text-muted"
+                                  }`}
+                                >
                                   {new Date(
                                     message.created_at
                                   ).toLocaleTimeString(
@@ -2095,24 +2081,29 @@ export default function MessageriesPage() {
                                       minute: "2-digit",
                                     }
                                   )}
+
+                                  {isMine && (
+                                    <span
+                                      className={
+                                        message.read_at
+                                          ? "font-bold"
+                                          : ""
+                                      }
+                                      title={
+                                        message.read_at
+                                          ? "Lu"
+                                          : "Envoyé"
+                                      }
+                                    >
+                                      {message.read_at
+                                        ? "✓✓"
+                                        : "✓"}
+                                    </span>
+                                  )}
                                 </span>
-
-                                {isMine && (
-                                  <span
-                                    className={
-                                      message.read_at
-                                        ? "font-bold text-brand"
-                                        : ""
-                                    }
-                                  >
-                                    {message.read_at
-                                      ? "✓✓"
-                                      : "✓"}
-                                  </span>
-                                )}
-
                               </div>
 
+                              {/* Supprimer : à côté de la bulle, visible au survol */}
                               {(
                                 isMine ||
                                 currentUserRole ===
@@ -2125,16 +2116,16 @@ export default function MessageriesPage() {
                                       message
                                     )
                                   }
-                                  className={`mt-2 text-[10px] opacity-0 transition group-hover:opacity-100 ${
+                                  className={`absolute top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] text-muted opacity-0 transition hover:text-danger focus:opacity-100 group-hover:opacity-100 ${
                                     isMine
-                                      ? "text-muted hover:text-ink"
-                                      : "text-danger hover:text-danger"
+                                      ? "right-full mr-1"
+                                      : "left-full ml-1"
                                   }`}
+                                  title="Supprimer le message"
                                 >
                                   Supprimer
                                 </button>
                               )}
-
                             </div>
 
                           </div>

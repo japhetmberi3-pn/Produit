@@ -49,6 +49,9 @@ export const normalizeText = (value: string) =>
 /** Événement écouté par la Navbar pour rafraîchir le badge du panier. */
 export const CART_UPDATED_EVENT = "cartUpdated";
 
+/** Événement écouté par la Navbar pour rafraîchir le badge de la messagerie. */
+export const MESSAGES_UPDATED_EVENT = "messagesUpdated";
+
 export async function addToCart(productId: number, quantity = 1) {
   await apiFetch("/cart", {
     method: "POST",

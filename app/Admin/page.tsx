@@ -16,6 +16,7 @@ import {
 } from "recharts";
 
 import AnimatedContainer from "@/app/components/AnimatedContainer";
+import GmailSenderCard from "@/app/components/admin/GmailSenderCard";
 
 
 import Navbar from "@/app/components/Navbar";
@@ -247,6 +248,8 @@ export default function AdminDashboardPage() {
             </p>
           </div>
         </AnimatedContainer>
+
+        <GmailSenderCard />
 
         {/* ===================================================
             CARTES STATISTIQUES
