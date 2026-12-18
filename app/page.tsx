@@ -7,6 +7,7 @@ import { openAuthModal } from "@/app/components/auth/AuthModal";
 import Footer from "@/app/components/Footer";
 import { ArrowRightIcon } from "@/app/components/icons";
 import Navbar from "@/app/components/Navbar";
+import { HeroSlides } from "@/components/HeroSlides";
 import ProductCard, {
   type AddToCartState,
   ProductCardSkeleton,
@@ -162,7 +163,9 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Vitrine : vrais produits si connecté, sinon rayons d'exemple */}
+            {/* Images à la une (publiées par l'administration) ; à défaut, la vitrine : vrais produits si connecté, sinon rayons d'exemple */}
+            <HeroSlides
+              fallback={
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {(showcase.length > 0
                 ? showcase
@@ -195,6 +198,8 @@ export default function HomePage() {
                 </Link>
               ))}
             </div>
+              }
+            />
           </div>
         </section>
 

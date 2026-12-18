@@ -17,9 +17,42 @@ import {
 
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 import GmailSenderCard from "@/app/components/admin/GmailSenderCard";
+import EmailTrackingCard from "@/app/components/admin/EmailTrackingCard";
+import AdminOrders from "@/app/components/admin/AdminOrders";
+import AdminCatalog from "@/app/components/admin/AdminCatalog";
+import AdminShops from "@/app/components/admin/AdminShops";
+import AdminUsers from "@/app/components/admin/AdminUsers";
+import AdminPayments, {
+  type PaymentStats,
+} from "@/app/components/admin/AdminPayments";
 
 
 import Navbar from "@/app/components/Navbar";
+
+/*
+|--------------------------------------------------------------------------
+| MODULES DU BACK-OFFICE
+|--------------------------------------------------------------------------
+*/
+
+type ModuleKey =
+  | "dashboard"
+  | "orders"
+  | "catalog"
+  | "shops"
+  | "users"
+  | "payments"
+  | "emails";
+
+const MODULES: { key: ModuleKey; label: string; description: string }[] = [
+  { key: "dashboard", label: "Tableau de bord", description: "Vue générale de l'activité" },
+  { key: "orders", label: "Commandes", description: "Suivi et encaissement" },
+  { key: "catalog", label: "Catalogue", description: "Produits et stock" },
+  { key: "shops", label: "Boutiques", description: "Boutiques des vendeurs" },
+  { key: "users", label: "Clients", description: "Comptes de la plateforme" },
+  { key: "payments", label: "Paiement", description: "Modes de paiement" },
+  { key: "emails", label: "E-mails", description: "Expéditeur et suivi" },
+];
 interface VenteMensuelle {
   mois: string;
   ca: number;
@@ -39,11 +72,19 @@ interface DashboardData {
   chiffre_affaires: number;
   ventes_mensuelles: VenteMensuelle[];
   commandes_mensuelles: CommandeMensuelle[];
+  paiements?: PaymentStats;
 }
 
 export default function AdminDashboardPage() {
   const [dashboard, setDashboard] =
     useState<DashboardData | null>(null);
+
+  const [activeModule, setActiveModule] =
+    useState<ModuleKey>("dashboard");
+
+  // Change à chaque "Voir les commandes à encaisser" pour remonter
+  // le module Commandes directement sur ce filtre.
+  const [pendingOrdersView, setPendingOrdersView] = useState(0);
 
   const [loading, setLoading] = useState(true);
 
@@ -249,7 +290,89 @@ export default function AdminDashboardPage() {
           </div>
         </AnimatedContainer>
 
-        <GmailSenderCard />
+        <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+
+        {/* ===================================================
+            MENU DES MODULES
+        =================================================== */}
+
+        <nav
+          aria-label="Modules d'administration"
+          className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:overflow-visible lg:px-0"
+        >
+          <ul className="flex gap-2 lg:sticky lg:top-24 lg:flex-col lg:gap-1">
+            {MODULES.map((module) => {
+              const active = activeModule === module.key;
+
+              return (
+                <li key={module.key} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      // Depuis le menu, Commandes s'ouvre sur "Toutes".
+                      if (module.key === "orders") {
+                        setPendingOrdersView(0);
+                      }
+                      setActiveModule(module.key);
+                    }}
+                    aria-current={active ? "page" : undefined}
+                    className={`w-full rounded-md px-3 py-2 text-left transition lg:py-2.5 ${
+                      active
+                        ? "bg-brand text-on-brand"
+                        : "border border-line text-ink-soft hover:border-brand/40 lg:border-transparent lg:hover:bg-surface"
+                    }`}
+                  >
+                    <span className="block whitespace-nowrap text-sm font-semibold">
+                      {module.label}
+                    </span>
+                    <span
+                      className={`hidden text-xs lg:block ${
+                        active ? "opacity-80" : "text-muted"
+                      }`}
+                    >
+                      {module.description}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="min-w-0">
+
+        {activeModule === "orders" && (
+          <AdminOrders
+            key={`orders-${pendingOrdersView}`}
+            initialFilter={pendingOrdersView > 0 ? "pending" : "all"}
+          />
+        )}
+
+        {activeModule === "catalog" && <AdminCatalog />}
+
+        {activeModule === "shops" && <AdminShops />}
+
+        {activeModule === "users" && <AdminUsers />}
+
+        {activeModule === "payments" && (
+          <AdminPayments
+            stats={dashboard.paiements}
+            onShowPending={() => {
+              setPendingOrdersView((n) => n + 1);
+              setActiveModule("orders");
+            }}
+          />
+        )}
+
+        {activeModule === "emails" && (
+          <>
+            <GmailSenderCard />
+            <EmailTrackingCard />
+          </>
+        )}
+
+        {activeModule === "dashboard" && (
+        <>
 
         {/* ===================================================
             CARTES STATISTIQUES
@@ -455,7 +578,7 @@ export default function AdminDashboardPage() {
               </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
               <div className="rounded-md border border-line bg-surface p-5">
                 <p className="text-sm text-muted">
@@ -503,9 +626,39 @@ export default function AdminDashboardPage() {
                 </p>
               </div>
 
+              <button
+                type="button"
+                onClick={() => setActiveModule("payments")}
+                className="rounded-md border border-line bg-surface p-5 text-left transition hover:border-brand/30"
+              >
+                <p className="text-sm text-muted">
+                  Paiements à encaisser
+                </p>
+
+                <p className="mt-2 text-2xl font-bold text-brand">
+                  {formatCurrency(
+                    dashboard.paiements?.a_encaisser ?? 0
+                  )}
+                </p>
+
+                <p className="mt-1 text-xs text-muted">
+                  Encaissé :{" "}
+                  {formatCurrency(
+                    dashboard.paiements?.encaisse ?? 0
+                  )}{" "}
+                  →
+                </p>
+              </button>
+
             </div>
           </section>
         </AnimatedContainer>
+
+        </>
+        )}
+
+        </div>
+        </div>
       </div>
 
       {/* =====================================================

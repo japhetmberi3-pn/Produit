@@ -1,10 +1,14 @@
 import "./globals.css";
 
+import type { Metadata } from "next";
+
 import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 
 import { AuthProvider } from "@/app/context/AuthContext";
 import { ThemeProvider } from "@/app/context/ThemeContext";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { MobileTabBar } from "@/components/MobileTabBar";
+import { SITE_URL } from "@/lib/seo";
 
 /*
  * Applique le thème sauvegardé AVANT le premier affichage
@@ -25,10 +29,19 @@ const body = DM_Sans({
 
 const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
-export const metadata = {
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ShopX — Achetez et vendez simplement",
   description:
     "ShopX : la marketplace pour découvrir des produits et ouvrir votre boutique en ligne.",
+  openGraph: {
+    type: "website",
+    siteName: "ShopX",
+    locale: "fr_FR",
+    title: "ShopX — Achetez et vendez simplement",
+    description: "Comparez les produits des boutiques près de chez vous et commandez en ligne.",
+  },
+  twitter: { card: "summary" },
 };
 
 export default function RootLayout({
@@ -48,7 +61,10 @@ export default function RootLayout({
       </head>
       <body>
         <AuthProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            {children}
+            <MobileTabBar />
+          </ThemeProvider>
         </AuthProvider>
       </body>
     </html>

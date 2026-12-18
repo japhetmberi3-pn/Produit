@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Cartes OpenStreetMap (Leaflet). */
+@import "leaflet/dist/leaflet.css";
 
 /*
  * Mode sombre piloté par l'attribut data-theme posé sur <html>
@@ -113,6 +115,14 @@
   --color-danger-soft: var(--danger-soft);
   --color-star: var(--star);
 
+  /* Alias pour les modules repris de PharmaConnect (caisse, comptabilité, cartes) :
+     ils suivent automatiquement les couleurs et le mode sombre de ShopX. */
+  --color-paper: var(--page);
+  --color-chip: var(--surface-2);
+  --color-lime: var(--accent);
+  --color-lime-soft: var(--accent-soft);
+  --color-brand-dark: var(--brand-hover);
+
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), var(--font-body), ui-sans-serif, sans-serif;
 }
@@ -156,4 +166,79 @@ body {
 .notice-title {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* =========================================================
+   COMPOSANTS DES OUTILS VENDEUR (caisse, comptabilité, carte)
+========================================================= */
+@layer components {
+  .btn {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand text-on-brand hover:bg-brand-hover;
+  }
+  .btn-lime,
+  .btn-accent {
+    @apply bg-accent text-on-accent hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:border-ink/30;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-ink/[0.05] hover:text-ink;
+  }
+  .btn-danger {
+    @apply border border-line bg-surface text-danger hover:border-danger/40 hover:bg-danger-soft;
+  }
+  .input {
+    @apply h-10 w-full rounded-xl border border-line bg-surface px-4 text-sm text-ink transition-colors placeholder:text-muted/70 hover:border-ink/30 focus:border-brand focus:outline-none;
+  }
+  textarea.input {
+    @apply h-auto py-2.5 leading-relaxed;
+  }
+  .panel {
+    @apply rounded-[20px] border border-line/60 bg-surface;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.08em] text-muted uppercase;
+  }
+  .link {
+    @apply font-medium text-brand underline-offset-2 hover:underline;
+  }
+}
+
+/* Repères des cartes OpenStreetMap (Leaflet) aux couleurs de ShopX. */
+.pc-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+}
+.pc-pin::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.pc-me {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px rgb(26 115 232 / 0.3);
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
 }

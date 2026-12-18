@@ -6,6 +6,8 @@ import { useParams, useRouter } from "next/navigation";
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
 import Navbar from "@/app/components/Navbar";
+import { RouteMap } from "@/components/maps/RouteMap";
+import { positionOf } from "@/lib/geo";
 interface Product {
   id: number;
   name: string;
@@ -17,7 +19,9 @@ interface Shop {
   id: number;
   user_id: number;
   name: string;
-  description?: string | null;
+  description: string | null;
+  latitude?: number | string | null;
+  longitude?: number | string | null;
   products?: Product[];
 }
 
@@ -325,6 +329,16 @@ export default function BoutiqueDetailsPage() {
           </section>
 
         </AnimatedContainer>
+
+        {/* Plan d'accès et itinéraire pas à pas (si la boutique a indiqué sa position) */}
+        {positionOf(shop) && (
+          <section aria-labelledby="plan-acces" className="mt-12">
+            <h2 id="plan-acces" className="mb-4 font-display text-2xl font-semibold">
+              Plan d’accès et itinéraire
+            </h2>
+            <RouteMap pharmacy={shop} />
+          </section>
+        )}
 
         {/* ========================================================= */}
         {/* PRODUITS */}

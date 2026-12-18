@@ -7,6 +7,8 @@ import { apiFetch, errorMessage } from "@/lib/api";
 interface GmailStatus {
   connected: boolean;
   email: string | null;
+  needs_reconnect?: boolean;
+  pending_emails?: number;
 }
 
 const RESULT_MESSAGES: Record<string, string> = {
@@ -55,19 +57,6 @@ export default function GmailSenderCard() {
     }
   };
 
-  const disconnect = async () => {
-    setBusy(true);
-    setMessage("");
-
-    try {
-      setStatus(await apiFetch<GmailStatus>("/admin/gmail", { method: "DELETE" }));
-    } catch (error) {
-      setMessage(errorMessage(error, "Impossible de déconnecter Gmail."));
-    } finally {
-      setBusy(false);
-    }
-  };
-
   return (
     <section className="mb-10 rounded-lg border border-line bg-surface p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -81,19 +70,17 @@ export default function GmailSenderCard() {
               ? "Vérification..."
               : status.connected
               ? `Envoyés depuis ${status.email}`
+              : status.needs_reconnect
+              ? `L'autorisation Google de ${status.email} a expiré : reconnectez Gmail pour que les e-mails repartent.`
               : "Aucun compte Gmail connecté : les e-mails de commande ne partent pas."}
           </p>
         </div>
 
         {status?.connected ? (
-          <button
-            type="button"
-            onClick={disconnect}
-            disabled={busy}
-            className="rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-2 disabled:opacity-60"
-          >
-            Déconnecter
-          </button>
+          <span className="inline-flex items-center gap-2 rounded-xl border border-success/20 bg-success/10 px-4 py-2.5 text-sm font-semibold text-success">
+            <span className="h-2 w-2 rounded-full bg-success" />
+            Connecté
+          </span>
         ) : (
           <button
             type="button"
@@ -101,10 +88,19 @@ export default function GmailSenderCard() {
             disabled={busy || status === null}
             className="rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-on-brand transition hover:bg-brand-hover disabled:opacity-60"
           >
-            Connecter Gmail
+            {status?.needs_reconnect ? "Reconnecter Gmail" : "Connecter Gmail"}
           </button>
         )}
       </div>
+
+      {(status?.pending_emails ?? 0) > 0 && (
+        <p role="status" className="mt-4 rounded-md border border-star/30 bg-star/10 px-3 py-2 text-sm text-ink">
+          {status?.pending_emails} e-mail(s) de commande en attente :{" "}
+          {status?.connected
+            ? "ils sont en cours de renvoi."
+            : "ils partiront automatiquement dès que Gmail sera reconnecté."}
+        </p>
+      )}
 
       {message && (
         <p role="status" className="mt-4 text-sm text-ink-soft">

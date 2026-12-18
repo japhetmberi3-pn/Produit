@@ -43,6 +43,12 @@ interface ApiResponse {
   errors?: Record<string, string[]>;
 }
 
+interface PaymentMethod {
+  code: string;
+  name: string;
+  description: string | null;
+}
+
 interface DeliveryForm {
   recipient_name: string;
   phone: string;
@@ -74,6 +80,12 @@ export default function PanierPage() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  // Modes de paiement activés par l'admin
+  const [paymentMethods, setPaymentMethods] =
+    useState<PaymentMethod[]>([]);
+  const [paymentMethod, setPaymentMethod] =
+    useState("");
 
   const [delivery, setDelivery] =
     useState<DeliveryForm>({
@@ -180,6 +192,30 @@ export default function PanierPage() {
 
   useEffect(() => {
     fetchCart();
+  }, []);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    fetch(`${API_URL}/payment-methods`, {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((response) =>
+        response.ok ? response.json() : []
+      )
+      .then((methods: PaymentMethod[]) => {
+        setPaymentMethods(methods);
+        // Premier mode présélectionné
+        setPaymentMethod(
+          (current) => current || methods[0]?.code || ""
+        );
+      })
+      // Sans liste, le serveur applique le mode par défaut.
+      .catch(() => setPaymentMethods([]));
   }, []);
 
   // =========================
@@ -481,28 +517,62 @@ export default function PanierPage() {
       return;
     }
 
+    const onSuccess = (position: GeolocationPosition) => {
+      setDelivery((previous) => ({
+        ...previous,
+        latitude:
+          position.coords.latitude.toString(),
+        longitude:
+          position.coords.longitude.toString(),
+      }));
+
+      setError("");
+      setSuccess(
+        "Position GPS récupérée avec succès."
+      );
+    };
+
+    const onFinalError = (
+      geoError: GeolocationPositionError
+    ) => {
+      // GeolocationPositionError s'affiche "{}" dans la console :
+      // on journalise explicitement le code et le message.
+      console.warn(
+        `Géolocalisation impossible (code ${geoError.code}) : ${geoError.message}`
+      );
+
+      const reason =
+        geoError.code === geoError.PERMISSION_DENIED
+          ? "Vous avez refusé l'accès à votre position. Autorisez-la dans les paramètres du site (icône à gauche de l'adresse)."
+          : geoError.code === geoError.TIMEOUT
+          ? "La récupération de votre position a pris trop de temps."
+          : "Votre position n'est pas disponible sur cet appareil.";
+
+      setError(
+        `${reason} La position GPS est facultative : vous pouvez commander avec l'adresse seule.`
+      );
+    };
+
+    // 1er essai : haute précision (GPS). En cas d'échec
+    // autre qu'un refus, 2e essai en précision normale (Wi-Fi / IP).
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setDelivery((previous) => ({
-          ...previous,
-          latitude:
-            position.coords.latitude.toString(),
-          longitude:
-            position.coords.longitude.toString(),
-        }));
-
-        setSuccess(
-          "Position GPS récupérée avec succès."
-        );
-      },
+      onSuccess,
       (geoError) => {
-        console.error(
-          "Erreur géolocalisation :",
-          geoError
-        );
+        if (
+          geoError.code === geoError.PERMISSION_DENIED
+        ) {
+          onFinalError(geoError);
+          return;
+        }
 
-        setError(
-          "Impossible de récupérer votre position. Autorisez la géolocalisation dans votre navigateur."
+        navigator.geolocation.getCurrentPosition(
+          onSuccess,
+          onFinalError,
+          {
+            enableHighAccuracy: false,
+            timeout: 15000,
+            maximumAge: 300000,
+          }
         );
       },
       {
@@ -599,6 +669,8 @@ export default function PanierPage() {
           body: JSON.stringify({
             order_type: "purchase",
             items: orderItems,
+            payment_method:
+              paymentMethod || null,
           }),
         }
       );
@@ -759,8 +831,6 @@ export default function PanierPage() {
           "city",
           "neighborhood",
           "address",
-          "latitude",
-          "longitude",
           "delivery_date",
           "delivery_time",
         ];
@@ -802,6 +872,8 @@ export default function PanierPage() {
             body: JSON.stringify({
               order_type: "delivery",
               items: orderItems,
+              payment_method:
+                paymentMethod || null,
 
               recipient_name:
                 delivery.recipient_name,
@@ -820,13 +892,14 @@ export default function PanierPage() {
                 delivery.address_details ||
                 null,
 
-              latitude: Number(
-                delivery.latitude
-              ),
+              // Position GPS facultative
+              latitude: delivery.latitude
+                ? Number(delivery.latitude)
+                : null,
 
-              longitude: Number(
-                delivery.longitude
-              ),
+              longitude: delivery.longitude
+                ? Number(delivery.longitude)
+                : null,
 
               delivery_note:
                 delivery.delivery_note ||
@@ -1395,6 +1468,57 @@ export default function PanierPage() {
 
                   </div>
 
+                  {/* MODE DE PAIEMENT */}
+
+                  {paymentMethods.length > 0 && (
+                    <fieldset className="mb-6">
+                      <legend className="mb-3 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                        MODE DE PAIEMENT
+                      </legend>
+
+                      <div className="grid gap-3 md:grid-cols-2">
+                        {paymentMethods.map((method) => {
+                          const checked =
+                            paymentMethod === method.code;
+
+                          return (
+                            <label
+                              key={method.code}
+                              className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition ${
+                                checked
+                                  ? "border-brand/50 bg-brand/[0.06]"
+                                  : "border-line hover:border-brand/30"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name="payment_method"
+                                value={method.code}
+                                checked={checked}
+                                onChange={() =>
+                                  setPaymentMethod(method.code)
+                                }
+                                disabled={buying}
+                                className="mt-1 accent-[var(--brand)]"
+                              />
+
+                              <span>
+                                <span className="block text-sm font-bold">
+                                  {method.name}
+                                </span>
+                                {method.description && (
+                                  <span className="mt-1 block text-xs leading-5 text-muted">
+                                    {method.description}
+                                  </span>
+                                )}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  )}
+
                   {/* DEUX OPTIONS */}
 
                   <div className="grid gap-4 md:grid-cols-2">
@@ -1704,8 +1828,8 @@ export default function PanierPage() {
                                 Position récupérée
                               </p>
                             ) : (
-                              <p className="mt-2 text-xs text-star">
-                                Position non récupérée
+                              <p className="mt-2 text-xs text-muted">
+                                Position non récupérée (facultatif)
                               </p>
                             )}
 

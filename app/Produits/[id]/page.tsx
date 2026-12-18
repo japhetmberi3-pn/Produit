@@ -4,6 +4,7 @@ import { API_URL } from "@/lib/config";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { ProductOffers } from "@/components/ProductOffers";
 import AnimatedContainer from "@/app/components/AnimatedContainer";
 
 import Navbar from "@/app/components/Navbar";
@@ -503,6 +504,8 @@ export default function ProduitDetailPage() {
           </AnimatedContainer>
 
         </div>
+
+        {productId && <ProductOffers productId={String(productId)} />}
       </section>
     </main>
   );

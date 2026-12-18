@@ -20,6 +20,10 @@ import AnimatedContainer from "@/app/components/AnimatedContainer";
 
 
 import Navbar from "@/app/components/Navbar";
+import Link from "next/link";
+import { Calculator, PackagePlus } from "lucide-react";
+import { SellerTabs } from "./SellerShell";
+import { monthFr } from "@/lib/format";
 interface DashboardData {
   vendeur: {
     id: number;
@@ -206,6 +210,19 @@ export default function VendeurDashboard() {
               </div>
             </AnimatedContainer>
 
+            {/* Onglets de l'espace vendeur et actions fréquentes */}
+            <div className="mb-8 flex flex-wrap items-start justify-between gap-3">
+              <SellerTabs />
+              <div className="flex flex-wrap gap-2">
+                <Link href="/Vendeur/Caisse" className="btn btn-accent">
+                  <Calculator size={16} /> Nouvelle vente
+                </Link>
+                <Link href="/MaBoutique" className="btn btn-secondary">
+                  <PackagePlus size={16} /> Ajouter un produit
+                </Link>
+              </div>
+            </div>
+
             {/* =================================================
                 CARTES STATISTIQUES
             ================================================= */}
@@ -355,7 +372,7 @@ export default function VendeurDashboard() {
                       height="100%"
                     >
                       <BarChart
-                        data={dashboard.ventes_mensuelles}
+                        data={dashboard.ventes_mensuelles.map((m) => ({ ...m, mois: monthFr(m.mois) }))}
                       >
                         <CartesianGrid
                           strokeDasharray="3 3"
@@ -434,9 +451,7 @@ export default function VendeurDashboard() {
                       height="100%"
                     >
                       <LineChart
-                        data={
-                          dashboard.commandes_mensuelles
-                        }
+                        data={dashboard.commandes_mensuelles.map((m) => ({ ...m, mois: monthFr(m.mois) }))}
                       >
                         <CartesianGrid
                           strokeDasharray="3 3"

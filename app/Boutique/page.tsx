@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import AnimatedContainer from "@/app/components/AnimatedContainer";
+import { ShopsNearby } from "@/components/ShopsNearby";
 import Navbar from "@/app/components/Navbar";
 
 interface Product {
@@ -18,7 +19,9 @@ interface Shop {
   id: number;
   user_id: number;
   name: string;
-  description?: string | null;
+  description: string | null;
+  latitude?: number | string | null;
+  longitude?: number | string | null;
   products?: Product[];
 }
 
@@ -31,19 +34,14 @@ export default function BoutiquesPage() {
   useEffect(() => {
     const fetchShops = async () => {
       try {
+        // Liste publique : visible sans compte (la session est envoyée si elle existe).
         const token = localStorage.getItem("token");
-
-        if (!token) {
-          setError("Vous devez être connecté.");
-          setLoading(false);
-          return;
-        }
 
         const response = await fetch(`${API_URL}/shops`, {
           method: "GET",
           headers: {
             Accept: "application/json",
-            Authorization: `Bearer ${token}`,
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
         });
 
@@ -140,6 +138,8 @@ export default function BoutiquesPage() {
             </div>
           </section>
         </AnimatedContainer>
+
+        {!loading && !error && <ShopsNearby shops={shops} />}
 
         {/* =========================
             LOADING
